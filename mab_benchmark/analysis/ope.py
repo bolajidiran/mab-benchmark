@@ -246,3 +246,64 @@ def cross_fitted_item_position_model(action, position, reward, K: int, L: int, n
         m = (clk + prior * glob) / (imp + prior)
         q[te] = m[None, :, :]
     return q
+
+
+# --------------------------------------------------------------------------- 1.4.0
+# Memory-light path for a stationary target policy and a context-free reward model.
+# On the full Open Bandit log (1.37 million rounds, 80 items, 3 positions) the dense
+# (n, K, L) arrays of action_dist and estimated_rewards need several gigabytes; the
+# estimators only need four per-round vectors, which these helpers compute directly.
+
+def prepare_stationary(reward, action, position, pscore, action_dist_KL, q_tables, fold):
+    """Per-round (r, w, dm, qf) for a stationary target action_dist_KL (K, L) and a
+    reward model given as per-fold tables q_tables (F, K, L) with each round's fold.
+    Identical to _prep() on the dense arrays (tested)."""
+    r = np.asarray(reward, float); a = np.asarray(action, int); k = np.asarray(position, int)
+    ps = np.asarray(pscore, float); ad = np.asarray(action_dist_KL, float); qt = np.asarray(q_tables, float)
+    f = np.asarray(fold, int)
+    w = ad[a, k] / ps
+    dm_tab = (qt * ad[None]).sum(axis=1) / ad.sum(axis=0)[None]      # (F, L)
+    return r, w, dm_tab[f, k], qt[f, a, k]
+
+
+def estimate_prepared(r, w, dm, qf, estimators=ESTIMATORS, lam_switch=None, lam_dros=None) -> dict:
+    """estimate() on prepared per-round vectors (native backend)."""
+    estimators = tuple(estimators); lam = {}
+    if "Switch-DR" in estimators:
+        lam["Switch-DR"] = lam_switch if lam_switch is not None else tune_lambda(r, w, dm, qf, "Switch-DR")
+    if "DRos" in estimators:
+        lam["DRos"] = lam_dros if lam_dros is not None else tune_lambda(r, w, dm, qf, "DRos")
+    return {"values": _native(r, w, dm, qf, estimators, lam), "lambdas": lam, "backend": "native"}
+
+
+def bootstrap_prepared(r, w, dm, qf, estimators=ESTIMATORS, n_boot=500, alpha=0.05, seed=0,
+                       lam_switch=None, lam_dros=None) -> dict:
+    """bootstrap_ci() on prepared per-round vectors."""
+    lam = {}
+    if "Switch-DR" in estimators:
+        lam["Switch-DR"] = lam_switch if lam_switch is not None else tune_lambda(r, w, dm, qf, "Switch-DR")
+    if "DRos" in estimators:
+        lam["DRos"] = lam_dros if lam_dros is not None else tune_lambda(r, w, dm, qf, "DRos")
+    rng = np.random.default_rng(seed); n = r.size
+    draws = {e: np.empty(n_boot) for e in estimators}
+    for b in range(n_boot):
+        i = rng.integers(0, n, n)
+        sub = (r[i], w[i], dm[i], qf[i])
+        for e in estimators:
+            draws[e][b] = _round_values(*sub, e, lam.get(e)).mean()
+    lo, hi = 100 * alpha / 2, 100 * (1 - alpha / 2)
+    return {e: (float(np.percentile(v, lo)), float(np.percentile(v, hi))) for e, v in draws.items()}
+
+
+def item_position_tables(action, position, reward, K: int, L: int, n_folds: int = 2, seed: int = 0, prior: float = 1.0):
+    """The tables behind cross_fitted_item_position_model: returns (tables (F, K, L), fold
+    of each round). Same random fold assignment, so q[i] == tables[fold[i]]."""
+    a = np.asarray(action, int); k = np.asarray(position, int); r = np.asarray(reward, float)
+    rng = np.random.default_rng(seed); fold = rng.integers(0, n_folds, a.size)
+    glob = r.mean(); tabs = np.empty((n_folds, K, L))
+    for f in range(n_folds):
+        tr = fold != f
+        clk = np.zeros((K, L)); imp = np.zeros((K, L))
+        np.add.at(clk, (a[tr], k[tr]), r[tr]); np.add.at(imp, (a[tr], k[tr]), 1.0)
+        tabs[f] = (clk + prior * glob) / (imp + prior)
+    return tabs, fold

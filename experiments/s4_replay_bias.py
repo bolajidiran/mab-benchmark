@@ -79,7 +79,7 @@ def _replay(name, seed, item, click, acc_p, u, block=256):
     """Same process as s4_bcs_bridge.block_replay; also returns the final state."""
     ok = np.flatnonzero(u < acc_p)
     it, ck = item[ok], click[ok]
-    st = B._State(name, np.random.default_rng([seed, 11, ALGS6.index(name)]), B._G["prior"])
+    st = B._State(name, np.random.default_rng([seed, 11, B.ALGS7.index(name)]), B._G["prior"])
     n_acc, clk, pos, N = 0, 0.0, 0, ok.size
     while pos < N:
         end = min(pos + block, N)
@@ -103,6 +103,13 @@ def policy_distribution(st, t, n_mc=20_000, seed=0):
     if nm == "B2_UCB1":
         z = np.flatnonzero(st.n == 0); p = np.zeros(K)
         p[int(z[0]) if z.size else int(np.argmax(st.est + np.sqrt(2.0 * np.log(t) / st.n)))] = 1.0
+        return p
+    if nm == "B5_Greedy":
+        z = np.flatnonzero(st.n == 0); p = np.zeros(K)
+        if z.size:
+            p[int(z[0])] = 1.0
+        else:
+            best = np.flatnonzero(st.est == st.est.max()); p[best] = 1.0 / best.size
         return p
     rng = np.random.default_rng([seed, 17])
     th = rng.beta(st.a, st.b, size=(n_mc, K))

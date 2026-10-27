@@ -195,6 +195,10 @@ def pareto_and_guf(lat):
     bridge = json.loads((E.OUT / "s4_bcs_bridge.json").read_text())
     cal = bridge["calibration"]                 # item CTRs of the random log
     mu_star, mu_rand = cal["item_ctr_max"], cal["item_ctr_mean"]
+    f5 = E.OUT / "s4_b5_pooled.json"                                       # 1.4.0: mandatory greedy baseline
+    if f5.exists():
+        ctr["B5_Greedy"] = json.loads(f5.read_text())["mean_ctr"]
+        ms["B5_Greedy"] = 0.0      # not timed in step 5; an argmax over 80 means, cheaper than TS (L = 0)
     L_obd = {a: float(np.maximum(0, ms[a] / 0.5 - 1)) for a in ctr}       # per-row median time vs 0.5 ms
     # NCR on logged data: (mu* - CTR) / (mu* - mu_rand), with mu* the best item CTR and mu_rand the
     # mean item CTR of the uniform random log (the expected CTR of uniform Random).
@@ -202,8 +206,13 @@ def pareto_and_guf(lat):
                           for a in ctr}
     # the replay gate is BCS_R (replay integrity included, 1.3.0), as in the certifier
     gates["S4_OBD"] = json.loads((E.OUT / "s4_bcs_replay.json").read_text())["obd_random_only"]["BCS_R"]
-    # since 1.4.0 the gate needs the bootstrap lower bound (s4_bcs_lower_bound.py) to reach 0.9
+    # since 1.4.0 the gate needs the bootstrap lower bound to reach 0.9; over the seven
+    # algorithms of the mandatory set when s4_add_b5.py has run (s4_bcs_seven.json)
     lower = {"S4_OBD": json.loads((E.OUT / "s4_bcs_lower_bound.json").read_text())["BCS_R_lower_bound_5pct"]}
+    f7 = E.OUT / "s4_bcs_seven.json"
+    if f7.exists():
+        g7 = json.loads(f7.read_text())["seven_algorithms"]
+        gates["S4_OBD"], lower["S4_OBD"] = g7["BCS_R_point"], g7["BCS_R_lower_bound_5pct"]
     for st, pts in settings.items():
         pipe = guf.run_gap5_pipeline(pts, weights, bcs=gates[st], bcs_lower=lower.get(st))
         dom = pipe["dominated_by"]

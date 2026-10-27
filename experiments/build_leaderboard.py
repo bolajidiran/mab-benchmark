@@ -38,6 +38,11 @@ def main():
         fl = E.OUT / "s4_bcs_lower_bound.json"
         if fl.exists():
             bcs = bcs | {"BCS_R_lower_bound": json.loads(fl.read_text())["BCS_R_lower_bound_5pct"]}
+        f7 = E.OUT / "s4_bcs_seven.json"            # 1.4.0: the gate over the seven mandatory-set algorithms
+        if f7.exists():
+            g7 = json.loads(f7.read_text())["seven_algorithms"]
+            bcs = bcs | {"BCS_R": g7["BCS_R_point"], "rho_shuffle": g7["rho_shuffle"],
+                         "BCS_R_lower_bound": g7["BCS_R_lower_bound_5pct"], "gate_algorithms": g7["algorithms"]}
         runs = pd.read_csv(E.OUT / "s4_bcs_bridge_runs.csv")
         r = runs[runs.stream == "random_only"]
         tier2 = {a: r[r.algorithm == a].sort_values("run").ctr.to_numpy() for a in BASE + ["FG-TS"] if (r.algorithm == a).any()}

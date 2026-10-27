@@ -44,7 +44,19 @@ New experiments
   `bcs_error_rates.py` (false-pass and false-fail rates of the gate), `verdict_reversals.py`,
   `h1_comparability_234.py`.
 
-Tests: 172 (170 passed, 2 skipped on Python 3.13) (docs/test_report_1.4.0.txt).
+Full Open Bandit Dataset runs (cleaned Fix 1 to 5 caches)
+- `h4_ned_ers.py` reads `clean_random.npz` / `clean_bts.npz` when present and uses a
+  memory-light OPE path (`ope.prepare_stationary`, `estimate_prepared`, `bootstrap_prepared`,
+  `item_position_tables`; equal to the dense path, tested). H4a refuted on the full log,
+  H4b supported.
+- `s6_slate_replay.py`: block replay (equal in distribution to the row-by-row loop),
+  resumable, Holm correction against B0.
+- `s4_add_b5.py`, `s4_b5_pooled.py`: B5 Greedy on the S4 replay (uniform and pooled streams)
+  and Tier 1; the S4 gate over seven algorithms (point 0.933, lower bound 0.816: marginal).
+- `obd_preprocessing/rebuild_stream_pooled.py` rebuilds the pooled cache exactly.
+- `guf_anchor_check.py`: w1 = 0.62 (the 62.0% anchor) gives the same rankings as w1 = 0.6.
+
+Tests: 173 (171 passed, 2 skipped on Python 3.13) (docs/test_report_1.4.0.txt).
 
 ## 1.3.0
 

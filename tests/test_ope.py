@@ -70,3 +70,19 @@ def test_native_backend_equals_obp():
                        lam_switch=nat["lambdas"]["Switch-DR"], lam_dros=nat["lambdas"]["DRos"])
     for e in ope.ESTIMATORS:
         assert lib["values"][e] == pytest.approx(nat["values"][e], rel=1e-10, abs=1e-12), e
+
+
+def test_memory_light_path_equals_dense_path():
+    from mab_benchmark.analysis import ope as O
+    rng = np.random.default_rng(3); n, K, L = 3000, 12, 3
+    a = rng.integers(0, K, n); k = rng.integers(0, L, n); r = (rng.random(n) < 0.05).astype(float)
+    ps = np.full(n, 1.0 / K)
+    adKL = rng.dirichlet(np.ones(K), L).T                      # (K, L), columns sum to 1
+    q = O.cross_fitted_item_position_model(a, k, r, K, L, seed=1)
+    tabs, fold = O.item_position_tables(a, k, r, K, L, seed=1)
+    assert np.allclose(q, tabs[fold])
+    dense = O.estimate(r, a, ps, np.broadcast_to(adKL, (n, K, L)), k, q, backend="native")
+    prep = O.prepare_stationary(r, a, k, ps, adKL, tabs, fold)
+    light = O.estimate_prepared(*prep)
+    for e in O.ESTIMATORS:
+        assert light["values"][e] == pytest.approx(dense["values"][e], rel=1e-10, abs=1e-12)

@@ -13,7 +13,7 @@
     "replay integrity rho_shuffle >= 0.7": true
    },
    "reasons_not_higher": [
-    "BCS marginal: point 0.9332 passes but lower bound 0.8770 < 0.9"
+    "BCS marginal: point 0.9332 passes but lower bound 0.8158 < 0.9"
    ],
    "tier1_summary": {
     "B0_Random": {
@@ -1410,7 +1410,7 @@
      "BernoulliTS_Zozotown": 41.87286704746376
     },
     "c_R_replay_integrity": 1.0,
-    "rho_shuffle": 0.8285714285714287,
+    "rho_shuffle": 0.8928571428571429,
     "BCS_R": 0.9332,
     "band_R": "PASS",
     "starved_algorithms": [
@@ -1428,7 +1428,16 @@
      "Starved in replay (matched events < 0.5 x Random): B2_UCB1"
     ],
     "certifiable": true,
-    "BCS_R_lower_bound": 0.877
+    "BCS_R_lower_bound": 0.8158,
+    "gate_algorithms": [
+     "B0_Random",
+     "B1_EpsGreedy",
+     "B2_UCB1",
+     "B3_TS",
+     "BernoulliTS_Zozotown",
+     "FG-TS",
+     "B5_Greedy"
+    ]
    },
    "rules": {
     "alpha": 0.05,
@@ -1457,7 +1466,7 @@
     "replay integrity rho_shuffle >= 0.7": true
    },
    "reasons_not_higher": [
-    "BCS marginal: point 0.9332 passes but lower bound 0.8770 < 0.9"
+    "BCS marginal: point 0.9332 passes but lower bound 0.8158 < 0.9"
    ],
    "tier1_summary": {
     "B0_Random": {
@@ -2813,7 +2822,7 @@
      "BernoulliTS_Zozotown": 41.87286704746376
     },
     "c_R_replay_integrity": 1.0,
-    "rho_shuffle": 0.8285714285714287,
+    "rho_shuffle": 0.8928571428571429,
     "BCS_R": 0.9332,
     "band_R": "PASS",
     "starved_algorithms": [
@@ -2831,7 +2840,16 @@
      "Starved in replay (matched events < 0.5 x Random): B2_UCB1"
     ],
     "certifiable": true,
-    "BCS_R_lower_bound": 0.877
+    "BCS_R_lower_bound": 0.8158,
+    "gate_algorithms": [
+     "B0_Random",
+     "B1_EpsGreedy",
+     "B2_UCB1",
+     "B3_TS",
+     "BernoulliTS_Zozotown",
+     "FG-TS",
+     "B5_Greedy"
+    ]
    },
    "rules": {
     "alpha": 0.05,

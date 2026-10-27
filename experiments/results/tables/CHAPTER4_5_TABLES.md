@@ -192,14 +192,15 @@ L = mean over rounds of max(0, l_t / delta - 1). Machine: see latency_meta.json.
 | S4_SYNTHETIC_K50_T10000 | B5_Greedy | 0.9985 | 0.0176 | 0.0000 | yes |  |
 | S4_SYNTHETIC_K50_T10000 | B4_LinUCB | 0.2422 | 0.2382 | 0.0000 | yes |  |
 | S4_SYNTHETIC_K50_T10000 | B5L_GreedyLinear | 0.3393 | 0.0521 | 0.0000 | yes |  |
-| S4_OBD | B0_Random | 0.9658 | 0.0000 | 0.0000 | no | B1_EpsGreedy, B2_UCB1, B3_TS, FG-TS, BernoulliTS_Zozotown |
-| S4_OBD | B1_EpsGreedy | 0.8052 | 0.0000 | 0.0000 | no | BernoulliTS_Zozotown |
-| S4_OBD | B2_UCB1 | 0.9496 | 0.0000 | 0.0000 | no | B1_EpsGreedy, B3_TS, FG-TS, BernoulliTS_Zozotown |
-| S4_OBD | B3_TS | 0.8743 | 0.0000 | 0.0000 | no | B1_EpsGreedy, FG-TS, BernoulliTS_Zozotown |
-| S4_OBD | FG-TS | 0.8718 | 0.0000 | 0.0000 | no | B1_EpsGreedy, BernoulliTS_Zozotown |
+| S4_OBD | B0_Random | 0.9658 | 0.0000 | 0.0000 | no | B1_EpsGreedy, B2_UCB1, B3_TS, FG-TS, BernoulliTS_Zozotown, B5_Greedy |
+| S4_OBD | B1_EpsGreedy | 0.8052 | 0.0000 | 0.0000 | no | BernoulliTS_Zozotown, B5_Greedy |
+| S4_OBD | B2_UCB1 | 0.9496 | 0.0000 | 0.0000 | no | B1_EpsGreedy, B3_TS, FG-TS, BernoulliTS_Zozotown, B5_Greedy |
+| S4_OBD | B3_TS | 0.8743 | 0.0000 | 0.0000 | no | B1_EpsGreedy, FG-TS, BernoulliTS_Zozotown, B5_Greedy |
+| S4_OBD | FG-TS | 0.8718 | 0.0000 | 0.0000 | no | B1_EpsGreedy, BernoulliTS_Zozotown, B5_Greedy |
 | S4_OBD | BernoulliTS_Zozotown | 0.6181 | 0.0000 | 0.0000 | yes |  |
-| S4_OBD | B4_LinUCB | 0.9886 | 0.0000 | 0.0000 | no | B0_Random, B1_EpsGreedy, B2_UCB1, B3_TS, FG-TS, BernoulliTS_Zozotown |
-| S4_OBD | B4h_HybridLinUCB | 0.8371 | 0.8971 | 0.0000 | no | B1_EpsGreedy, BernoulliTS_Zozotown |
+| S4_OBD | B4_LinUCB | 0.9886 | 0.0000 | 0.0000 | no | B0_Random, B1_EpsGreedy, B2_UCB1, B3_TS, FG-TS, BernoulliTS_Zozotown, B5_Greedy |
+| S4_OBD | B4h_HybridLinUCB | 0.8371 | 0.8971 | 0.0000 | no | B1_EpsGreedy, BernoulliTS_Zozotown, B5_Greedy |
+| S4_OBD | B5_Greedy | 0.6430 | 0.0000 | 0.0000 | no | BernoulliTS_Zozotown |
 
 NCR = regret / expected Random regret (synthetic); on S4 OBD, (mu* - CTR) / (mu* - mu_rand) from the random log's item CTRs.
 
@@ -210,7 +211,7 @@ NCR = regret / expected Random regret (synthetic); on S4 OBD, (mu* - CTR) / (mu*
 | S1_K10_T10000 | B3_TS < FG-TS < B5_Greedy < B2_UCB1 < B1_EpsGreedy < B0_Random | no | 2 | n/a (no Tier 2) | n/a | not computed | no |
 | S3_K10_T10000 | B2_UCB1 < FG-TS < B3_TS < B1_EpsGreedy < B5_Greedy < B0_Random | yes | 1 | n/a (no Tier 2) | n/a | not computed | no |
 | S4_SYNTHETIC_K50_T10000 | B4_LinUCB < B5L_GreedyLinear < B2_UCB1 < B1_EpsGreedy < B0_Random < FG-TS < B3_TS < B5_Greedy | no | 3 | n/a (no Tier 2) | n/a | not computed | no |
-| S4_OBD | BernoulliTS_Zozotown < B1_EpsGreedy < FG-TS < B3_TS < B2_UCB1 < B0_Random < B4_LinUCB < B4h_HybridLinUCB | no | 2 | 0.9332 | 0.8770 | marginal | no |
+| S4_OBD | BernoulliTS_Zozotown < B5_Greedy < B1_EpsGreedy < FG-TS < B3_TS < B2_UCB1 < B0_Random < B4_LinUCB < B4h_HybridLinUCB | no | 2 | 0.9332 | 0.8158 | marginal | no |
 
 ## Figure 5.1 data. FG-TS lambda sweep
 

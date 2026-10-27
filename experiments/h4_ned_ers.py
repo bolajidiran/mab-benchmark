@@ -49,6 +49,17 @@ def load(obd: Path, policy: str):
     run on pandas 3). Positions are 1..3 in the files and 0..2 here; the context is the
     one-hot encoding of the four user features, as in obp."""
     sys.path.insert(0, str(OBP_SRC))
+    cache = obd / f"clean_{policy}.npz"
+    if cache.exists():
+        # the Fix 1 to 5 cleaned cache of obd_preprocessing (duplicates removed, time order
+        # checked), the data of Chapter Four; positions are 1..3 in the cache
+        z = np.load(cache)
+        fb = {"n_rounds": int(z["item"].size), "action": z["item"].astype(int), "position": z["pos"].astype(int) - 1,
+              "reward": z["click"].astype(float), "pscore": z["pscore"].astype(float), "context": None}
+        if policy == "random":
+            u = z["user"].astype(int)
+            fb["context"] = np.concatenate([np.eye(u[:, j].max() + 1)[u[:, j]] for j in range(u.shape[1])], axis=1)
+        return None, fb
     d = pd.read_csv(obd / policy / "all" / "all.csv", index_col=0)
     ctx = pd.get_dummies(d[[f"user_feature_{i}" for i in range(4)]].astype(str)).to_numpy(float)
     fb = {"n_rounds": len(d), "action": d.item_id.to_numpy(int), "position": d.position.to_numpy(int) - 1,
@@ -99,7 +110,8 @@ def h4a(fb_rand, out_dir, tag):
     rows = []
     learner = ipw_learner(fb_rand, 0)
     ctx = fb_rand["context"]
-    ipw_slates = learner.predict(context=ctx).argmax(axis=1)            # (n, K): item per position
+    uniq, inv = np.unique(ctx, axis=0, return_inverse=True)            # at most 2,400 user profiles on OBD
+    ipw_slates = learner.predict(context=uniq).argmax(axis=1)[np.asarray(inv).ravel()]   # (n, K): item per position
     for seed in SEEDS_NED:
         rng = np.random.default_rng(seed)
         bts = bts_policy(seed)
@@ -141,7 +153,8 @@ def h4b(fb_rand, fb_bts, out_dir, tag, n_rep=20, n_boot=200):
     bts = bts_policy(0)
     ad_full = bts.compute_batch_action_dist(n_rounds=1, n_sim=100_000)[0]  # (A, K), stationary
     r, a, ps, k = fb_rand["reward"][ev], fb_rand["action"][ev], fb_rand["pscore"][ev], fb_rand["position"][ev]
-    q = OPE.cross_fitted_item_position_model(fb_rand["action"], fb_rand["position"], fb_rand["reward"], A, K, seed=0)[ev]
+    tabs, fold_all = OPE.item_position_tables(fb_rand["action"], fb_rand["position"], fb_rand["reward"], A, K, seed=0)
+    fold = fold_all[ev]
     w_all = ad_full[a, k] / ps
     ess_frac = ERS.kish_ess(w_all) / w_all.size
     names = list(OPE.ESTIMATORS) + ["Replayer"]
@@ -150,19 +163,22 @@ def h4b(fb_rand, fb_bts, out_dir, tag, n_rep=20, n_boot=200):
     for rep in range(n_rep):
         rng = np.random.default_rng(1000 + rep)
         i = rng.integers(0, ev.size, ev.size)
-        ad = np.broadcast_to(ad_full, (i.size, A, K))
-        est = OPE.estimate(r[i], a[i], ps[i], ad, k[i], q[i], backend="native")
+        prep = OPE.prepare_stationary(r[i], a[i], k[i], ps[i], ad_full, tabs, fold[i])   # memory-light, equal to the dense path
+        est = OPE.estimate_prepared(*prep, lam_switch=None if lam is None else lam["Switch-DR"],
+                                    lam_dros=None if lam is None else lam["DRos"])
         if lam is None:
             lam = est["lambdas"]
-        ci = OPE.bootstrap_ci(r[i], a[i], ps[i], ad, k[i], q[i], estimators=OPE.ESTIMATORS, n_boot=n_boot, seed=rep,
-                              lam_switch=lam["Switch-DR"], lam_dros=lam["DRos"])
+        ci = OPE.bootstrap_prepared(*prep, estimators=OPE.ESTIMATORS, n_boot=n_boot, seed=rep,
+                                    lam_switch=lam["Switch-DR"], lam_dros=lam["DRos"])
         for e in OPE.ESTIMATORS:
             res[e]["estimates"].append(est["values"][e]); res[e]["lower"].append(ci[e][0]); res[e]["upper"].append(ci[e][1])
         # replayer: accept a round when the target's sampled item at the logged position equals the logged item
         cum = np.cumsum(ad_full / ad_full.sum(axis=0, keepdims=True), axis=0)     # (A, K)
         def replay(idx, g):
-            u = g.random(idx.size)
-            samp = np.array([np.searchsorted(cum[:, kk], uu) for kk, uu in zip(k[idx], u)])
+            u = g.random(idx.size); kk = k[idx]; samp = np.empty(idx.size, int)
+            for pos in range(K):                                   # vectorised inverse-CDF draw per position
+                m_ = kk == pos
+                samp[m_] = np.minimum(np.searchsorted(cum[:, pos], u[m_]), A - 1)
             m = samp == a[idx]
             return r[idx][m].mean() if m.any() else 0.0
         g = np.random.default_rng(rep)

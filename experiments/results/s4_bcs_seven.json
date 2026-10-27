@@ -1,0 +1,129 @@
+{
+ "T_tier1": 14315,
+ "c2": 1.0,
+ "c3": 0.7326,
+ "B5": {
+  "tier2_mean_ctr": 0.004092447324025739,
+  "tier2_mean_ctr_shuffled": 0.003661171420950725,
+  "tier1_mean_regret": 49.99973557671831,
+  "matched_ratio_vs_random": 0.9780950675372108,
+  "starved": false,
+  "ctr_shuffle_wilcoxon_p": 0.08406547829508781
+ },
+ "six_algorithms": {
+  "algorithms": [
+   "B0_Random",
+   "B1_EpsGreedy",
+   "B2_UCB1",
+   "B3_TS",
+   "BernoulliTS_Zozotown",
+   "FG-TS"
+  ],
+  "BCS_R_point": 0.9332,
+  "rho_S": 0.942857142857143,
+  "rho_shuffle": 0.8285714285714287,
+  "BCS_R_lower_bound_5pct": 0.877,
+  "BCS_R_ci95": [
+   0.8566,
+   0.9332
+  ],
+  "P(BCS_R >= 0.9)": 0.8526,
+  "rho_shuffle_lower_bound_5pct": 0.5428571428571429,
+  "rho_shuffle_hard_requirement_met": true,
+  "gate": {
+   "bcs": 0.93315,
+   "threshold": 0.9,
+   "lower_bound": 0.8770275510204082,
+   "status": "marginal",
+   "certifiable": false
+  }
+ },
+ "seven_algorithms": {
+  "algorithms": [
+   "B0_Random",
+   "B1_EpsGreedy",
+   "B2_UCB1",
+   "B3_TS",
+   "BernoulliTS_Zozotown",
+   "FG-TS",
+   "B5_Greedy"
+  ],
+  "BCS_R_point": 0.9332,
+  "rho_S": 0.9642857142857145,
+  "rho_shuffle": 0.8928571428571429,
+  "BCS_R_lower_bound_5pct": 0.8158,
+  "BCS_R_ci95": [
+   0.7852,
+   0.9332
+  ],
+  "P(BCS_R >= 0.9)": 0.7608,
+  "rho_shuffle_lower_bound_5pct": 0.39285714285714296,
+  "rho_shuffle_hard_requirement_met": true,
+  "gate": {
+   "bcs": 0.93315,
+   "threshold": 0.9,
+   "lower_bound": 0.81580306122449,
+   "status": "marginal",
+   "certifiable": false
+  }
+ },
+ "tier1_ranking_seven": [
+  "BernoulliTS_Zozotown",
+  "B1_EpsGreedy",
+  "B5_Greedy",
+  "B3_TS",
+  "FG-TS",
+  "B2_UCB1",
+  "B0_Random"
+ ],
+ "tier2_ranking_seven": [
+  "BernoulliTS_Zozotown",
+  "B1_EpsGreedy",
+  "B5_Greedy",
+  "B3_TS",
+  "FG-TS",
+  "B0_Random",
+  "B2_UCB1"
+ ],
+ "provenance": {
+  "mab_benchmark": "1.4.0",
+  "stream_layout": "1.2.0",
+  "seeds": [
+   1000,
+   1001,
+   1002,
+   1003,
+   1004,
+   1005,
+   1006,
+   1007,
+   1008,
+   1009,
+   1010,
+   1011,
+   1012,
+   1013,
+   1014,
+   1015,
+   1016,
+   1017,
+   1018,
+   1019,
+   1020,
+   1021,
+   1022,
+   1023,
+   1024,
+   1025,
+   1026,
+   1027,
+   1028,
+   1029
+  ],
+  "n_runs": 30,
+  "python": "3.13.16",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v165-x86_64-with-glibc2.39"
+ }
+}

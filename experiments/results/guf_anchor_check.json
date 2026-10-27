@@ -1,0 +1,137 @@
+{
+ "anchor": {
+  "studies_regret_primary": 145,
+  "studies": 234,
+  "share": 0.6197
+ },
+ "settings": {
+  "S1_K10_T10000": {
+   "ranking_w1_0.60": [
+    "B3_TS",
+    "FG-TS",
+    "B5_Greedy",
+    "B2_UCB1",
+    "B1_EpsGreedy",
+    "B0_Random"
+   ],
+   "ranking_w1_0.62": [
+    "B3_TS",
+    "FG-TS",
+    "B5_Greedy",
+    "B2_UCB1",
+    "B1_EpsGreedy",
+    "B0_Random"
+   ],
+   "identical": true
+  },
+  "S3_K10_T10000": {
+   "ranking_w1_0.60": [
+    "B2_UCB1",
+    "FG-TS",
+    "B3_TS",
+    "B1_EpsGreedy",
+    "B5_Greedy",
+    "B0_Random"
+   ],
+   "ranking_w1_0.62": [
+    "B2_UCB1",
+    "FG-TS",
+    "B3_TS",
+    "B1_EpsGreedy",
+    "B5_Greedy",
+    "B0_Random"
+   ],
+   "identical": true
+  },
+  "S4_OBD": {
+   "ranking_w1_0.60": [
+    "BernoulliTS_Zozotown",
+    "B5_Greedy",
+    "B1_EpsGreedy",
+    "FG-TS",
+    "B3_TS",
+    "B2_UCB1",
+    "B0_Random",
+    "B4_LinUCB",
+    "B4h_HybridLinUCB"
+   ],
+   "ranking_w1_0.62": [
+    "BernoulliTS_Zozotown",
+    "B5_Greedy",
+    "B1_EpsGreedy",
+    "FG-TS",
+    "B3_TS",
+    "B2_UCB1",
+    "B0_Random",
+    "B4_LinUCB",
+    "B4h_HybridLinUCB"
+   ],
+   "identical": true
+  },
+  "S4_SYNTHETIC_K50_T10000": {
+   "ranking_w1_0.60": [
+    "B4_LinUCB",
+    "B5L_GreedyLinear",
+    "B2_UCB1",
+    "B1_EpsGreedy",
+    "B0_Random",
+    "FG-TS",
+    "B3_TS",
+    "B5_Greedy"
+   ],
+   "ranking_w1_0.62": [
+    "B4_LinUCB",
+    "B5L_GreedyLinear",
+    "B2_UCB1",
+    "B1_EpsGreedy",
+    "B0_Random",
+    "FG-TS",
+    "B3_TS",
+    "B5_Greedy"
+   ],
+   "identical": true
+  }
+ },
+ "all_identical": true,
+ "provenance": {
+  "mab_benchmark": "1.4.0",
+  "stream_layout": "1.2.0",
+  "seeds": [
+   1000,
+   1001,
+   1002,
+   1003,
+   1004,
+   1005,
+   1006,
+   1007,
+   1008,
+   1009,
+   1010,
+   1011,
+   1012,
+   1013,
+   1014,
+   1015,
+   1016,
+   1017,
+   1018,
+   1019,
+   1020,
+   1021,
+   1022,
+   1023,
+   1024,
+   1025,
+   1026,
+   1027,
+   1028,
+   1029
+  ],
+  "n_runs": 30,
+  "python": "3.13.16",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v165-x86_64-with-glibc2.39"
+ }
+}
