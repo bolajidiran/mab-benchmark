@@ -8,7 +8,7 @@ its absence made published results incomparable (62 papers, March 2024, extended
    in one setting does not transfer to another. S1 accepts T in {500, 2,000, 10,000};
    S2 accepts T in {1,000, 10,000}; S3 runs K = 10, T = 10,000 with 10 change-points;
    S5 runs K = 500, T in {50, 100, 200}.
-2. **Mandatory baselines.** B0 to B3 run in every cell. A study without all four is
+2. **Mandatory baselines.** B0 to B3 and B5 (Greedy, pure exploitation; the greedy linear model in S4) run in every cell. A study without all five is
    marked "baseline incomplete" and cannot be certified.
 3. **Seeds.** Run i uses `SEED_TABLE[i]`. The environment draws its instance from
    `default_rng(seed)`; rewards and the algorithm's randomness come from two child

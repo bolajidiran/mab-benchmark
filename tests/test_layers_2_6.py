@@ -41,11 +41,11 @@ def test_no_flag_on_a_stationary_stream():
     assert mpo.log["change_point_flags"] == []
 
 
-def test_threshold_is_ucb_shaped_and_lambda_makes_it_respond_faster():
+def test_threshold_is_a_fixed_window_rule_independent_of_lambda():
     a = MetaPolicyOrchestrator(ThompsonSampling(3), window=100)
     b = MetaPolicyOrchestrator(ThompsonSampling(3), window=100, lam=0.5)
     assert np.isclose(a.threshold(1000), np.sqrt(2 * np.log(1000) / 100))
-    assert b.threshold(1000) < a.threshold(1000)
+    assert b.threshold(1000) == a.threshold(1000)      # decoupled from lambda in 1.4.0
 
 
 def test_wrapping_without_flags_changes_nothing():

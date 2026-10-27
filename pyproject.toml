@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mab-benchmark"
-version = "1.3.0"
+version = "1.4.0"
 description = "Unified benchmark and performance model for multi-armed bandit recommender systems: five settings, mandatory baselines, a pre-registered statistical protocol, the GUF, CCM and BCS, replay-bias diagnostics and OPE."
 readme = "README.md"
 license = "MIT"

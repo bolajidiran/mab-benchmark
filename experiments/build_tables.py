@@ -177,13 +177,16 @@ def ncr_runs(cell, alg):
 
 
 def pareto_and_guf(lat):
-    """GUF on (NCR, L, CCM), all dimensionless with 0 = ideal; the setting's BCS is a gate."""
+    """GUF on (NCR, L, V_bw), all dimensionless with 0 = ideal; the setting's BCS is a gate."""
     weights = [0.4, 0.5, 0.6, 0.7, 0.8]
     allrows, guf_rows, rank_rows = [], [], []
     settings, gates = {}, {}
     for cell in ["S1_K10_T10000", "S3_K10_T10000", "S4_SYNTHETIC_K50_T10000"]:
         L = lat[lat.cell == cell].set_index("algorithm")["L_stress_0.5ms"]
-        C = lat[lat.cell == cell].set_index("algorithm")["CCM_stress_0.5ms"]
+        # since 1.4.0 the third GUF term is the bandwidth violation V_bw, not the CCM
+        # (whose latency part duplicated L); the payload of an arm index is far below
+        # every budget, so V_bw = 0 here (measured in run_resource_profile.py)
+        C = lat[lat.cell == cell].set_index("algorithm")["L_stress_0.5ms"] * 0.0
         names = [a for a in E.algs_for(cell) if a != "BernoulliTS_uniform"]
         settings[cell] = {a: (float(np.nanmean(ncr_runs(cell, a))), float(L[a]), float(C[a])) for a in names}
         gates[cell] = None                      # synthetic: no Tier 2 evidence, gate not passed
@@ -195,15 +198,18 @@ def pareto_and_guf(lat):
     L_obd = {a: float(np.maximum(0, ms[a] / 0.5 - 1)) for a in ctr}       # per-row median time vs 0.5 ms
     # NCR on logged data: (mu* - CTR) / (mu* - mu_rand), with mu* the best item CTR and mu_rand the
     # mean item CTR of the uniform random log (the expected CTR of uniform Random).
-    settings["S4_OBD"] = {a: (max(0.0, (mu_star - ctr[a]) / (mu_star - mu_rand)), L_obd[a], 0.5 * L_obd[a])
+    settings["S4_OBD"] = {a: (max(0.0, (mu_star - ctr[a]) / (mu_star - mu_rand)), L_obd[a], 0.0)
                           for a in ctr}
-    gates["S4_OBD"] = bridge["bcs_variants"][PRIMARY_BCS]["BCS"]
+    # the replay gate is BCS_R (replay integrity included, 1.3.0), as in the certifier
+    gates["S4_OBD"] = json.loads((E.OUT / "s4_bcs_replay.json").read_text())["obd_random_only"]["BCS_R"]
+    # since 1.4.0 the gate needs the bootstrap lower bound (s4_bcs_lower_bound.py) to reach 0.9
+    lower = {"S4_OBD": json.loads((E.OUT / "s4_bcs_lower_bound.json").read_text())["BCS_R_lower_bound_5pct"]}
     for st, pts in settings.items():
-        pipe = guf.run_gap5_pipeline(pts, weights, bcs=gates[st])
+        pipe = guf.run_gap5_pipeline(pts, weights, bcs=gates[st], bcs_lower=lower.get(st))
         dom = pipe["dominated_by"]
         for a, (r, l, c) in pts.items():
             allrows.append({"setting": st, "algorithm": a, "NCR": r, "L (0.5 ms)": l,
-                            "CCM": c, "Pareto-optimal": "yes" if not dom[a] else "no",
+                            "V_bw": c, "Pareto-optimal": "yes" if not dom[a] else "no",
                             "dominated by": ", ".join(dom[a])})
         ranks = {}
         for w1, v in pipe["sweep"]["by_w1"].items():
@@ -217,10 +223,11 @@ def pareto_and_guf(lat):
                           "identical across sweep": "yes" if stable else "no",
                           "distinct rankings in sweep": len(changes),
                           "BCS": "n/a (no Tier 2)" if g["bcs"] is None else round(g["bcs"], 4),
+                          "BCS lower bound": lower.get(st, "n/a"), "gate status": g.get("status", "n/a"),
                           "certifiable": "yes" if g["certifiable"] else "no"})
     p, g, r = pd.DataFrame(allrows), pd.DataFrame(guf_rows), pd.DataFrame(rank_rows)
     save(p, "table_4_14a_pareto"); save(g, "table_4_15_4_17_4_19_guf_values"); save(r, "table_4_16_4_18_4_20_guf_rankings")
-    md_table("Table 4.14a. Pareto characterisation on (NCR, L, CCM) with measured latency", p,
+    md_table("Table 4.14a. Pareto characterisation on (NCR, L, V_bw) with measured latency", p,
              "NCR = regret / expected Random regret (synthetic); on S4 OBD, (mu* - CTR) / (mu* - mu_rand) "
              "from the random log's item CTRs.")
     md_table("Tables 4.16 / 4.18 / 4.20. Normalised GUF ranking across the w1 sweep, with the BCS gate", r)

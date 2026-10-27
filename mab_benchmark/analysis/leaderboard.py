@@ -22,7 +22,7 @@ Workflow
 >>> from mab_benchmark import BenchmarkRunner
 >>> from mab_benchmark.analysis.certification import Certifier
 >>> runner = BenchmarkRunner(n_runs=30)
->>> suite  = runner.baseline_sweep()                       # B0 to B3
+>>> suite  = runner.baseline_sweep()                       # B0 to B3 and B5
 >>> suite["MyAlg"] = runner.full_suite(MyAlg, {})
 >>> cert   = Certifier().certify("MyAlg", suite, bcs=bcs_result)
 >>> sub    = LeaderboardSubmitter("MyAlg", paper_url, code_url).build(suite, cert)

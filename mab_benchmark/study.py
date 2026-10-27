@@ -20,13 +20,18 @@ Example (examples/study_s1.yaml):
         params: {K: 10, T: 10000}
         label: S1_K10_T10000        # optional; default "<environment>_K<K>_T<T>"
     metrics: [mean_regret, ncr]     # registry names
-    include_mandatory_baselines: true   # default: B0 to B3 are added if missing
+    include_mandatory_baselines: true   # default: B0 to B3 and B5 are added if missing
     output: results/s1-primary      # directory; created if absent
+    regimes: [2G, 4G, WiFi]         # optional; connectivity regimes the CCM is judged under
 
 Outputs in the output directory
   runs.csv       one row per (setting, algorithm, run): seed, regret, random_regret
   summary.json   per setting: metrics per algorithm, statistical report, ranking,
                  the study configuration and the provenance block
+  manifest.json  the hardware and regime manifest (mandatory since 1.4.0): processor,
+                 core count, memory, operating system, Python and NumPy versions, and the
+                 connectivity regimes (latency budget and bandwidth budget) under which
+                 the CCM of the study is judged. A study without it cannot be certified.
 """
 
 from __future__ import annotations
@@ -42,9 +47,9 @@ from mab_benchmark import registry as R
 from mab_benchmark.analysis.statistics import StatisticalAnalyser
 from mab_benchmark.runner import SEED_TABLE, STREAM_LAYOUT, BenchmarkRunner
 
-MANDATORY = ("B0_Random", "B1_EpsGreedy", "B2_UCB1", "B3_TS")
+MANDATORY = ("B0_Random", "B1_EpsGreedy", "B2_UCB1", "B3_TS", "B5_Greedy")
 TOP_KEYS = {"name", "n_runs", "algorithms", "settings", "metrics", "include_mandatory_baselines",
-            "output", "seeds"}
+            "output", "seeds", "regimes"}
 
 
 class StudyConfigError(ValueError):
@@ -90,9 +95,14 @@ def validate_config(cfg) -> dict:
            "settings": [],
            "metrics": list(cfg.get("metrics", ["mean_regret", "ncr"])),
            "include_mandatory_baselines": bool(cfg.get("include_mandatory_baselines", True)),
-           "output": cfg.get("output")}
+           "output": cfg.get("output"),
+           "regimes": list(cfg.get("regimes", ["2G", "4G", "WiFi"]))}
     if "seeds" in cfg:
         raise StudyConfigError("seeds are fixed by the pre-registered SEED_TABLE and cannot be set in a study")
+    from mab_benchmark.analysis.guf import REGIMES
+    bad = [r for r in out["regimes"] if r not in REGIMES]
+    if bad or not out["regimes"]:
+        raise StudyConfigError(f"regimes must be a non-empty subset of {sorted(REGIMES)}, got {out['regimes']}")
     if out["n_runs"] < 30:
         raise StudyConfigError(f"n_runs must be >= 30 (Requirement 1), got {out['n_runs']}")
     for s in cfg["settings"]:
@@ -131,7 +141,8 @@ def run_study(cfg: dict, verbose: bool = False) -> dict:
     rows, summary = [], {"name": cfg["name"], "config": cfg, "settings": {},
                          "provenance": {"mab_benchmark": _version(), "stream_layout": STREAM_LAYOUT,
                                         "seeds": seeds, "python": platform.python_version(),
-                                        "numpy": np.__version__, "platform": platform.platform()}}
+                                        "numpy": np.__version__, "platform": platform.platform()},
+                         "manifest": hardware_regime_manifest(cfg["regimes"])}
     names = [a.get("label", a["name"]) for a in cfg["algorithms"]]
     complete = all(b in names for b in MANDATORY)
     for st in cfg["settings"]:
@@ -172,7 +183,27 @@ def run_study(cfg: dict, verbose: bool = False) -> dict:
         with open(out / "runs.csv", "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
         (out / "summary.json").write_text(json.dumps(_jsonable(summary), indent=1), encoding="utf-8")
+        (out / "manifest.json").write_text(json.dumps(summary["manifest"], indent=1), encoding="utf-8")
     return summary
+
+
+def hardware_regime_manifest(regimes=("2G", "4G", "WiFi")) -> dict:
+    """The hardware and regime manifest that every study declaration must output (1.4.0).
+    Latency is a property of the machine, so a CCM value is interpretable only next to
+    the hardware that produced it and the regimes it was judged under."""
+    import os
+    from mab_benchmark.analysis.guf import REGIMES
+    mem = None
+    try:
+        mem = round(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30, 2)
+    except (ValueError, OSError, AttributeError):                 # pragma: no cover
+        pass
+    return {"mab_benchmark": _version(),
+            "hardware": {"processor": platform.processor() or platform.machine(), "machine": platform.machine(),
+                         "logical_cores": os.cpu_count(), "memory_gib": mem, "os": platform.platform()},
+            "software": {"python": platform.python_version(), "numpy": np.__version__},
+            "regimes": {r: dict(REGIMES[r]) for r in regimes},
+            "timing": "wall-clock perf_counter_ns around choose_arm + update, single process"}
 
 
 def _version():

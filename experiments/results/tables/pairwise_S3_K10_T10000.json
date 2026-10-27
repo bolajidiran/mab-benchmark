@@ -2,7 +2,7 @@
  "FG-TS vs B2_UCB1": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.005,
+  "p_threshold": 0.0033333333333333335,
   "significant": true,
   "better": "B2_UCB1",
   "cohens_d": 3.4179,
@@ -13,7 +13,7 @@
  "FG-TS vs B1_EpsGreedy": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.005555555555555556,
+  "p_threshold": 0.0035714285714285718,
   "significant": true,
   "better": "FG-TS",
   "cohens_d": -2.3067,
@@ -24,7 +24,7 @@
  "FG-TS vs B0_Random": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.00625,
+  "p_threshold": 0.0038461538461538464,
   "significant": true,
   "better": "FG-TS",
   "cohens_d": -9.1379,
@@ -35,7 +35,7 @@
  "B3_TS vs B2_UCB1": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.0071428571428571435,
+  "p_threshold": 0.004166666666666667,
   "significant": true,
   "better": "B2_UCB1",
   "cohens_d": 4.011,
@@ -46,7 +46,7 @@
  "B3_TS vs B0_Random": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.008333333333333333,
+  "p_threshold": 0.004545454545454546,
   "significant": true,
   "better": "B3_TS",
   "cohens_d": -6.191,
@@ -57,7 +57,7 @@
  "B2_UCB1 vs B1_EpsGreedy": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.01,
+  "p_threshold": 0.005,
   "significant": true,
   "better": "B2_UCB1",
   "cohens_d": -4.6147,
@@ -68,7 +68,7 @@
  "B2_UCB1 vs B0_Random": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.0125,
+  "p_threshold": 0.005555555555555556,
   "significant": true,
   "better": "B2_UCB1",
   "cohens_d": -14.7897,
@@ -76,10 +76,21 @@
   "magnitude": "large",
   "claim": "significant and large \u2014 B2_UCB1 is better"
  },
+ "B2_UCB1 vs B5_Greedy": {
+  "stat": 0.0,
+  "p_raw": 1.862645149230957e-09,
+  "p_threshold": 0.00625,
+  "significant": true,
+  "better": "B2_UCB1",
+  "cohens_d": -3.838,
+  "a12": 1.0,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 B2_UCB1 is better"
+ },
  "B1_EpsGreedy vs B0_Random": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.016666666666666666,
+  "p_threshold": 0.0071428571428571435,
   "significant": true,
   "better": "B1_EpsGreedy",
   "cohens_d": -3.6936,
@@ -87,10 +98,21 @@
   "magnitude": "large",
   "claim": "significant and large \u2014 B1_EpsGreedy is better"
  },
+ "FG-TS vs B5_Greedy": {
+  "stat": 1.0,
+  "p_raw": 3.725290298461914e-09,
+  "p_threshold": 0.008333333333333333,
+  "significant": true,
+  "better": "FG-TS",
+  "cohens_d": -2.335,
+  "a12": 0.9511,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 FG-TS is better"
+ },
  "FG-TS vs B3_TS": {
   "stat": 8.0,
   "p_raw": 4.6566128730773926e-08,
-  "p_threshold": 0.025,
+  "p_threshold": 0.01,
   "significant": true,
   "better": "FG-TS",
   "cohens_d": -1.1943,
@@ -98,15 +120,48 @@
   "magnitude": "large",
   "claim": "significant and large \u2014 FG-TS is better"
  },
+ "B3_TS vs B5_Greedy": {
+  "stat": 11.0,
+  "p_raw": 1.0244548320770264e-07,
+  "p_threshold": 0.0125,
+  "significant": true,
+  "better": "B3_TS",
+  "cohens_d": -1.5731,
+  "a12": 0.8856,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 B3_TS is better"
+ },
+ "B0_Random vs B5_Greedy": {
+  "stat": 11.0,
+  "p_raw": 1.0244548320770264e-07,
+  "p_threshold": 0.016666666666666666,
+  "significant": true,
+  "better": "B5_Greedy",
+  "cohens_d": 1.7706,
+  "a12": 0.1122,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 B5_Greedy is better"
+ },
  "B3_TS vs B1_EpsGreedy": {
   "stat": 14.0,
   "p_raw": 2.0489096641540527e-07,
-  "p_threshold": 0.05,
+  "p_threshold": 0.025,
   "significant": true,
   "better": "B3_TS",
   "cohens_d": -1.1979,
   "a12": 0.7956,
   "magnitude": "large",
   "claim": "significant and large \u2014 B3_TS is better"
+ },
+ "B1_EpsGreedy vs B5_Greedy": {
+  "stat": 75.0,
+  "p_raw": 0.0007296018302440643,
+  "p_threshold": 0.05,
+  "significant": true,
+  "better": "B1_EpsGreedy",
+  "cohens_d": -0.6594,
+  "a12": 0.6767,
+  "magnitude": "medium",
+  "claim": "significant and medium \u2014 B1_EpsGreedy is better"
  }
 }

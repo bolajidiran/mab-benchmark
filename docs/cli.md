@@ -14,7 +14,7 @@ settings:
     params: {K: 10, T: 10000}
     label: S1_K10_T10000
 metrics: [mean_regret, sd_regret, ncr]
-include_mandatory_baselines: true   # B0 to B3 are added if absent
+include_mandatory_baselines: true   # B0 to B3 and B5 are added if absent
 output: results/s1-primary
 ```
 

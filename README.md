@@ -10,7 +10,7 @@ Supervisors: Professor O.A. Enikuomehin and Professor A. Rahman.
 
 This repository holds the benchmark of the thesis *Developing a Unified Performance Model of
 Multi-Armed Bandit Recommender Systems*. It defines five benchmark settings (S1 to S5), four
-mandatory baselines (B0 to B3), a fixed statistical protocol, the Grand Unified Optimisation
+mandatory baselines (B0 to B3 and B5 Greedy), a fixed statistical protocol, the Grand Unified Optimisation
 Function (GUF) with its Contextual Constraint Metric (CCM), the Bridge Compliance Score (BCS), the
 certification levels C1, C3 and C4 with a repository leaderboard, the Meta-Policy Orchestrator
 (architecture Layer 2) and the counterfactual explainer (Layer 6). Since 1.3.0 the GUF is
@@ -26,7 +26,7 @@ The state of every component, with two verdicts each (up to date? validated?), i
 
 ```bash
 pip install "mab-benchmark[yaml]"          # from PyPI; or, in a clone: pip install -e ".[dev]"
-mab-benchmark run examples/study_s1.yaml   # FG-TS and B0 to B3 on S1, 30 seeded runs
+mab-benchmark run examples/study_s1.yaml   # FG-TS and B0 to B3 and B5 on S1, 30 seeded runs
 pytest -q                                  # the test suite, in a clone
 ```
 

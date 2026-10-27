@@ -10,13 +10,13 @@ from mab_benchmark.analysis.certification import Certifier
 from mab_benchmark.analysis.leaderboard import Leaderboard, LeaderboardSubmitter
 
 CELLS = ["S1_K10_T10000", "S2_K10_T1000", "S3_K10_T10000", "S4_SYNTHETIC_K50_T10000", "S5_K500_T100"]
-GOOD_BCS = BCSCalculator.compute(0.95, 0.95, 10, 10_000)      # PASS, rho >= 0.7, e <= 0.2
+GOOD_BCS = dict(BCSCalculator.compute(0.95, 0.95, 10, 10_000), BCS_lower_bound=0.93)   # PASS, lower bound >= 0.9
 BAD_BCS = BCSCalculator.compute(0.30, 1.00, 80, 1_706)        # FAIL
 
 
 def make_suite(test_mean=50.0, seed=0, cells=CELLS, drop=None):
     rng = np.random.default_rng(seed)
-    means = {"T": test_mean, "B0_Random": 200, "B1_EpsGreedy": 90, "B2_UCB1": 80, "B3_TS": 60}
+    means = {"T": test_mean, "B0_Random": 200, "B1_EpsGreedy": 90, "B2_UCB1": 80, "B3_TS": 60, "B5_Greedy": 70}
     suite = {a: {c: rng.normal(m, 5, 30) for c in cells} for a, m in means.items()}
     if drop:
         suite.pop(drop)
@@ -25,7 +25,7 @@ def make_suite(test_mean=50.0, seed=0, cells=CELLS, drop=None):
 
 def tier2(test_ctr=0.0050, seed=1):
     rng = np.random.default_rng(seed)
-    base = {"B0_Random": 0.0035, "B1_EpsGreedy": 0.0040, "B2_UCB1": 0.0036, "B3_TS": 0.0039}
+    base = {"B0_Random": 0.0035, "B1_EpsGreedy": 0.0040, "B2_UCB1": 0.0036, "B3_TS": 0.0039, "B5_Greedy": 0.0038}
     out = {b: rng.normal(m, 0.0002, 30) for b, m in base.items()}
     out["T"] = rng.normal(test_ctr, 0.0002, 30)
     return out
@@ -133,10 +133,11 @@ def test_certifier_uses_bcs_r_and_the_starvation_rule():
     from mab_benchmark.analysis.certification import Certifier
     rng = np.random.default_rng(0)
     cells = [f"{s}_K10_T500" for s in ("S1", "S2", "S3", "S4", "S5")]
-    suite = {b: {c: rng.normal(100, 5, 30) for c in cells} for b in ("B0_Random", "B1_EpsGreedy", "B2_UCB1", "B3_TS")}
+    suite = {b: {c: rng.normal(100, 5, 30) for c in cells} for b in ("B0_Random", "B1_EpsGreedy", "B2_UCB1", "B3_TS", "B5_Greedy")}
     suite["X"] = {c: rng.normal(50, 5, 30) for c in cells}
     cert = Certifier(require_bcs_for_c1=True)
-    passing = {"BCS": 0.95, "BCS_R": 0.95, "c1_reward_proxy": 1.0, "exploration_cost": 0.05, "starved_algorithms": []}
+    passing = {"BCS": 0.95, "BCS_R": 0.95, "BCS_R_lower_bound": 0.92, "c1_reward_proxy": 1.0, "exploration_cost": 0.05,
+               "starved_algorithms": []}
     failing = dict(passing, BCS_R=0.80)
     assert cert.certify("X", suite, bcs=passing)["level"] == "C1"
     r = cert.certify("X", suite, bcs=failing)
@@ -148,3 +149,14 @@ def test_certifier_uses_bcs_r_and_the_starvation_rule():
     order_dep = cert.certify("X", suite, bcs=dict(passing, rho_shuffle=0.657))
     assert order_dep["level"] == "UNCERTIFIED" and any("replay integrity" in x for x in order_dep["reasons_not_higher"])
     assert any("starved" in x for x in starved["reasons_not_higher"])
+
+
+def test_point_pass_with_lower_bound_below_threshold_is_marginal():
+    """A1 (1.4.0): certified only when the bootstrap lower bound reaches 0.9 (S4: 0.9332, 0.877)."""
+    suite = make_suite()
+    s4 = dict(GOOD_BCS, BCS_R=0.9332, BCS_R_lower_bound=0.877)
+    r = Certifier().certify("T", suite, bcs=s4)
+    assert r["level"] == "UNCERTIFIED" and any("marginal" in x for x in r["reasons_not_higher"])
+    no_lb = {k: v for k, v in GOOD_BCS.items() if k != "BCS_lower_bound"}
+    r2 = Certifier().certify("T", suite, bcs=no_lb)
+    assert r2["level"] == "UNCERTIFIED" and any("lower bound not computed" in x for x in r2["reasons_not_higher"])

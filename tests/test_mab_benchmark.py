@@ -588,19 +588,19 @@ class TestLeaderboardSubmitter:
         rng = np.random.default_rng(1)
         return {a: {c: rng.normal(m, 5, 30) for c in self.CELLS}
                 for a, m in (("TestAlgorithm", 50), ("B0_Random", 200), ("B1_EpsGreedy", 90),
-                             ("B2_UCB1", 80), ("B3_TS", 60))}
+                             ("B2_UCB1", 80), ("B3_TS", 60), ("B5_Greedy", 70))}
 
     def test_build_returns_valid_json(self, submitter, suite):
         import json
         from mab_benchmark.analysis.certification import Certifier
-        cert = Certifier().certify("TestAlgorithm", suite, bcs=BCSCalculator.compute(0.85, 0.95, 10, 10_000))
+        cert = Certifier().certify("TestAlgorithm", suite, bcs=dict(BCSCalculator.compute(0.85, 0.95, 10, 10_000), BCS_lower_bound=0.91))
         data = json.loads(LeaderboardSubmitter.to_json(submitter.build(suite, cert)))
         assert {"algorithm", "certification", "settings"} <= set(data)
         assert data["certification"]["level"] == "C1"
 
     def test_summary_returns_string(self, submitter, suite):
         from mab_benchmark.analysis.certification import Certifier
-        cert = Certifier().certify("TestAlgorithm", suite, bcs=BCSCalculator.compute(0.85, 0.95, 10, 10_000))
+        cert = Certifier().certify("TestAlgorithm", suite, bcs=dict(BCSCalculator.compute(0.85, 0.95, 10, 10_000), BCS_lower_bound=0.91))
         summary = submitter.summary(submitter.build(suite, cert))
         assert "TestAlgorithm" in summary
         assert "BCS" in summary

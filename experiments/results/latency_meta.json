@@ -52,5 +52,12 @@
  },
  "runs": 5,
  "max_rounds": 2000,
- "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel"
+ "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+ "added_rows_1.4.0": {
+  "rows": "B5_Greedy and B5L_GreedyLinear (run_latency.py --missing)",
+  "platform": "Linux-6.18.44-fc-v165-x86_64-with-glibc2.39",
+  "python": "3.13.16",
+  "numpy": "2.5.3",
+  "note": "measured on a shared two-core Linux workstation; see the machine column of latency_profile.csv and latency_same_machine_control.json"
+ }
 }

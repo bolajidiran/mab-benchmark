@@ -23,7 +23,8 @@ import mab_benchmark                                            # noqa: E402
 from mab_benchmark import BanditAlgorithm                       # noqa: E402
 from mab_benchmark.runner import SEED_TABLE, STREAM_LAYOUT      # noqa: E402
 from mab_benchmark.baselines import (RandomPolicy, EpsilonGreedy, UCB1,  # noqa: E402
-                                     ThompsonSampling, LinUCB)
+                                     ThompsonSampling, LinUCB, Greedy)
+from mab_benchmark.algorithms import Lin                                    # noqa: E402
 from mab_benchmark.environments import (BernoulliBandit, GaussianBandit,  # noqa: E402
                                         PiecewiseStationaryBandit,
                                         SyntheticContextualBandit, ColdStartBandit)
@@ -65,10 +66,12 @@ ALGS = {
     "B0_Random": (RandomPolicy, {}),
     "BernoulliTS_uniform": (BernoulliTSUniform, {}),
     "B4_LinUCB": (LinUCB, {}),            # S4 only
+    "B5_Greedy": (Greedy, {}),
+    "B5L_GreedyLinear": (Lin, {}),        # S4 only
 }
 LABEL = {"FG-TS": "FG-TS (λ = 0.5)", "B3_TS": "B3 Thompson Sampling", "B2_UCB1": "B2 UCB1",
          "B1_EpsGreedy": "B1 ε-Greedy", "B0_Random": "B0 Random",
-         "BernoulliTS_uniform": "Bernoulli TS (uniform priors)", "B4_LinUCB": "B4 LinUCB"}
+         "BernoulliTS_uniform": "Bernoulli TS (uniform priors)", "B4_LinUCB": "B4 LinUCB", "B5_Greedy": "B5 Greedy", "B5L_GreedyLinear": "B5 greedy linear"}
 
 # setting key -> (env class, env kwargs, runner kwargs) ; same cells as BenchmarkRunner.full_suite
 CELLS = {}
@@ -87,9 +90,9 @@ for T in (50, 100, 200):
 
 
 def algs_for(cell: str) -> list[str]:
-    names = [a for a in ALGS if a != "B4_LinUCB"]
+    names = [a for a in ALGS if a not in ("B4_LinUCB", "B5L_GreedyLinear")]
     if cell.startswith("S4"):
-        names.append("B4_LinUCB")
+        names += ["B4_LinUCB", "B5L_GreedyLinear"]
     return names
 
 
