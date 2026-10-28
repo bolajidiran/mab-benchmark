@@ -16,6 +16,7 @@ Run: python thesis_figures.py [--out DIR]
 from __future__ import annotations
 
 import argparse
+import os
 import json
 from pathlib import Path
 
@@ -26,7 +27,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-RES = HERE / "results"
+RES = Path(os.environ.get("MAB_RESULTS_DIR", HERE / "results"))
 # validated categorical palette (light surface): blue, orange, aqua, yellow
 PAL = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
 MARK = ["o", "s", "^", "D"]

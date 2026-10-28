@@ -19,8 +19,10 @@ obd_preprocessing/_transfer/
 validation/saito2020/cache/
 validation/saito2020/_transfer/
 
-# KuaiRec (CC BY-SA 4.0, about 430 MB): download separately, see docs/datasets.md
-kuairec_dataset/
+# KuaiRec (CC BY-SA 4.0): raw files local only; the compact matrix is committed
+kuairec_dataset/*
+!kuairec_dataset/small_matrix_compact.npz
+!kuairec_dataset/README.md
 # local study outputs of `mab-benchmark run` (experiments/results/ holds the thesis results and IS tracked)
 /results/
 
@@ -30,3 +32,23 @@ chain*.sh
 rerun_chain.sh
 # raw OBD downloads
 open_bandit_dataset/
+
+# ---- reproduction package (run_all.py) ----
+# third-party code without a redistribution licence: local copies only (third_party/fetch.py)
+third_party/exploit-over-explore/
+third_party/Stochastic-linear-bandits/
+third_party/Con-Duel/
+third_party/kNNBandit/
+third_party/_*_clone/
+# KuaiRec raw files (the compact matrix kuairec_dataset/small_matrix_compact.npz is committed, CC BY-SA 4.0)
+kuairec_dataset/*.zip
+kuairec_dataset/*.csv
+kuairec_dataset/KuaiRec*/
+# working folders of the re-runs (their verdicts and per-seed results are committed)
+experiments/reruns/work/
+# logs of run_all.py
+reproduce_logs/
+# a fresh reproduction written with run_all.py --fresh
+reproduction/
+# offline package cache (scripts/make_wheelhouse.*)
+wheelhouse/

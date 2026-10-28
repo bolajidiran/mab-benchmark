@@ -9,6 +9,7 @@ can be traced to a raw array.
 from __future__ import annotations
 
 import json
+import os
 import platform
 import sys
 from pathlib import Path
@@ -30,14 +31,15 @@ from mab_benchmark.environments import (BernoulliBandit, GaussianBandit,  # noqa
                                         SyntheticContextualBandit, ColdStartBandit)
 from FeelGoodThompsonSampling import FeelGoodThompsonSampling   # noqa: E402
 
-OUT = HERE / "results"
+# MAB_RESULTS_DIR redirects every output (run_all.py --fresh uses it to reproduce into a new folder)
+OUT = Path(os.environ.get("MAB_RESULTS_DIR", HERE / "results"))
 RAW = OUT / "raw"
 FIG = OUT / "figures"
 TAB = OUT / "tables"
 for d in (OUT, RAW, FIG, TAB):
     d.mkdir(parents=True, exist_ok=True)
 
-N_RUNS = 30
+N_RUNS = int(os.environ.get("MAB_N_RUNS", 30))   # 30 in every thesis run; run_all.py --quick lowers it for a smoke test
 
 
 class BernoulliTSUniform(BanditAlgorithm):

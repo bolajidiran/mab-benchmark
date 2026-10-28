@@ -10,6 +10,7 @@ Outputs: results/tables/*.csv and results/tables/CHAPTER4_5_TABLES.md
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -22,7 +23,7 @@ from mab_benchmark import StatisticalAnalyser, BCSCalculator
 from mab_benchmark.analysis import guf
 from mab_benchmark.explain import TOLERANCES
 
-S4DIR = E.REPO / "obd_preprocessing" / "outputs"
+S4DIR = Path(__import__("os").environ.get("MAB_OBD_OUTPUTS", E.REPO / "obd_preprocessing" / "outputs"))
 PRIMARY = "S1_K10_T10000"
 FIVE = ["FG-TS", "B3_TS", "B2_UCB1", "B1_EpsGreedy", "B0_Random"]
 PRIMARY_BCS = "random_only: full-log Tier 2, domain-matched Tier 1"

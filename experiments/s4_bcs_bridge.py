@@ -227,7 +227,7 @@ def main():
     if not args.skip_validation:
         with ProcessPoolExecutor(args.jobs, initializer=_init, initargs=("pooled",)) as ex:
             val = pd.DataFrame(list(ex.map(job_slice, [(a, i) for a in ALGS6 for i in range(30)])))
-        ref = pd.read_csv(E.REPO / "obd_preprocessing" / "outputs" / "s4_replay_runs.csv")
+        ref = pd.read_csv(C.OUT_DIR / "s4_replay_runs.csv")
         ref = ref[ref.stream == "pooled"][["run", "algorithm", "accepted", "clicks", "ctr"]]
         m = val.merge(ref, on=["run", "algorithm"], suffixes=("_block", "_step5"))
         m.to_csv(E.OUT / "s4_bcs_validation.csv", index=False)

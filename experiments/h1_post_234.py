@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 import thesis_figures as TF
 
-RES = Path(__file__).resolve().parent / "results"
+RES = Path(__import__("os").environ.get("MAB_RESULTS_DIR", Path(__file__).resolve().parent / "results"))
 h = json.loads((RES / "h1_comparability_234.json").read_text())
 d = pd.read_csv(RES / "h1_studies_234.csv"); pairs = [c for c in d.columns if "~" in c]
 order = ["U", "F", "F1", "F5", "F10", "F30", "F30T"]

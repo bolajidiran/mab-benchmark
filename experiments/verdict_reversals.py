@@ -22,8 +22,8 @@ import numpy as np
 from scipy import stats
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RAW = os.path.join(HERE, "results", "raw")
-OUT = os.path.join(HERE, "results")
+OUT = os.environ.get("MAB_RESULTS_DIR", os.path.join(HERE, "results"))
+RAW = os.path.join(OUT, "raw")
 PAIRS = [("B3_TS", "B2_UCB1"), ("B1_EpsGreedy", "B2_UCB1"), ("B3_TS", "B1_EpsGreedy"),
          ("B5_Greedy", "B3_TS"), ("B5_Greedy", "B1_EpsGreedy"), ("FG-TS", "B3_TS"),
          ("B4_LinUCB", "B1_EpsGreedy"), ("B4_LinUCB", "B5L_GreedyLinear")]

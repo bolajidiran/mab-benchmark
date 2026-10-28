@@ -1,0 +1,279 @@
+0	2026	BEN	1	1000000	TIB v1.0	10.5281/zenodo.20651685	TIB v1.0: Timeline Intervention Benchmark: propensity-logged benchmarks for e-commerce intervention bandits
+7	2018	BEN	1	1000001	Deep Bayesian Bandits Showdown	10.48550/arxiv.1802.09127	Deep Bayesian Bandits Showdown: An Empirical Comparison of Bayesian Deep Networks for Thompson Sampling
+9	2019	BEN	1	0000000	Precision-oncology bandit benchmark	10.48550/arxiv.1911.04389	A Biologically Plausible Benchmark for Contextual Bandit Algorithms in Precision Oncology
+10	2018	SIM	1	0000000	BEARS	10.13025/x72s-8r20	BEARS: Towards an Evaluation Framework for Bandit-based Interactive Recommender Systems
+14	2026	BEN	1	0000000	TIB companion study	10.5281/zenodo.20652075	Timeline-Weighted Contextual Bandits for Real-Time E-Commerce Intervention
+207	2025	LIB	1	0000000	Bandit Playground	10.48550/arxiv.2510.27001	A Framework for Fair Evaluation of Variance-Aware Bandit Algorithms
+248	2019	LIB	1	0000001	MABWiser	10.1109/ictai.2019.00129	MABWiser: A Parallelizable Contextual Multi-Armed Bandit Library for Python
+305	2018	LIB	1	0000001	contextual (R)	10.48550/arxiv.1811.01926	contextual: Evaluating Contextual Multi-Armed Bandit Problems in R
+638	2026	LIB	1	0000001	banditry	10.5281/zenodo.21495324	banditry: an online learning framework with optimism-in-the-face-of-uncertainty
+652	2026	LIB	1	0000001	StreamRec	10.5281/zenodo.21168090	StreamRec: Label-Free Anytime-Valid Performance Monitoring of Streaming Recommender Systems
+686	2016	LIB	1	0000000	Decision Service	10.48550/arxiv.1606.03966	Making Contextual Decisions with Low Technical Debt
+688	2025	BEN	1	0000000	TextBandit	10.26615/978-954-452-103-5-001	TextBandit: Evaluating Probabilistic Reasoning in LLMs Through Language-Only Bandits
+1063	2022	LIB	1	0000001	Open Bandit Pipeline (tutorial)	10.1145/3534678.3542601	Counterfactual Evaluation and Learning for Interactive Systems
+1381	2022	LIB	0	0000001	DaisyRec 2.0	10.1109/tpami.2022.3231891	DaisyRec 2.0: Benchmarking Recommendation for Rigorous Evaluation
+1383	2022	LIB	0	0000000	POI reproducibility framework	10.1016/j.is.2022.102019	A reproducible POI recommendation framework: Works mapping and benchmark evaluation
+1384	2025	LIB	0	0000000	CausalBench-ER	10.1145/3746252.3761606	CausalBench-ER: Causally-Informed Explanations and Recommendations
+1386	2025	BEN	0	0000000	ORBIT	10.52202/085713-5134	ORBIT: Open Recommendation Benchmark for Reproducible Research with Hidden Tests
+1388	2026	BEN	0	0000001	PopRobust	10.17632/xrfwb4jjs9	PopRobust: Reproducibility Package for Multi-Protocol Popularity-Robust Recommendation
+1390	2016	SIM	1	0000000	NewsREEL	10.1145/2888422.2888443	Benchmarking News Recommendations
+1394	2024	LIB	0	0000000	RBoard	10.48550/arxiv.2409.05526	RBoard: A Unified Platform for Reproducible and Reusable Recommender System Benchmarks
+1399	2026	LIB	0	0000000	GroupRec	10.1145/3773078.3841268	GroupRec: A Unified Toolkit for Reproducible and Inspectable Group Recommendation
+1405	2025	LIB	0	0000000	Informfully Recommenders	10.1145/3705328.3748148	Informfully Recommenders: Reproducibility Framework for Diversity-aware Recommendation
+1410	2014	LIB	0	0000000	RiVal		RiVal: A New Benchmarking Toolkit for Recommender Systems
+1413	2026	BEN	0	0000000	Scientific-paper rec. benchmark	10.5281/zenodo.23505824	scientific-paper-recommendation-benchmark v1.0
+1423	2020	BEN	0	0000000	MLPerf recommendation	10.48550/arxiv.2003.07336	Developing a Recommendation Benchmark for MLPerf Training and Inference
+1426	2013	BEN	0	0000000	SRbench	10.1145/2505515.2505658	SRbench: a benchmark for soundtrack recommendation systems
+1427	2026	BEN	0	0000000	Counterfactual explanation benchmark	10.1145/3805712.3808574	From Top-1 to Top-K: Reproducibility Study and Benchmarking of Counterfactual Explanations
+1428	2026	BEN	0	0000000	RecBench+	10.1145/3773966.3777954	Towards Next-Generation Recommender Systems: A Benchmark for Personalized Recommendation
+1430	2024	BEN	1	0000000	SCREEN	10.1145/3664647.3681651	SCREEN: A Benchmark for Situated Conversational Recommendation
+1433	2013	BEN	0	0000000	SRBench (2013)	10.48550/arxiv.1308.1224	Benchmarking Soundtrack Recommendation Systems with SRBench
+1438	2024	BEN	0	0000000	GreenRec	10.1145/3589335.3651472	Benchmarking News Recommendation in the Era of Green AI
+1447	2024	BEN	0	1000001	CURE4Rec	10.52202/079017-3144	CURE4Rec: A Benchmark for Recommendation Unlearning
+1458	2024	BEN	0	0000000	NineRec	10.1109/tpami.2024.3373868	NineRec: A Benchmark Dataset Suite for Evaluating Transferable Recommendation
+1466	2025	BEN	0	0000000	Ducho benchmarks	10.1016/j.eswa.2025.130813	Large-scale benchmarks for multimodal recommendation with Ducho
+1467	2023	LIB	0	0000001	RecBole (user-friendly)	10.1145/3539618.3591889	Towards a More User-Friendly and Easy-to-Use Benchmark Library for Recommender Systems
+1468	2018	BEN	0	0000000	MusicCNNs	10.1007/978-3-030-04167-0_36	MusicCNNs: A New Benchmark on Content-Based Music Recommendation
+1469	2024	BEN	0	0000000	Dynamic graph rec. benchmark	10.1007/s00521-024-10425-6	A benchmark for graph-based dynamic recommendation systems
+1473	2024	BEN	0	0000000	Citation rec. benchmark	10.48550/arxiv.2412.07713	Benchmark for Evaluation and Analysis of Citation Recommendation Models
+1474	2011	LIB	0	0000000	Recommenders benchmark framework	10.1145/2043932.2044003	Recommenders benchmark framework
+1480	2026	BEN	0	0000001	MusiCRS	10.1109/icassp55912.2026.11462411	MusiCRS: Benchmarking Audio-Centric Conversational Recommendation
+1497	2026	LIB	0	0000000	StreamlitRecommenders	10.1145/3773078.3841275	StreamlitRecommenders: Towards Recommendation Inspectability
+1500	2023	BEN	0	0000001	LLMRec	10.48550/arxiv.2308.12241	LLMRec: Benchmarking Large Language Models on Recommendation Task
+1508	2024	LIB	0	0000001	SRS framework	10.1109/access.2024.3522049	A Reproducible Analysis of Sequential Recommender Systems
+1514	2026	BEN	1	0000000	ConvApparel	10.18653/v1/2026.eacl-long.244	ConvApparel: A Benchmark Dataset and Validation Framework for User Simulators
+1518	2021	LIB	0	0000001	GRecX	10.48550/arxiv.2111.10342	GRecX: An Efficient and Unified Benchmark for GNN-based Recommendation
+1521	2025	BEN	0	0000001	Scenario-Wise Rec	10.1145/3746252.3761137	Scenario-Wise Rec: A Multi-Scenario Recommendation Benchmark
+1522	2026	BEN	0	0000000	SkinBench	10.59543/jidmis.v3.2132	SkinBench: A Reproducible Benchmarking Study
+1527	2016	BEN	0	0000000	HARRISON	10.48550/arxiv.1605.05054	HARRISON: A Benchmark on Hashtag Recommendation for Real-world Images
+1531	2026	BEN	0	0000000	LLM rec. agents benchmark	10.48550/arxiv.2601.20316	Less is More: Benchmarking LLM Based Recommendation Agents
+1535	2025	BEN	0	1000000	Requirement-oriented DNN benchmark	10.48550/arxiv.2512.07000	Benchmarking Deep Neural Networks for Modern Recommendation Systems
+1538	2023	BEN	0	0000000	Legal session-rec benchmark	10.1007/s10506-023-09378-3	A large scale benchmark for session-based recommendations on the legal domain
+1546	2012	LIB	0	0000001	PREA		PREA: personalized recommendation algorithms toolkit
+1567	2024	LIB	0	0000001	DataRec	10.48550/arxiv.2410.22972	DataRec: A Python Library for Standardized and Reproducible Data Management
+1569	2023	BEN	0	0000000	SURE	10.18653/v1/2023.findings-acl.217	Multimodal Recommendation Dialog with Subjective Preference
+1570	2022	LIB	0	0000000	LibRec group extension	10.3233/faia220324	Enabling Reproducibility in Group Recommender Systems
+1571	2025	BEN	0	0000000	ProvBench	10.18653/v1/2025.acl-long.312	ProvBench: A Benchmark of Legal Provision Recommendation
+1577	2025	BEN	0	0000000	Ducho Meets Elliot	10.2139/ssrn.5349267	Ducho Meets Elliot: Large-Scale Benchmarks for Multimodal Recommendation
+1583	2017	LIB	0	0000001	rrecsys		Reproducing and Prototyping Recommender Systems in R
+1595	2026	BEN	0	0000000	RxEval	10.48550/arxiv.2605.14543	RxEval: A Prescription-Level Benchmark for LLM Medication Recommendation
+1598	2024	BEN	0	0000001	Recommendation Editing	10.48550/arxiv.2406.04553	Better Late Than Never: Formulating and Benchmarking Recommendation Editing
+1602	2025	BEN	0	0000000	Meme rec. benchmark	10.1117/12.3065281	A benchmark for cross-modal emotion-infused internet meme recommendation
+1604	2026	BEN	0	0000000	SRBench (2026)	10.48550/arxiv.2604.09553	SRBench: A Comprehensive Benchmark for Sequential Recommendation with LLMs
+1605	2026	BEN	0	0000001	Popcorn	10.48550/arxiv.2606.09595	Popcorn: A Configurable Benchmark for Visual Evidence in Multimodal Movie Recommendation
+1607	2026	BEN	0	0000000	RPCBench	10.48550/arxiv.2609.00918	RPCBench: A Benchmark for Proactive Premise Critique in LLM-based Recommendation
+1608	2025	BEN	0	0000000	ALERT	10.18653/v1/2025.naacl-long.137	ALERT: An LLM-powered Benchmark for Automatic Evaluation of Recommendation
+1609	2025	SIM	1	0000000	BELA	10.48550/arxiv.2511.22130	Benchmarking In-context Experiential Learning Through Repeated Product Recommendation
+1629	2022	BEN	0	0000000	BARS	10.48550/arxiv.2205.09626	BARS: Towards Open Benchmarking for Recommender Systems
+1633	2026	BEN	0	0000000	Format benchmark		Comprehensive Format Benchmark for Recommender System Workloads
+1641	2025	BEN	1	0000000	JIR-Arena	10.48550/arxiv.2505.13550	JIR-Arena: Benchmark for Just-in-time Information Recommendation
+1642	2026	BEN	1	0000001	Conv-FinRe	10.1145/3805712.3808658	Conv-FinRe: A Conversational and Longitudinal Benchmark
+1643	2024	BEN	0	0000000	CReSE	10.18653/v1/2024.findings-eacl.149	CReSE: Benchmark Data and Automatic Evaluation Framework
+1646	2024	BEN	0	1000000	MMLRec	10.1145/3627673.3679691	MMLRec: A Unified Multi-Task and Multi-Scenario Learning Benchmark
+1647	2026	BEN	0	0000000	FAISS on-device benchmark	10.1109/isivc69944.2026.11574351	A Multi-Objective Benchmark of FAISS Indexes for On-Device Recommendation
+1651	2026	BEN	0	1000001	UniER	10.48550/arxiv.2605.16750	UniER: A Unified Benchmark for Exercise Recommendation
+1657	2026	BEN	0	0000000	EHR medication benchmark	10.13140/rg.2.2.33082.56009	EHR-Based Medication Recommendation: Survey and Unified Benchmark
+1663	2026	LIB	0	0000000	Component Benchmark	10.48550/arxiv.2609.30656	Component Benchmark: Hierarchical Model Profiling for Large-scale Recommendation
+1677	2026	BEN	0	0000000	OffTrail	10.5281/zenodo.20560654	OffTrail: A Benchmark for Natural-Language Context in Recommendation
+1678	2026	LIB	0	0000001	WarpRec	10.48550/arxiv.2602.17442	WarpRec: Unifying Academic Rigor and Industrial Scale
+1722	2021	BEN	0	0000000	TTRS		TTRS: Tinkoff Transactions Recommender System benchmark
+1729	2024	BEN	0	0000001	PixelRec	10.1137/1.9781611978032.49	An Image Dataset for Benchmarking Recommender Systems with Raw Pixels
+1738	2026	BEN	0	0000000	OmniReview	10.48550/arxiv.2602.08896	OmniReview: A Large-scale Benchmark and LLM-enhanced Framework
+1739	2025	BEN	0	0000000	LRWorld	10.48550/arxiv.2512.17389	The Mental World of LLMs in Recommendation: A Benchmark
+1743	2026	BEN	0	0000001	RecToolBench	10.48550/arxiv.2609.30717	RecToolBench: Benchmarking Recommendation-Specific Tool Orchestration
+1745	2026	BEN	0	0000000	ViHoRec	10.48550/arxiv.2607.12946	ViHoRec: A Vietnamese Hotel Recommendation Dataset and Benchmark
+1752	2026	BEN	0	0000000	DialBGM	10.48550/arxiv.2604.07895	DialBGM: A Benchmark for Background Music Recommendation
+1753	2026	BEN	0	0000000	MALLOC	10.48550/arxiv.2601.20234	MALLOC: Benchmarking Memory-aware Long Sequence Compression
+1774	2016	LIB	1	0000000	Idomaar		Idomaar: A Framework for Multi-dimensional Benchmarking of Recommender Algorithms
+1788	2022	LIB	0	0000000	ClayRS (2022)	10.1145/3503252.3533723	Semantics-aware Content Representations for Reproducible Recommender Systems
+1789	2024	BEN	0	0000000	RLKWiC benchmark	10.1145/3640457.3688068	Context-based Entity Recommendation for Knowledge Workers
+1790	2023	LIB	0	0000000	ClayRS	10.1016/j.is.2023.102273	ClayRS: An end-to-end framework for reproducible knowledge-aware recommender systems
+1792	2025	BEN	1	0000000	CRS Arena	10.1145/3701551.3704120	CRS Arena: Crowdsourced Benchmarking of Conversational Recommender Systems
+1793	2023	LIB	0	0000001	RecPack Tests	10.1145/3591109	A Framework and Toolkit for Testing the Correctness of Recommendation Algorithms
+1795	2024	BEN	0	0000001	ERASE (feature selection)	10.1145/3637528.3671571	ERASE: Benchmarking Feature Selection Methods for Deep Recommender Systems
+1810	2026	BEN	1	0000000	EditFlow	10.1145/3798249	EditFlow: Benchmarking Code Edit Recommendation Systems
+1812	2025	BEN	0	0000000	Industrial model rec. benchmark	10.1360/ssi-2025-0092	Personalized customization: industrial model recommendation system and benchmark
+1816	2026	BEN	0	1000000	MasterSet	10.48550/arxiv.2604.17680	MasterSet: A Large-Scale Benchmark for Must-Cite Citation Recommendation
+1827	2026	BEN	1	1000001	tau-Rec	10.5281/zenodo.20044644	tau-Rec: A Verifiable Benchmark for Agentic Recommender Systems
+1828	2026	BEN	0	1000001	Cold-start evaluation resource	10.5281/zenodo.22146632	Cold-Start Recommendation: A Reproducible Multi-Criteria Evaluation Resource
+1838	2023	SIM	1	0000000	UserSimCRS	10.1145/3539597.3573029	UserSimCRS: A User Simulation Toolkit for Evaluating Conversational Recommenders
+1839	2013	SIM	0	0000000	Heterogeneous graph simulator	10.1145/2507157.2508219	A heterogeneous graph-based recommendation simulator
+1850	2022	LIB	0	0000001	RecBole 2.0	10.1145/3511808.3557680	RecBole 2.0: Towards a More Up-to-Date Recommendation Library
+1861	2022	LIB	1	0000000	INFACT	10.48550/arxiv.2209.03213	INFACT: An Online Human Evaluation Framework for Conversational Recommendation
+1862	2019	LIB	0	0000001	DeepRec	10.24963/ijcai.2019/963	DeepRec: An Open-source Toolkit for Deep Learning based Recommendation
+1869	2025	BEN	0	0000000	AgentRecBench	10.52202/085713-5156	AgentRecBench: Benchmarking LLM Agent-based Personalized Recommender Systems
+1873	2018	LIB	0	0000001	Sequeval (2018)	10.48550/arxiv.1810.04956	Sequeval: A Framework to Assess and Benchmark Sequence-based Recommender Systems
+1880	2021	LIB	0	0000001	Elliot (reproducible experiments)		How to Perform Reproducible Experiments in the ELLIOT Recommendation Framework
+1883	2020	SIM	1	0000000	News impact evaluation framework	10.1109/wiiat50758.2020.00136	An Impact Evaluation Framework of Personalized News Aggregation and Recommendation
+1895	2022	LIB	0	0000000	TorchRec	10.1145/3523227.3547387	TorchRec: a PyTorch Domain Library for Recommendation Systems
+1904	2022	BEN	0	0000000	Jusbrasil benchmark	10.5753/webmedia_estendido.2022.wip02	Benchmarking Session-based and Session-aware Recommender Systems for Jusbrasil
+1907	2026	BEN	0	0000000	ERASE (unlearning)		ERASE: A Real-World Aligned Benchmark for Unlearning in Recommender Systems
+1908	2020	SIM	1	0000000	RL-E simulator	10.1109/ispa-bdcloud-socialcom-sustaincom51426.2020.00156	A simulator for reinforcement learning training in the recommendation field
+1913	2025	BEN	0	0000000	Rule-based recommender benchmark	10.1007/978-3-032-08887-1_6	Scalable Evaluation of Rule-Based Recommender Systems
+1916	2026	LIB	0	0000000	OmniRec	10.1007/978-3-032-21321-1_18	OmniRec: The All-In-One Solution for Reproducible and Interoperable Recommendation
+1917	2021	BEN	1	0000001	RL4RS		RL4RS: A Real-World Benchmark for Reinforcement Learning based Recommender System
+1958	2025	BEN	0	1000001	Carbon-footprint benchmark	10.1016/j.suscom.2025.101286	Balancing carbon footprint and algorithm performance in recommender systems
+1965	2026	BEN	0	1000000	LLMScholarBench	10.1145/3770855.3817543	Whose Name Comes Up? II: Benchmarking and Auditing of LLM Scholar Recommendation
+1971	2025	BEN	0	0000000	RSBench	10.1109/tevc.2025.3609058	Language Model Evolutionary Algorithms for Recommender Systems: Benchmarks
+1977	2024	SIM	1	0000000	SARDINE	10.1145/3656481	SARDINE: Simulator for Automated Recommendation in Dynamic and Interactive Environments
+1983	2026	BEN	0	0000000	RecRM-Bench	10.48550/arxiv.2605.11874	RecRM-Bench: Benchmarking Multidimensional Reward Modeling for Agentic Recommendation
+1986	2026	BEN	0	0000000	FairGap	10.48550/arxiv.2608.08284	Fair on the Surface? Benchmarking Hidden-Output Fairness Gaps in LLM Recommendation
+1995	2026	LIB	0	0000000	RecRankerEval	10.1007/978-3-032-21324-2_7	RecRankerEval: A Reproducible Framework for Evaluating LLM-Based Rankers
+1998	2020	LIB	0	0000000	Surprise	10.21105/joss.02174	Surprise: A Python library for recommender systems
+2001	2026	LIB	0	0000000	Prism VRec	10.5281/zenodo.20357510	Prism VRec: A reproducible framework for evaluating visual feature extractors
+2003	2023	SIM	1	0000000	SARDINE (preprint)	10.48550/arxiv.2311.16586	SARDINE: A Simulator for Automated Recommendation in Dynamic and Interactive Environments
+2044	2026	BEN	0	1000001	LABR-BRAD benchmark	10.5281/zenodo.21309515	Benchmarking Arabic Book Recommendation
+2071	2024	LIB	0	0000000	ReChorus2.0	10.1145/3640457.3688076	ReChorus2.0: A Modular and Task-Flexible Recommendation Library
+2072	2019	SIM	1	0000000	Interactive RS evaluation framework (2019a)	10.1145/3314183.3323680	An Evaluation Framework for Interactive Recommender Systems
+2075	2026	LIB	0	0000001	NewsTorch	10.48550/arxiv.2604.14510	NewsTorch: A PyTorch-based Toolkit for News Recommendation
+2087	2018	BEN	0	0000000	#nowplaying-RS	10.5281/zenodo.1318037	#Nowplaying-RS: A New Benchmark Dataset for Context-Aware Music Recommendation
+2096	2015	LIB	0	0000001	LibRec		LibRec: a Java library for recommender systems
+2102	2022	LIB	0	0000001	Elliot (reproducibility task)		The Challenging Reproducibility Task in Recommender Systems Research
+2110	2019	SIM	1	0000000	Interactive RS evaluation framework (2019b)	10.48550/arxiv.1904.07765	An Evaluation Framework for Interactive Recommender System
+2121	2022	LIB	0	0000000	RecPack	10.1145/3523227.3551472	RecPack: An(other) Experimentation Toolkit for Top-N Recommendation
+2132	2023	SIM	1	0000000	Open-ended CRS user simulator	10.18653/v1/2023.nlp4convai-1.8	User Simulator Assisted Open-ended Conversational Recommendation System
+2149	2026	SIM	1	0000000	Interplay	10.48550/arxiv.2603.18573	Interplay: Training Independent Simulators for Conversational Recommendation
+2208	2023	LIB	0	0000001	NewsRecLib	10.18653/v1/2023.emnlp-demo.26	NewsRecLib: A PyTorch-Lightning Library for Neural News Recommendation
+2243	2014	BEN	1	0000000	Long-term shopping-list benchmark		Long Term Recommender Benchmarking for Mobile Shopping List Applications
+2250	2025	BEN	1	0000000	RecToM	10.48550/arxiv.2511.22275	RecToM: A Benchmark for Machine Theory of Mind in Conversational Recommendation
+2263	2022	LIB	0	0000000	DeepRS	10.1007/s44196-022-00102-8	DeepRS: A Library of Recommendation Algorithms Based on Deep Learning
+2288	2025	BEN	0	0000000	CropIntel benchmark	10.54381/icp.2025.2.06	A unified ranking-based evaluation framework for crop recommendation
+2302	2018	LIB	1	0000000	StreamER		StreamER: Evaluation Framework for Streaming Recommender Systems
+2311	2024	LIB	1	0000000	RecWizard	10.1609/aaai.v38i21.30588	RecWizard: A Toolkit for Conversational Recommendation
+2313	2024	LIB	0	0000001	MCRecKit	10.1109/wi-iat62293.2024.00145	MCRecKit: An Open-Source Library for Multi-Criteria Recommendations
+2336	2024	LIB	0	0000000	XGCN	10.1007/s11704-024-3803-z	XGCN: a library for large-scale graph neural network recommendations
+2357	2025	SIM	1	0000000	LLM-powered user simulator	10.1609/aaai.v39i12.33456	LLM-Powered User Simulator for Recommender System
+2386	2021	LIB	1	0000001	CRSLab	10.18653/v1/2021.acl-demo.22	CRSLab: An Open-Source Toolkit for Building Conversational Recommender Systems
+2426	2026	BEN	0	0000000	Industrial model recommender	10.1109/tii.2026.3722726	Addressing the Dilemma of Choice: Industrial Model Recommender Method and Benchmark
+2449	2022	SIM	1	0000000	MINDSim	10.1145/3485447.3512080	MINDSim: User Simulator for News Recommenders
+2451	2022	LIB	0	0000001	DeepCARSKit	10.1016/j.simpa.2022.100292	DeepCARSKit: A deep learning based context-aware recommendation library
+2469	2019	LIB	0	0000001	Sequeval	10.3390/info10050174	Sequeval: An Offline Evaluation Framework for Sequence-Based Recommender Systems
+2496	2026	SIM	1	0000000	AgentGR	10.48550/arxiv.2605.10367	AgentGR: Agentic Group Decision-Making Simulator for Group Recommendation
+2498	2025	SIM	1	0000000	Lasso	10.1145/3705328.3748048	Lasso: LLM-based User Simulator for Cross-Domain Recommendation
+2507	2025	LIB	0	0000001	ShillingREC	10.1109/tkde.2025.3581553	Towards Robust Recommendation: A Review and an Adversarial Robustness Evaluation Library
+2510	2013	BEN	0	0000000	Deployed-systems top-N protocol		A Top-N Recommender System Evaluation Protocol Inspired by Deployed Systems
+2539	2025	LIB	0	0000000	Legommenders	10.1145/3701716.3715305	Legommenders: A Comprehensive Content-Based Recommendation Library
+2601	2023	LIB	1	0000001	TrueLearn	10.48550/arxiv.2309.11527	TrueLearn: A Python Library for Personalised Informational Recommendations
+2612	2013	SIM	1	0000000	Agent-based customer simulation		Agent-based simulation model of customer behavior and personalized recommendation
+2649	2020	SIM	0	0000000	Compound information simulation	10.1088/1757-899x/740/1/012167	Personalized information recommendation simulation system
+2672	2026	SIM	1	0000000	DGDPO	10.48448/36nr-z583	Diagnostic-Guided Dynamic Profile Optimization for LLM-based User Simulators
+2678	2026	SIM	1	0000000	Mirroring Users	10.18653/v1/2026.acl-long.273	Mirroring Users: Towards Building Preference-aligned User Simulators
+2679	2017	LIB	0	0000001	TagRec	10.1145/3099023.3099069	The TagRec Framework as a Toolkit for Tag-Based Recommender Systems
+2697	2023	SIM	1	0000000	Fuzzy-feedback user simulator	10.1145/3616379	Multi-Interest Multi-Round Conversational Recommendation with Fuzzy Feedback
+2702	2026	SIM	1	0000000	Social-media recommendation simulation	10.1016/j.procs.2026.08.211	Simulation of Content-Based Recommendation Algorithms in Social Media Networks
+2721	2026	LIB	0	0000000	SplitLight	10.1145/3805712.3808631	SplitLight: An Exploratory Toolkit for Recommender Systems Datasets and Splits
+2731	2024	SIM	1	0000000	Meta-imitation environment simulator	10.1016/j.inffus.2024.102740	An adaptive meta-imitation learning-based recommendation environment simulator
+2755	2023	SIM	1	0000000	Knowledge-enhanced user simulator	10.1007/978-3-031-33380-4_30	Staying or Leaving: A Knowledge-Enhanced User Simulator for RL Recommendation
+2848	2026	SIM	1	0000001	OmniSim	10.1145/3774935.3812730	OmniSim: A LLM-Powered Open-Source Simulator
+2878	2020	SIM	1	0000000	CRS user simulation	10.1145/3394486.3403202	Evaluating Conversational Recommender Systems via User Simulation
+2908	2025	SIM	1	0000000	RECOSIM	10.1145/3768342	RECOSIM: A Universal, Accurate, and Scalable Simulation Framework
+2910	2026	LIB	0	0000001	HELM	10.48550/arxiv.2601.19197	HELM: A Human-Centered Evaluation Framework for LLM-Powered Recommender Systems
+2913	2025	SIM	1	0000001	Recommendation-network co-evolution simulator	10.48550/arxiv.2512.10106	A Simulation Framework for Studying Recommendation-Network Co-evolution
+2930	2026	BEN	0	1000001	Eval4DiRec	10.1145/3856821	Eval4DiRec: A Unified Evaluation Framework for Diffusion-based Recommendation
+2971	2012	SIM	0	0000000	Multiagent recommender simulator	10.1007/978-3-642-28807-4_22	Evaluating Recommender System Using Multiagent-Based Simulator
+3031	2021	LIB	0	0000000	Graph4Rec	10.48550/arxiv.2112.01035	Graph4Rec: A Universal Toolkit with Graph Neural Networks for Recommender Systems
+3072	2024	BEN	1	0000000	Concept	10.48550/arxiv.2404.03304	Concept: An Evaluation Protocol on Conversational Recommender Systems
+3106	2026	SIM	0	0000000	POI trajectory simulator	10.1016/j.neunet.2026.108831	A user trajectory simulation framework for next POI recommendation
+3128	2023	LIB	0	0000000	LensKit-Auto	10.1145/3604915.3610656	Introducing LensKit-Auto, an Experimental Automated Recommender System
+3129	2026	SIM	0	0000001	MoMA simulation tool	10.6084/m9.figshare.29179241	MoMA Recommender and Simulation Tool
+3244	2026	BEN	0	1100001	towerbench	10.1016/j.softx.2026.103129	towerbench: A frozen-protocol benchmark harness for two-tower retrieval
+3253	2011	SIM	0	0000000	Small-world recommender simulator	10.1007/s10015-011-0970-4	Proposal of a recommender system simulator based on a small-world model
+3310	2025	SIM	1	0000000	RecUserSim	10.1145/3701716.3715258	RecUserSim: A Realistic and Diverse User Simulator
+3386	2024	SIM	1	0000000	Alternatives user simulator	10.48550/arxiv.2401.05783	What Else Would I Like? A User Simulator using Alternatives
+3635	2020	LIB	1	0000000	Stream-based RS library	10.34626/4nha-9t40	Software library for stream-based recommender systems
+3652	2025	SIM	0	0000000	Sim4Rec	10.1007/978-3-031-88717-8_33	Sim4Rec: Flexible and Extensible Simulator for Recommender Systems
+3667	2023	LIB	0	0000001	RecAD	10.1145/3604915.3609490	RecAD: Towards A Unified Library for Recommender Attack and Defense
+3673	2022	LIB	0	0000000	RecoXplainer	10.1109/mci.2021.3129958	RecoXplainer: A Library for Explainable Recommender Systems
+3755	2024	SIM	1	0000000	News topic simulation	10.1080/10447318.2024.2443522	How News Recommendation System Effects Users' Topic Diversity
+3759	2017	LIB	0	0000000	pyRecLab	10.48550/arxiv.1706.06291	pyRecLab: A Software Library for Quick Prototyping of Recommender Systems
+3805	2025	SIM	0	0000000	PUB	10.1145/3726302.3730238	PUB: An LLM-Enhanced Personality-Driven User Behaviour Simulator
+3818	2021	SIM	0	0000000	User and bot simulation	10.30837/itssi.2021.17.023	Computer simulation modeling of user and bot behavior in a recommender system
+3982	2019	SIM	1	0000000	Federated simulation test platform	10.1109/igarss.2019.8898977	Software Testing Platform with Federating Simulation
+4132	2020	SIM	1	0000000	Agent-based longitudinal simulation	10.1287/isre.2019.0876	Consumption and Performance: Longitudinal Dynamics of Recommender Systems
+4134	2023	SIM	1	0000001	UserRecSimulation	10.1007/978-3-031-47994-6_17	Unveiling the Relationship Between News Recommendation Algorithms and Media
+4156	2025	SIM	1	0000000	CSHI	10.1145/3696410.3714858	A LLM-based Controllable, Scalable, Human-Involved User Simulator Framework
+4176	2025	SIM	1	0000000	LAUS	10.1145/3726302.3730224	LLM as User Simulator: Towards Training News Recommender without Real Users
+4289	2024	LIB	1	0000001	EasyRL4Rec	10.1145/3626772.3657868	EasyRL4Rec: An Easy-to-use Library for RL Based Recommender Systems
+4672	2026	SIM	1	0000000	UserSimCRS v2	10.1007/978-3-032-21321-1_55	UserSimCRS v2: Simulation-Based Evaluation for Conversational Recommenders
+4681	2021	SIM	1	0000000	Users' choices simulation		Quality and Diversity of Recommender Systems Users' Choices: a Simulation
+4704	2021	SIM	1	0000001	T-RECS	10.48550/arxiv.2107.08959	T-RECS: A Simulation Tool to Study the Societal Impact of Recommender Systems
+4962	2024	SIM	1	0000000	Argumentative dialogue simulation	10.1007/s11257-024-09403-3	Linguistics-based dialogue simulations for argumentative conversational recommenders
+4988	2025	SIM	1	0000001	Algorithmic Drift	10.1016/j.ipm.2025.104125	Algorithmic Drift: A simulation framework for effects of recommenders
+5009	2026	SIM	1	0000000	Hesitator	10.48550/arxiv.2605.05250	Decision-aware User Simulation Agent for Conversational Recommendation
+5026	2025	LIB	0	0000001	RecSys-DQKit	10.1109/icuis67429.2025.11380216	RecSys-DQKit: A Python Library for Data Quality Assessment
+5181	2020	LIB	0	0000000	Auto-Surprise	10.1145/3383313.3411467	Auto-Surprise: An Automated Recommender-System Library
+5186	2025	SIM	1	0000000	DyTA4Rec	10.1145/3746252.3760878	Temporal-Aware User Behaviour Simulation with LLMs
+5300	2024	SIM	1	0000000	Live-experiment user simulation	10.1145/3626772.3661358	Minimizing Live Experiments in Recommender Systems: User Simulation
+5329	2025	SIM	1	0000000	RecInter	10.18653/v1/2025.emnlp-main.956	Beyond Static Testbeds: An Interaction-Centric Agent Simulation Platform
+5352	2025	SIM	1	0000000	GGBond	10.48550/arxiv.2505.21154	GGBond: Growing Graph-Based AI-Agent Society
+5370	2025	SIM	1	0000000	PerCRS	10.48550/arxiv.2504.12313	Personality Traits on Conversational Recommender Systems
+5385	2026	SIM	1	0000000	ContextSim	10.48550/arxiv.2604.09549	Beyond Offline A/B Testing: Context-Aware Agent Simulation
+5386	2014	SIM	0	0000000	User-advertisement simulation	10.14257/ijunesst.2014.7.5.02	User-Advertisement Simulation
+5400	2025	SIM	1	0000000	CreAgent	10.1145/3726302.3730026	LLM-Empowered Creator Simulation for Long-Term Evaluation
+5415	2026	SIM	1	0000000	AdaptSim	10.48550/arxiv.2606.22803	Fast Domain Adaptation and Fine-Grained User Simulation
+5418	2026	SIM	1	0000000	SimInter	10.48550/arxiv.2610.18308	SimInter: Evidence-Grounded User Simulation
+5426	2024	BEN	1	0000000	PEPPER (2024)	10.48550/arxiv.2411.16160	Target-free User Simulation for Evaluating Conversational Recommenders
+5443	2025	BEN	1	0000000	PEPPER	10.18653/v1/2025.findings-emnlp.1067	Evaluating Conversational Recommender Systems via Target-free User Simulation
+5595	2011	LIB	1	0000000	MyMediaLite	10.1145/2043932.2043989	MyMediaLite
+5664	2014	LIB	0	0000000	RiVal (RecSys)	10.1145/2645710.2645712	RiVal
+5729	2007	BEN	0	0100000	Netflix Prize		The Netflix Prize
+5805	2016	BEN	1	0000000	Criteo counterfactual test-bed	10.48550/arxiv.1612.00367	Large-scale Validation of Counterfactual Learning Methods: A Test-Bed
+5807	2016	LIB	1	0000000	Multiworld Testing Decision Service		A Multiworld Testing Decision Service
+5842	2017	BEN	1	0000000	RecSys Challenge 2017	10.1145/3109859.3109954	RecSys Challenge 2017
+5844	2018	LIB	0	0000001	OpenRec	10.1145/3159652.3159681	OpenRec
+5882	2018	LIB	0	0000001	Case Recommender	10.1145/3240323.3241611	Case Recommender
+5893	2019	SIM	1	0000000	GAN user simulator	10.48550/arxiv.1906.11462	Toward Simulating Environments in RL Based Recommendations
+5917	2019	BEN	0	1000000	RecSys Challenge 2018	10.1145/3344257	ACM RecSys Challenge 2018 for Automatic Music Playlist Continuation
+5919	2019	BEN	0	1000000	RecSys Challenge 2019	10.1145/3298689.3346974	RecSys Challenge 2019
+5921	2019	SIM	1	0000000	PyRecGym	10.1145/3298689.3346981	PyRecGym
+5948	2020	LIB	0	0000000	Cornac	10.25440/smu.14256614.v1	Cornac: A Comparative Framework for Multimodal Recommender Systems
+5951	2020	LIB	0	0000001	Microsoft Recommenders	10.1145/3366424.3382692	Microsoft Recommenders: Best Practices for Production-Ready Recommendation
+5954	2021	OPE	1	0000001	IEOE	10.1145/3460231.3474245	Evaluating the Robustness of Off-Policy Evaluation
+5956	2020	LIB	0	0000001	BETA-Rec	10.1145/3383313.3411524	BETA-Rec: Build, Evaluate and Tune Automated Recommender Systems
+6000	2021	SIM	1	0000000	Deep-RL recommender simulator	10.48550/arxiv.2110.03039	Optimized Recommender Systems with Deep Reinforcement Learning
+6057	2020	SIM	1	0000000	RecSim NG (demo)	10.1145/3383313.3411527	Principled Uncertainty Modeling for Recommender Ecosystems with RecSim NG
+6061	2023	LIB	1	0000001	RL4RS (dataset paper)	10.1145/3539618.3591899	RL4RS: A Real-World Dataset for RL based Recommender System
+6062	2021	LIB	0	0000000	librec-auto	10.1145/3459637.3482006	librec-auto: A Tool for Recommender Systems Experimentation
+6063	2024	SIM	1	0000000	SimuLine	10.1109/tcss.2024.3381329	Simulating News Recommendation Ecosystems
+6076	2020	SIM	1	0000001	RecLab	10.48550/arxiv.2011.07931	Do Offline Metrics Predict Online Performance in Recommender Systems?
+6078	2021	SIM	1	0000000	RecSim NG	10.48550/arxiv.2103.08057	RecSim NG: Toward Principled Uncertainty Modeling for Recommender Ecosystems
+6103	2020	SIM	1	0000001	SOFA	10.1145/3383313.3412252	Keeping Dataset Biases out of the Simulation
+6105	2021	SIM	1	0000000	UserSim	10.1145/3442381.3450125	UserSim: User Simulation via Supervised Generative Adversarial Network
+6109	2020	SIM	1	0000000	Contextual personalisation simulator	10.1145/3386392.3399291	Simulation Environment for Guiding the Design of Contextual Personalization
+6113	2021	LIB	0	0000001	SynEvaRec	10.1109/icdmw53433.2021.00014	SynEvaRec: A Framework for Evaluating Recommender Systems on Synthetic Data
+6125	2021	SIM	1	0000000	Simulated-user effects	10.48550/arxiv.2101.04526	Measuring Recommender System Effects with Simulated Users
+6142	2021	BEN	0	0000001	Open CTR benchmarking	10.1145/3459637.3482486	Open Benchmarking for Click-Through Rate Prediction
+6143	2022	BEN	0	0000000	BARS (SIGIR)	10.1145/3477495.3531723	BARS
+6152	2024	BEN	0	0000000	SSLRec	10.1145/3616855.3635814	SSLRec: A Self-Supervised Learning Framework for Recommendation
+6203	2023	LIB	0	0000001	EasyStudy	10.1145/3604915.3610640	EasyStudy: Framework for User Studies on Recommender Systems
+6204	2024	BEN	0	1000000	Variability-to-stability benchmark	10.1145/3637528.3671655	From Variability to Stability: Advancing RecSys Benchmarking Practices
+6207	2024	LIB	1	0000001	Informfully	10.1145/3640457.3688066	Informfully: Research Platform for Reproducible User Studies
+6220	2022	LIB	0	0000000	PyCPFair	10.1016/j.simpa.2022.100382	PyCPFair: Consumer and producer fairness in recommender systems
+6229	2022	LIB	0	0000001	RELISON	10.1145/3477495.3531730	RELISON: A Framework for Link Recommendation in Social Networks
+6233	2022	LIB	0	0000001	RepSys	10.1145/3523227.3551469	RepSys: Framework for Interactive Evaluation of Recommender Systems
+6239	2025	LIB	0	0000000	APS Explorer	10.1145/3705328.3759342	APS Explorer: Navigating Algorithm Performance Spaces
+6241	2021	LIB	0	0000001	V-Elliot	10.1145/3460231.3478881	V-Elliot: Design, Evaluate and Tune Visual Recommender Systems
+6264	2026	LIB	1	0000001	Informfully (2026)	10.1145/3820883	Informfully Research Platform
+6268	2026	SIM	1	0000000	RecoWorld	10.3390/electronics15204640	Simulating Users to Evaluate LLM-Generated Explanations
+6464	2022	BEN	0	0000000	Carousel evaluation protocol	10.3389/fdata.2022.910030	Offline Evaluation of Recommender Systems in a User Interface With Multiple Carousels
+6646	2025	SIM	1	0000000	Lusifer	10.1109/icmi65310.2025.11141085	Lusifer: LLM-Based User Simulated Feedback Environment
+6648	2020	LIB	0	0000000	DRecPy	10.1145/3383313.3418483	DRecPy: A Python Framework for Deep Learning-Based Recommenders
+6680	2020	BEN	0	1000001	FuxiCTR		FuxiCTR: An Open Benchmark for Click-Through Rate Prediction
+6807	2023	LIB	0	0000000	RecStudio	10.1145/3539618.3591894	RecStudio: Towards a Highly-Modularized Recommender System
+6808	2024	LIB	0	0000001	RePlay	10.1145/3640457.3691701	RePlay: a Recommendation Framework for Experimentation and Production Use
+6813	2025	LIB	0	0000001	DataRec and Ducho	10.1145/3705328.3748009	Standard Practices for Data Processing and Multimodal Feature Extraction
+6829	2023	LIB	0	0000001	FairRecKit	10.1145/3576840.3578274	FairRecKit: A Web-based Analysis Software for Recommender Evaluations
+6843	2025	LIB	0	0000000	NodeRec+	10.1145/3726302.3730138	NodeRec+: A Lightweight Framework for Federated Recommender Systems
+6851	2026	LIB	0	0000001	RecNextEval	10.1145/3805712.3808369	RecNextEval: A Reference Implementation for Temporal Next-Batch Recommendation
+6935	2021	LIB	0	0000000	Big-data testing framework	10.1109/bigdata52589.2021.9672082	Big Data Testing Framework for Recommendation Systems
+6978	2025	LIB	0	0000001	KG4RecEval	10.1145/3713071	KG4RecEval: Does Knowledge Graph Really Matter for Recommender Systems?
+7140	2023	LIB	0	0000001	Graph-Demo	10.1145/3563359.3597411	An Out-of-the-Box Application for Reproducible Graph Collaborative Filtering
+7142	2022	LIB	0	0000001	DeepCARSKit (demo)	10.1145/3511047.3536417	DeepCARSKit: A Demo and User Guide
+7259	2026	LIB	0	0000001	Perseus	10.1145/3773078.3841295	Perseus: A Demo of Modular Personalization
+7276	2026	SIM	1	0000000	PsyAgentRec	10.1145/3820820.3820821	PsyAgentRec: Psychology-Grounded Agents for Adaptive Recommendation
+7286	2024	SIM	1	0000000	LLM-agent behaviour simulation	10.1145/3708985	User Behavior Simulation with Large Language Model-based Agents
+7335	2023	SIM	1	0000000	DAISim	10.1145/3583780.3615060	Simulating Student Interactions with Two-stage Imitation Learning
+7341	2019	SIM	1	0000000	Virtual environment for RL ranking	10.1145/3357384.3357945	Context-Aware Ranking by Constructing a Virtual Environment for RL
+7480	2015	LIB	1	0000000	Stream-based evaluation as a service	10.1007/978-3-319-24027-5_48	Stream-Based Recommendations: Online and Offline Evaluation as a Service
+7535	2020	LIB	1	0000000	StreamingBandit	10.18637/jss.v094.i09	StreamingBandit: Experimenting with Bandit Policies
+7707	2026	BEN	0	0000000	Counterfactual employability audit	10.1109/access.2026.3741751	Counterfactual Employability Lift: An Audit Protocol

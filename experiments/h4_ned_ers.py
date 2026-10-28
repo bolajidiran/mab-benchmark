@@ -36,8 +36,9 @@ from mab_benchmark.analysis import ers as ERS
 from mab_benchmark.analysis import ope as OPE
 from mab_benchmark.analysis.guf import EXTENDED_WEIGHTS
 
-DEFAULT_OBD = E.REPO.parent / "rerun" / "src" / "olivierjeunen_ope-ts-recsys-2025" / "obd"
-OBP_SRC = E.REPO.parent / "rerun" / "src" / "olivierjeunen_ope-ts-recsys-2025"
+OBP_SRC = E.REPO / "third_party" / "ope-ts-recsys-2025"      # MIT; vendored, includes obp and the OBD sample
+DEFAULT_OBD = OBP_SRC / "obd"                                # the 10,000-row sample (tag "sample")
+FULL_OBD = E.REPO / "obd_preprocessing" / "cache"            # clean_random.npz, clean_bts.npz (tag "full")
 A, K = 80, 3
 HORIZONS = (10, 100, 1000)
 import os

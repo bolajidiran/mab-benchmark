@@ -1,0 +1,221 @@
+{
+ "note": "Every dataset the experiments of the thesis read. 'files' are committed to git and checked by SHA-256; 'optional' are local-only copies (licence forbids redistribution or the size exceeds GitHub's limit) that unlock the stages named in 'unlocks'.",
+ "datasets": [
+  {
+   "name": "Open Bandit Dataset 1.0, cleaned (Fixes 1 to 5)",
+   "source": "https://research.zozo.com/data.html (Saito et al., 2021, arXiv:2008.07146)",
+   "licence": "CC BY 4.0",
+   "redistributable": true,
+   "used_by": "S4, S6, H4 (full log), Layers 2 and 6",
+   "how_made": "obd_preprocessing/step1_fix5_integrity.py to step4 on the raw logs (random/all, bts/all); prepare.py checks the arrays are identical when the raw logs are present",
+   "files": [
+    {
+     "path": "data/obd_clean/OBD_README.txt",
+     "sha256": "e18324d426498b7b51c4511b2330ed7746f4e88241cedcb7be4a38f17bb480bd",
+     "bytes": 2659
+    },
+    {
+     "path": "data/obd_clean/OBD_VERSION.txt",
+     "sha256": "29441f70b72f62a4a79a1bf4d6d80181815cdd18e2e55db6a6ba0fc5e55f17ec",
+     "bytes": 34
+    },
+    {
+     "path": "data/obd_clean/clean_bts.npz",
+     "sha256": "59ecd4f6430717ff0353bac33e8a45c86d2cb52c3bbbc1576adf4fd005713bfb",
+     "bytes": 94999420
+    },
+    {
+     "path": "data/obd_clean/clean_random.npz",
+     "sha256": "87843c23ef0bc30a1c7230fc43c698b4284217e6d9e27adb214b74e3696c7cd2",
+     "bytes": 9689469
+    },
+    {
+     "path": "data/obd_clean/context.npz",
+     "sha256": "057f480e6faf7310b053cf258c5c8f2330df6ce2a4ad03386b712bfe124d5d6b",
+     "bytes": 16061935
+    },
+    {
+     "path": "data/obd_clean/item_context_bts.csv",
+     "sha256": "79fe2a9baf18d9584fd4865ce6322864655d1d1cf43f80efea9fc1161dd18f61",
+     "bytes": 10041
+    },
+    {
+     "path": "data/obd_clean/item_context_random.csv",
+     "sha256": "88345bc52dea9965cf148f02c661d03ce566f278b2b870ec0c70c5d3da1c2d1c",
+     "bytes": 10041
+    },
+    {
+     "path": "data/obd_clean/slices.npz",
+     "sha256": "c9fe1139ba2e4e1fed085515481f5ac80615b0192c374ff76b788ced464a5639",
+     "bytes": 1468
+    },
+    {
+     "path": "data/obd_clean/user_vocab_bts.json",
+     "sha256": "fa1f3cad9e6718c34eece74c3313fd357634fa2e92b65560417f6a3b2f0b164f",
+     "bytes": 1196
+    },
+    {
+     "path": "data/obd_clean/user_vocab_random.json",
+     "sha256": "d79db0ae6f8aeaed68951a7403a388c4faae0077e9e076b19454bb87005137a8",
+     "bytes": 1160
+    }
+   ]
+  },
+  {
+   "name": "Open Bandit Dataset 1.0, raw logs",
+   "source": "https://research.zozo.com/data.html",
+   "licence": "CC BY 4.0",
+   "redistributable": true,
+   "committed": false,
+   "reason": "11 GB; the largest CSV is 6.3 GB, over GitHub's 100 MB file limit",
+   "optional": [
+    "open_bandit_dataset/random/all/all.csv",
+    "open_bandit_dataset/bts/all/all.csv",
+    "open_bandit_dataset/random/men/men.csv",
+    "open_bandit_dataset/bts/men/men.csv",
+    "open_bandit_dataset/random/women/women.csv",
+    "open_bandit_dataset/bts/women/women.csv"
+   ],
+   "unlocks": "obd_sensitivity (duplicates kept), saito (validity check); obd_prepare then rebuilds data/obd_clean from scratch"
+  },
+  {
+   "name": "Open Bandit Dataset, 10,000-row sample",
+   "source": "shipped with the Open Bandit Pipeline (third_party/ope-ts-recsys-2025/obd)",
+   "licence": "CC BY 4.0 (data), MIT (code)",
+   "redistributable": true,
+   "used_by": "H4 and S6 sample runs, Jeunen (2025) re-run",
+   "files": [
+    {
+     "path": "third_party/ope-ts-recsys-2025/obd/bts/all/all.csv",
+     "sha256": "0ad874e4dbf6902f0845dd478ad8dde5ef6903583d3ffaace78411bdad064106",
+     "bytes": 5084456
+    },
+    {
+     "path": "third_party/ope-ts-recsys-2025/obd/bts/all/item_context.csv",
+     "sha256": "5d4359ba1cfa3ae88f0f1bae66bd633859fe6323817183632ee57b83539d9153",
+     "bytes": 10041
+    },
+    {
+     "path": "third_party/ope-ts-recsys-2025/obd/bts/men/item_context.csv",
+     "sha256": "3b411ed6b0471316321a6b93f4f756bb25888eac6218cd71d0b603d41d85732d",
+     "bytes": 4287
+    },
+    {
+     "path": "third_party/ope-ts-recsys-2025/obd/bts/men/men.csv",
+     "sha256": "db6d1f7ed2d591ba521533e45286d4c1fba7fe57a8ad2e80342210335f43c527",
+     "bytes": 3240432
+    },
+    {
+     "path": "third_party/ope-ts-recsys-2025/obd/bts/women/item_context.csv",
+     "sha256": "a56295bad066a558eb783055afd9279f5f4e209a4776eafc22151c53f0ac89d4",
+     "bytes": 5792
+    },
+    {
+     "path": "third_party/ope-ts-recsys-2025/obd/bts/women/women.csv",
+     "sha256": "e5d1b49a39b608585a2f3014a3f54970430cd37a495c1b73fceb85cdf428a5b8",
+     "bytes": 3722697
+    },
+    {
+     "path": "third_party/ope-ts-recsys-2025/obd/random/all/all.csv",
+     "sha256": "7168295b6e0a9eabcf3392320a5dd434e542b68e705d5cd9491499af589812f1",
+     "bytes": 5039451
+    },
+    {
+     "path": "third_party/ope-ts-recsys-2025/obd/random/all/item_context.csv",
+     "sha256": "eba04cc23d5f130a93ff174c5392986882b94c3839433cb8143870eaa6221358",
+     "bytes": 10041
+    },
+    {
+     "path": "third_party/ope-ts-recsys-2025/obd/random/men/item_context.csv",
+     "sha256": "6d855c2b7e917d0448d71bbe62c023147495882c0fdc8c41e86fef86abf9fe09",
+     "bytes": 4287
+    },
+    {
+     "path": "third_party/ope-ts-recsys-2025/obd/random/men/men.csv",
+     "sha256": "ede6d08c6877f99cd3770f7d09e26c738e6aa6de4445ccccfb1356ba5d06b1eb",
+     "bytes": 3336811
+    },
+    {
+     "path": "third_party/ope-ts-recsys-2025/obd/random/women/item_context.csv",
+     "sha256": "b1ca4905f97703d196004f2ad4552c1e90c2afad8b50688d333b0d2dc0b33147",
+     "bytes": 5792
+    },
+    {
+     "path": "third_party/ope-ts-recsys-2025/obd/random/women/women.csv",
+     "sha256": "e65f3bd3beb17664fa69cc129bf7bf852a775f8ffa630506e505fc905315bb34",
+     "bytes": 3817771
+    }
+   ]
+  },
+  {
+   "name": "KuaiRec 2.0, small matrix (compact)",
+   "source": "https://kuairec.com (Gao et al., 2022), zenodo 18164998",
+   "licence": "CC BY-SA 4.0",
+   "redistributable": true,
+   "used_by": "H3, Tier 1 of the S4 bridge, BCS lower bounds",
+   "how_made": "experiments/kuairec_compact.py from small_matrix.csv (4,676,570 rows: user_id, video_id, watch_ratio)",
+   "files": [
+    {
+     "path": "kuairec_dataset/small_matrix_compact.npz",
+     "sha256": "158f11ccde3cbb6e516f844403f07dfa60c3849ed7cdcd17dd93dc7660d33b68",
+     "bytes": 25165081
+    }
+   ],
+   "optional": [
+    "kuairec_dataset/KuaiRec.zip"
+   ],
+   "unlocks": "rebuilding the compact matrix with kuairec_compact.py"
+  },
+  {
+   "name": "Systematic literature review, 234 studies",
+   "source": "this thesis (Chapter Two; Supplementary Files S1 to S3)",
+   "licence": "MIT (as the repository)",
+   "redistributable": true,
+   "used_by": "slr/ (counts, PRISMA), H1 re-parameterisation, the 145 of 234 regret weight of the GUF",
+   "files": [
+    {
+     "path": "slr/data/SLR_Data_Extraction_234_MAB_26Oct2026.xlsx",
+     "sha256": "d462b3face58d94f1890eaab05f33796459a507a7d1803aa1e29332a9bbf0ed6",
+     "bytes": 80148
+    },
+    {
+     "path": "slr/data/SLR_Screening_PRISMA_MAB_21Oct2026.xlsx",
+     "sha256": "876a1e7e7caae38e72b206d0162f9ded7d3113d9428c9fe54473dfeb7e7cce27",
+     "bytes": 374613
+    },
+    {
+     "path": "slr/framework_search/instruments.tsv",
+     "sha256": "3546b360e8a04d9ca15d4ae360e01662f257ecc4268187fd65a62b84629e9eb5",
+     "bytes": 36148
+    },
+    {
+     "path": "slr/framework_search/slr_eligible.tsv",
+     "sha256": "283b8becdd1ca2d13c1209f11e08662aab3ed8da4c679f741ad3e5f88faa7d47",
+     "bytes": 7630
+    }
+   ]
+  },
+  {
+   "name": "MovieLens 100K",
+   "source": "https://grouplens.org/datasets/movielens/100k/",
+   "licence": "GroupLens terms: no redistribution without permission",
+   "redistributable": false,
+   "committed": false,
+   "optional": [
+    "third_party/exploit-over-explore/1-datasets"
+   ],
+   "unlocks": "reruns (Pires et al., 2025)"
+  },
+  {
+   "name": "Izri et al. (2026) datasets (MNIST, MovieLens, Steam, Yahoo, Amazon)",
+   "source": "https://github.com/LiliZr/Stochastic-linear-bandits",
+   "licence": "none stated",
+   "redistributable": false,
+   "committed": false,
+   "optional": [
+    "third_party/Stochastic-linear-bandits"
+   ],
+   "unlocks": "reruns (Izri et al., 2026)"
+  }
+ ]
+}

@@ -1,4 +1,9 @@
-# experiments: every table and figure of Chapters Four and Five (mab_benchmark 1.2.0)
+# experiments: every table and figure of Chapters Four and Five
+
+**To reproduce everything in order, use `python run_all.py` at the repository root (see
+`REPRODUCE.md`).** It runs every script below, the OBD pipeline, the KuaiRec, S4, H4 and S6
+experiments, the re-runs of published comparisons and the systematic-review statistics, in the
+right order and resumably. The table below documents the core synthetic chain of release 1.2.0.
 
 These scripts generate, from raw runs, every number, table and figure that Chapters Four and
 Five report, and then check the whole framework component by component. Every value traces to
