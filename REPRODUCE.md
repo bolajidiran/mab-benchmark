@@ -15,7 +15,8 @@ to check that a new run reproduces the committed results.
 
 ## 1. One-time set-up
 
-**Python.** 64-bit Python 3.13 (the version of the thesis runs). Windows and Linux both work.
+**Python.** 64-bit Python 3.13 or 3.14, on Windows or Linux. Every package of
+`requirements-reproduce.txt` has a ready-built wheel for both versions on both systems.
 
 **Packages.** With the internet:
 

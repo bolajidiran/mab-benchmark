@@ -54,7 +54,8 @@ def set_variant(name: str) -> None:
         raise SystemExit(f"unknown variant {name!r}; choose from {VARIANTS}")
     VARIANT = name
     CACHE_DIR = HERE / "cache" if name == "main" else HERE / "cache" / name
-    OUT_DIR = HERE / "outputs" if name == "main" else HERE / "outputs" / name
+    base = Path(os.environ.get("MAB_OBD_OUTPUTS", HERE / "outputs"))
+    OUT_DIR = base if name == "main" else base / name
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 

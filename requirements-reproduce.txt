@@ -1,4 +1,4 @@
-# Exact package versions of the thesis runs (Python 3.13, 64-bit; Windows and Linux).
+# Exact package versions of the thesis runs (64-bit Python 3.13 or 3.14; Windows and Linux; wheels exist for all).
 # Install:          python -m pip install -r requirements-reproduce.txt
 # Offline install:  see REPRODUCE.md (scripts/make_wheelhouse.* once online, then scripts/install_offline.*).
 # torch is the CPU build (needed by the Open Bandit Pipeline and the Pires et al. re-run); no GPU is used.
