@@ -1,4 +1,4 @@
-# mab-benchmark: Unified Benchmark Suite for Multi-Armed Bandit Recommender Systems (1.3.0)
+# mab-benchmark: Unified Benchmark Suite for Multi-Armed Bandit Recommender Systems (1.4.0)
 
 **Ojediran Alaba Bolaji**, PhD Computer Science, Lagos State University (LASU), Ojo, Nigeria, 2026.
 Supervisors: Professor O.A. Enikuomehin and Professor A. Rahman.
@@ -21,6 +21,20 @@ studies run from YAML files through a command line. Documentation: [`docs/`](doc
 The state of every component, with two verdicts each (up to date? validated?), is in
 **[`FRAMEWORK_STATUS.md`](FRAMEWORK_STATUS.md)** and the scorecard
 `experiments/results/figures/fig14_validation_scorecard.png`.
+
+## Reproducing the whole thesis
+
+Every experiment of the thesis runs from one command, offline, with the data committed here:
+
+```bash
+python -m pip install -r requirements-reproduce.txt
+python run_all.py --check     # packages and datasets present?
+python run_all.py --quick     # about an hour: every stage runs end to end (not the thesis numbers)
+python run_all.py --fresh     # the full run, written to reproduction/ and compared with the committed results
+```
+
+[`REPRODUCE.md`](REPRODUCE.md) lists the stages, their running times, the datasets and their
+licences, and the offline installation.
 
 ## Quick start
 
