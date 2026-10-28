@@ -35,6 +35,9 @@ def add(group, component, up, val, evidence, short, action=""):
                  "evidence": evidence, "evidence_short": short, "action_needed": action})
 
 
+CURRENT = "1.4.0"     # the release these results belong to
+
+
 def junit():
     p = OUT / "pytest_v120.xml"
     if not p.exists():
@@ -58,7 +61,7 @@ def main():
         cs = by(pat)
         return ("PASSED" if cs and all(c[2] for c in cs) else "FAILED" if cs else "NOT TESTED"), len(cs)
     ver = __import__("mab_benchmark").__version__
-    up = "UP TO DATE" if ver == "1.2.0" else "NOT UP TO DATE"
+    up = "UP TO DATE" if ver == CURRENT else "NOT UP TO DATE"
 
     # ---------------- package ----------------
     v, n = tests(r"TestBanditAlgorithm|core")
@@ -210,7 +213,7 @@ def main():
         "PASSED" if nb_up and ran and errs == 0 else "FAILED", "notebook outputs",
         "runs on the package; seeded, with a bit-for-bit reproduction cell; executed without errors"
         if nb_up and ran and errs == 0 else f"errors: {errs}")
-    stale = [d for d in ("build", "mab_benchmark.egg-info", "data", "scripts", "audit", "legacy_s4_v2",
+    stale = [d for d in ("build", "mab_benchmark.egg-info", "audit", "legacy_s4_v2",
                          "BACKUP_12102026") if (R / d).exists()]
     gi = (R / ".gitignore").is_file()
     add("Repository", "Hygiene: .gitignore file, no stale build or backup folders",

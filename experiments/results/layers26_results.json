@@ -1,6 +1,6 @@
 {
  "provenance": {
-  "mab_benchmark": "1.2.0",
+  "mab_benchmark": "1.4.0",
   "stream_layout": "1.2.0",
   "seeds": [
    1000,
@@ -35,10 +35,10 @@
    1029
   ],
   "n_runs": 30,
-  "python": "3.14.2",
-  "numpy": "2.5.4",
+  "python": "3.13.16",
+  "numpy": "2.5.3",
   "scipy": "1.18.1",
-  "platform": "Windows-11-10.0.26200-SP0"
+  "platform": "Linux-6.18.44-fc-v180-x86_64-with-glibc2.39"
  },
  "detect_window": 500,
  "mpo_window": 100,
@@ -47,17 +47,17 @@
    "cell": "S3_K10_T10000",
    "algorithm": "FG-TS",
    "regret_plain": 1741.8505559282783,
-   "regret_mpo": 1043.142512001967,
-   "change_pct": -40.112973041705715,
-   "wilcoxon_p": 1.862645149230957e-09,
-   "flags_per_run": 5.6,
-   "resets_per_run": 5.6,
+   "regret_mpo": 1206.290303992025,
+   "change_pct": -30.746624623651428,
+   "wilcoxon_p": 5.587935447692871e-09,
+   "flags_per_run": 3.433333333333333,
+   "resets_per_run": 3.433333333333333,
    "reset_rule_ok": true,
-   "detected_all_cp": 0.5566666666666666,
-   "detected_when_acting_arm_dropped_by_0.1+": 0.7167381974248928,
-   "cp_with_drop_0.1+": 0.7766666666666666,
-   "median_delay": 56.0,
-   "false_alarms_per_run": 0.03333333333333333
+   "detected_all_cp": 0.3433333333333333,
+   "detected_when_acting_arm_dropped_by_0.1+": 0.4458874458874459,
+   "cp_with_drop_0.1+": 0.77,
+   "median_delay": 76.0,
+   "false_alarms_per_run": 0.0
   },
   {
    "cell": "S3_K10_T10000",
@@ -350,5 +350,5 @@
    ]
   }
  },
- "seconds": 225.0
+ "seconds": 227.1
 }

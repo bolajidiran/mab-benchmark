@@ -16,9 +16,9 @@ Usage (from the repository root, on Windows or Linux):
                                              by comparing the two (reproduction/COMPARISON.md)
     python run_all.py --only s4 h4           run some stages (ids or groups)
     python run_all.py --from s4_bridge       start at a stage
-    python run_all.py --quick                smoke test of the whole chain in under an hour
-                                             (5 runs instead of 30, short settings; writes to
-                                             reproduction/quick/; numbers are NOT the thesis numbers)
+    python run_all.py --quick                smoke test of the whole chain (about an hour): every
+                                             stage runs with short settings on top of the committed
+                                             results, in reproduction/quick/; NOT the thesis numbers
     python run_all.py --jobs 4               worker processes for the parallel stages
 
 A stage that finished is marked in reproduce_logs/<stage>.done and is skipped next time
@@ -103,9 +103,9 @@ def stages(jobs, quick, fresh_dir):
     # ---- 1. synthetic settings S1 to S5 (Chapter Four) ----
     add("suite", "synthetic", "Synthetic suite: 21 cells x all algorithms x 30 seeds (raw arrays)",
         [py(EXP / "run_synthetic_suite.py", "--jobs", J)], minutes=60,
-        quick_steps=[py(EXP / "run_synthetic_suite.py", "--jobs", J)])
+        quick_steps=[py(EXP / "run_synthetic_suite.py", "--jobs", J, "--only", *QUICK_CELLS)])
     add("curves", "synthetic", "Learning curves (S1, S3, S4 synthetic) and the FG-TS lambda sweep",
-        [py(EXP / "run_curves_lambda.py", "--jobs", J)], minutes=20)
+        [py(EXP / "run_curves_lambda.py", "--jobs", J)], minutes=20, skip_quick=True)
     add("greedy", "synthetic", "Greedy baseline B5 against the best explorer in each of the 21 cells",
         [py(EXP / "greedy_vs_explorers.py")], minutes=1)
     add("reversals", "synthetic", "Verdict reversals under protocol choices (horizon, seeds, test)",
@@ -119,8 +119,6 @@ def stages(jobs, quick, fresh_dir):
     add("latency", "synthetic", "Per-round latency and CCM on THIS machine; same-machine control; payload and memory (H2)",
         [py(EXP / "run_latency.py"), py(EXP / "latency_control.py"), py(EXP / "run_resource_profile.py")], minutes=30,
         skip_quick=True)
-    add("layers26", "synthetic", "Layers 2 and 6: Meta-Policy Orchestrator on S3/S1, CCM stress tests, explainer",
-        [py(EXP / "run_layers_2_6.py", "--jobs", J)], needs=["obd_clean"], minutes=15)
     add("bcs_error", "synthetic", "False-pass and false-fail rates of the BCS gate on fully observed instances",
         [py(EXP / "bcs_error_rates.py", "--jobs", J)], minutes=420,
         quick_steps=[py(EXP / "bcs_error_rates.py", "--jobs", J, "--smoke")])
@@ -130,7 +128,9 @@ def stages(jobs, quick, fresh_dir):
         [py(OBD / "prepare.py"), py(OBD / "step2_fix3_positions.py"), py(OBD / "step3_fix4_context.py"),
          py(OBD / "step4_fix1_fix2_slices.py"), py(OBD / "step5_run_s4_replay.py", "--jobs", J),
          py(REPO / "s4_obd_experiment.py"), py(REPO / "s4_bernoulli_ts_experiment.py")],
-        needs=["obd_clean"], minutes=150, skip_quick=True)
+        needs=["obd_clean"], minutes=150, quick_steps=[py(OBD / "prepare.py")])
+    add("layers26", "s4", "Layers 2 and 6: Meta-Policy Orchestrator on S3/S1, CCM stress tests, explainer on S1 and OBD",
+        [py(EXP / "run_layers_2_6.py", "--jobs", J)], needs=["obd_clean"], minutes=15)
     add("obd_sensitivity", "s4", "Sensitivity: keep the duplicate rows (needs the raw logs)",
         [py(OBD / "prepare.py", "--variant", "keep_duplicates"),
          py(OBD / "step2_fix3_positions.py", "--variant", "keep_duplicates"),
@@ -171,14 +171,15 @@ def stages(jobs, quick, fresh_dir):
 
     # ---- 4. tables, certificates, figures, tests ----
     add("tables", "assemble", "Chapter Four and Five tables, GUF Pareto and weight sweep, GUF anchor check",
-        [py(EXP / "build_tables.py"), py(EXP / "guf_anchor_check.py")], minutes=5, skip_quick=True)
+        [py(EXP / "build_tables.py"), py(EXP / "guf_anchor_check.py")], minutes=5)
     add("leaderboard", "assemble", "Certificates (C1/C3/C4) and the repository leaderboard",
-        [py(EXP / "build_leaderboard.py")], minutes=5, skip_quick=True)
+        [py(EXP / "build_leaderboard.py")], minutes=5)
+    res = (fresh_dir / "results") if fresh_dir else EXP / "results"
+    add("tests", "assemble", "The test suite of mab_benchmark (173 tests); record read by the framework scorecard",
+        [{"cmd": [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--junitxml={res / 'pytest_v120.xml'}", "tests"],
+          "cwd": REPO}], minutes=12)
     add("figures", "assemble", "Figures of Chapters Four and Five and the framework scorecard",
-        [py(EXP / "make_figures.py"), py(EXP / "thesis_figures.py"), py(EXP / "framework_status.py")], minutes=5,
-        skip_quick=True)
-    add("tests", "assemble", "The test suite of mab_benchmark (173 tests)",
-        [{"cmd": [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], "cwd": REPO}], minutes=12)
+        [py(EXP / "make_figures.py"), py(EXP / "thesis_figures.py"), py(EXP / "framework_status.py")], minutes=5)
     return S
 
 
@@ -199,14 +200,18 @@ ROOT_FILES = ["s4_obd_results.json", "s4_obd_summary.txt", "s4_obd_learning.png"
               "s4_bernoulli_ts_summary.txt", "s4_bernoulli_ts_learning.png"]
 
 
-def seed(fresh_dir):
+QUICK_CELLS = ["S1_K10_T500", "S5_K500_T50"]        # the two cells the --quick suite recomputes
+
+
+def seed(fresh_dir, quick=False):
     """Copy the committed results into fresh_dir once, keeping their timestamps."""
     if (fresh_dir / "START").exists():
         return
     for sub, src in SEED_FROM.items():
         if src.exists():
             shutil.copytree(src, fresh_dir / sub, dirs_exist_ok=True, copy_function=shutil.copy2,
-                            ignore=shutil.ignore_patterns(*NO_SEED.get(sub, []), "__pycache__"))
+                            ignore=shutil.ignore_patterns(*(([f"{c}__*.npy" for c in QUICK_CELLS] if sub == "results" else [])
+                                                            if quick else NO_SEED.get(sub, [])), "__pycache__"))
         else:
             (fresh_dir / sub).mkdir(parents=True, exist_ok=True)
     (fresh_dir / "root").mkdir(parents=True, exist_ok=True)
@@ -225,7 +230,7 @@ def environment(fresh_dir, quick):
         for key, sub in SEED_DIRS.items():
             env[key] = str(fresh_dir / sub)
     if quick:
-        env["MAB_N_RUNS"] = "5"; env["H4_NROLL"] = "5"
+        env["H4_NROLL"] = "5"
     return env
 
 
@@ -300,7 +305,7 @@ def main():
     logdir.mkdir(parents=True, exist_ok=True)
     if fresh_dir:
         fresh_dir.mkdir(parents=True, exist_ok=True)
-        seed(fresh_dir)
+        seed(fresh_dir, a.quick)
     env = environment(fresh_dir, a.quick)
     summary = []
     print(f"mab_benchmark reproduction: {len(sel)} stages; logs in {logdir}")

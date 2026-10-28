@@ -75,9 +75,25 @@ def compare_json(new, ref, rtol):
 
 
 def compare_csv(new, ref, rtol):
-    import numpy as np
+    """Compare two tables cell by cell; when they differ, compare again with the rows sorted, since
+    parallel and resumable stages may write the same rows in a different order."""
     import pandas as pd
     A, B = pd.read_csv(new), pd.read_csv(ref)
+    diffs, machine = _compare_frames(A, B, rtol)
+    if diffs and A.shape == B.shape and set(A.columns) == set(B.columns):
+        cols = [c for c in A.columns if not MACHINE.search(str(c))]
+        key = lambda F: F[cols].apply(lambda col: col.map(str)).agg("|".join, axis=1)
+        As = A.loc[key(A).sort_values(kind="stable").index].reset_index(drop=True)
+        Bs = B.loc[key(B).sort_values(kind="stable").index].reset_index(drop=True)
+        d2, m2 = _compare_frames(As, Bs, rtol)
+        if len(d2) < len(diffs):
+            return d2, m2
+    return diffs, machine
+
+
+def _compare_frames(A, B, rtol):
+    import numpy as np
+    import pandas as pd
     diffs, machine = [], 0
     if A.shape[0] != B.shape[0]:
         diffs.append(("<rows>", A.shape[0], B.shape[0]))
@@ -97,7 +113,7 @@ def compare_csv(new, ref, rtol):
                 i = int(np.argmin(ok))
                 diffs.append((f"{c}[row {i}] ({int((~ok).sum())} cells)", av[i], bv[i]))
         else:
-            ok = (a.astype(str).to_numpy() == b.astype(str).to_numpy())
+            ok = (a.astype(str).to_numpy() == b.astype(str).to_numpy()) | (a.isna().to_numpy() & b.isna().to_numpy())
             if not ok.all():
                 i = int(np.argmin(ok))
                 diffs.append((f"{c}[row {i}] ({int((~ok).sum())} cells)", a.iloc[i], b.iloc[i]))
@@ -143,7 +159,7 @@ def main():
     L = ["# Comparison of a fresh run with the committed results", "",
          f"Fresh run: `{fresh}`  ", f"Compared on {time.strftime('%Y-%m-%d %H:%M')}; relative tolerance {a.rtol:g}.", ""]
     if a.quick:
-        L += ["**This was a --quick run (5 runs instead of 30, shortened settings). Differences are expected; the "
+        L += ["**This was a --quick run (short settings). Differences are expected; the "
               "comparison only shows that every stage ran and wrote its files.**", ""]
     L += ["| Outcome | Files |", "|---|---|"]
     labels = {"identical": "equal to the committed result (numbers within tolerance)",
