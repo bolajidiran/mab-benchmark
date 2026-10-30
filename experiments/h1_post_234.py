@@ -1,5 +1,8 @@
 """h1_post_234.py: table values and Figure 4.4 for the H1 test re-parameterised to the
-234-study SLR (results/h1_comparability_234.json, results/h1_studies_234.csv)."""
+234-study SLR (results/h1_comparability_234.json, results/h1_studies_234.csv).
+
+    python h1_post_234.py [OUT_JSON] [FIG_DIR]
+Defaults: results/h1_post_234.json and results/figures/ (fig4_h1_comparability_234.png)."""
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -19,13 +22,12 @@ for x in order:
         rows[x].update({"delta": t["delta"], "lo": t["ci95"][0], "hi": t["ci95"][1], "p": t["p_perm_one_sided"],
                         "wp": t["wilcoxon_pairs_p"], "sup": t["H1_supported"]})
 out = {"rows": rows, "pre": h["pre_registration"]}
-Path(sys.argv[1]).write_text(json.dumps(out, indent=1))
+out_json = Path(sys.argv[1]) if len(sys.argv) > 1 else RES / "h1_post_234.json"
+out_json.write_text(json.dumps(out, indent=1))
 # figure (same design as thesis_figures.fig_h1, 234 inputs)
 TF.RES = RES
-import shutil
-src_json, src_csv = RES / "h1_comparability.json", RES / "h1_studies.csv"
-tmpdir = Path(sys.argv[2]); tmpdir.mkdir(parents=True, exist_ok=True)
-class _R: pass
+tmpdir = Path(sys.argv[2]) if len(sys.argv) > 2 else RES / "figures"
+tmpdir.mkdir(parents=True, exist_ok=True)
 def fig(outdir):
     import matplotlib.pyplot as plt
     C = [rows[x]["C"] for x in ["U", "F30T", "F30", "F10", "F5", "F1", "F"]]
