@@ -41,7 +41,31 @@ def need(path, what):
         sys.exit(f"missing {path} ({what}); run: python third_party/fetch.py")
 
 
-def pires(seeds):
+def _tail(path, n=40):
+    try:
+        text = Path(path).read_text(errors="replace").replace("\r", "\n")
+    except OSError:
+        return ""
+    return "\n".join([l for l in text.splitlines() if l.strip()][-n:])
+
+
+def _pires_seed(src, d, env):
+    """One seed of Pires et al.: ALS embeddings, the incremental bandits, NDCG@20. Raises
+    CalledProcessError with the failing step's log kept in d."""
+    shutil.rmtree(d, ignore_errors=True)
+    shutil.copytree(src / "src", d / "src"); shutil.copytree(src / "1-datasets", d / "1-datasets")
+    for log, cmd in (("als.log", ["src/scripts/not_incremental/main.py", "--algorithms", "als", "--datasets", "ml-100k"]),
+                     ("inc.log", ["src/scripts/incremental/main.py", "--algorithms", "all", "--datasets", "ml-100k",
+                                  "--embeddings", "als", "--contexts", "item_mean"])):
+        with open(d / log, "w") as f:
+            r = subprocess.run([PY, "-W", "ignore", *cmd], cwd=d, env=env, stdout=f, stderr=subprocess.STDOUT)
+        if r.returncode:
+            raise subprocess.CalledProcessError(r.returncode, cmd, output=log)
+    r = subprocess.run([PY, "-W", "ignore", str(HERE / "pires_ndcg.py"), str(d)], capture_output=True, text=True, check=True)
+    return r.stdout.strip().splitlines()[-1]
+
+
+def pires(seeds, attempts=3):
     src = TP / "exploit-over-explore"
     need(src / "src", "Pires et al. code"); need(src / "1-datasets" / "ml-100k", "ML-100k inside the Pires repository")
     (RES / "pires_runs").mkdir(parents=True, exist_ok=True)
@@ -50,18 +74,27 @@ def pires(seeds):
         if out.exists():
             continue
         d = WORK / "pires" / f"seed_{s}"
-        shutil.rmtree(d, ignore_errors=True)
-        shutil.copytree(src / "src", d / "src"); shutil.copytree(src / "1-datasets", d / "1-datasets")
         env = dict(os.environ, RERUN_SEED=str(s))
         t0 = time.time()
-        with open(d / "als.log", "w") as f:
-            subprocess.run([PY, "-W", "ignore", "src/scripts/not_incremental/main.py", "--algorithms", "als",
-                            "--datasets", "ml-100k"], cwd=d, env=env, stdout=f, stderr=subprocess.STDOUT, check=True)
-        with open(d / "inc.log", "w") as f:
-            subprocess.run([PY, "-W", "ignore", "src/scripts/incremental/main.py", "--algorithms", "all", "--datasets", "ml-100k",
-                            "--embeddings", "als", "--contexts", "item_mean"], cwd=d, env=env, stdout=f, stderr=subprocess.STDOUT, check=True)
-        r = subprocess.run([PY, "-W", "ignore", str(HERE / "pires_ndcg.py"), str(d)], capture_output=True, text=True, check=True)
-        out.write_text(r.stdout.strip().splitlines()[-1])
+        # Every seed is fixed (RERUN_SEED), so a repeated attempt computes the same numbers; a crash
+        # of the authors' scripts (seen once on Windows, not reproducible) is retried from a clean
+        # folder, and the log of each failed attempt is kept next to the results.
+        for k in range(1, attempts + 1):
+            try:
+                result = _pires_seed(src, d, env)
+                break
+            except subprocess.CalledProcessError as e:
+                log = d / str(e.output)
+                keep = RES / "pires_runs" / f"seed_{s}_failed_attempt{k}_{e.output}"
+                try:
+                    shutil.copyfile(log, keep)
+                except OSError:
+                    pass
+                print(f"pires seed {s}: attempt {k} of {attempts} failed in {e.output} (exit {e.returncode}); "
+                      f"log kept in {keep.name}. Last lines:\n{_tail(log)}", flush=True)
+                if k == attempts:
+                    sys.exit(f"pires seed {s} failed {attempts} times; see {keep}")
+        out.write_text(result)
         shutil.rmtree(d, ignore_errors=True)                         # 2-experiments is large; keep only the NDCG
         print(f"pires seed {s}: {out.read_text()} ({time.time() - t0:.0f} s)", flush=True)
 
