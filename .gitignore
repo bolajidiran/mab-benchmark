@@ -52,3 +52,5 @@ reproduce_logs/
 reproduction/
 # offline package cache (scripts/make_wheelhouse.*)
 wheelhouse/
+# resume caches of long experiments
+experiments/results/_cache/

@@ -136,7 +136,7 @@ def main():
             continue
         files = [d / f for f in __import__("run_all").ROOT_FILES] if fam == "root" else sorted(d.rglob("*"))
         for f in files:
-            if not f.is_file() or f.stat().st_mtime <= start:
+            if not f.is_file() or f.stat().st_mtime <= start or "_cache" in f.parts:
                 continue
             rel = f.relative_to(d)
             ref = ref_dir / rel

@@ -187,7 +187,8 @@ def ope_final_policies(runs, n_eval=100_000):
     for _, row in g.iterrows():
         pi = np.asarray(row["pi"], float)
         ad = np.broadcast_to(pi[None, :, None], (n_eval, K, L))
-        out = ope.estimate(r, a, pb, ad, position=k, estimated_rewards=q)
+        # native backend: the thesis numbers; independent of whichever obp release is installed
+        out = ope.estimate(r, a, pb, ad, position=k, estimated_rewards=q, backend="native")
         truth = float((pi @ mu)[k].mean())
         rows.append({"run": row["run"], "algorithm": row["algorithm"], "true_value": truth,
                      **{f"{e}": v for e, v in out["values"].items()},
@@ -221,11 +222,21 @@ def main():
     print("bursts", res["bursts"], flush=True)
     del s
 
+    # the replays of each stream are kept (with the final policies) in results/_cache/, so a run
+    # interrupted after them, for example in the OPE step, does not repeat the hours of replay
+    cache = E.OUT / "_cache"; cache.mkdir(exist_ok=True)
     runs = []
     for stream in args.streams.split(","):
-        with ProcessPoolExecutor(args.jobs, initializer=_init, initargs=(stream,)) as ex:
-            runs += list(ex.map(job, [(a, i) for a in ALGS6 for i in range(args.n_runs)]))
-        print(stream, "done", round(time.time() - t0), flush=True)
+        ck = cache / f"s4_replay_bias_{stream}_n{args.n_runs}{args.out_suffix}.pkl"
+        if ck.exists():
+            part = pd.read_pickle(ck).to_dict("records")
+            print(stream, "replays read from", ck.name, flush=True)
+        else:
+            with ProcessPoolExecutor(args.jobs, initializer=_init, initargs=(stream,)) as ex:
+                part = list(ex.map(job, [(a, i) for a in ALGS6 for i in range(args.n_runs)]))
+            pd.DataFrame(part).to_pickle(ck)
+            print(stream, "done", round(time.time() - t0), flush=True)
+        runs += part
     runs = pd.DataFrame(runs)
     runs.drop(columns=["pi"]).to_csv(E.OUT / f"s4_replay_bias_runs{args.out_suffix}.csv", index=False)
 

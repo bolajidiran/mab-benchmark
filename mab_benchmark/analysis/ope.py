@@ -43,11 +43,26 @@ DELTA = 0.05
 
 
 def obp_available() -> bool:
+    """True when an Open Bandit Pipeline of the 0.5 series is importable. Earlier releases
+    name the Switch-DR threshold differently (tau) and define some estimators differently,
+    so "auto" uses the native backend with them instead of failing."""
     try:
+        import obp
         import obp.ope  # noqa: F401
-        return True
     except Exception:          # ImportError, or an incompatible dependency stack
         return False
+    try:
+        major, minor = (int(x) for x in str(getattr(obp, "__version__", "0.0")).split(".")[:2])
+    except ValueError:
+        return False
+    return (major, minor) >= (0, 5)
+
+
+def _threshold_kw(cls) -> str:
+    """Name of the threshold argument of an obp estimator class (lambda_ in obp 0.5, tau before)."""
+    import inspect
+    params = inspect.signature(cls.__init__).parameters
+    return "lambda_" if "lambda_" in params else "tau"
 
 
 # --------------------------------------------------------------------------- helpers
@@ -146,8 +161,8 @@ def _obp(reward, action, pscore, action_dist, position, estimated_rewards, estim
             "DM": lambda: DirectMethod(),
             "DR": lambda: DoublyRobust(),
             "SNDR": lambda: SelfNormalizedDoublyRobust(),
-            "Switch-DR": lambda: SwitchDoublyRobust(lambda_=lambdas_used["Switch-DR"]),
-            "DRos": lambda: DoublyRobustWithShrinkage(lambda_=lambdas_used["DRos"])}
+            "Switch-DR": lambda: SwitchDoublyRobust(**{_threshold_kw(SwitchDoublyRobust): lambdas_used["Switch-DR"]}),
+            "DRos": lambda: DoublyRobustWithShrinkage(**{_threshold_kw(DoublyRobustWithShrinkage): lambdas_used["DRos"]})}
     ad = np.asarray(action_dist, float)
     if ad.ndim == 2:
         ad = ad[:, :, None]

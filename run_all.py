@@ -32,6 +32,7 @@ import argparse
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -193,7 +194,7 @@ SEED_DIRS = {"MAB_RESULTS_DIR": "results", "MAB_OBD_OUTPUTS": "obd_outputs", "MA
 SEED_FROM = {"results": EXP / "results", "obd_outputs": OBD / "outputs", "reruns": EXP / "reruns" / "results",
              "saito_outputs": REPO / "validation" / "saito2020" / "outputs"}
 # resume caches: never seeded, so a fresh run recomputes them instead of skipping the work
-NO_SEED = {"results": ["raw", "bcs_err_cache", "h1_studies.csv", "h1_studies_234.csv", "h1_truth.csv",
+NO_SEED = {"results": ["raw", "bcs_err_cache", "_cache", "h1_studies.csv", "h1_studies_234.csv", "h1_truth.csv",
                        "s6_slate_*_partial.json"],
            "reruns": ["pires_runs", "jeunen_runs", "izri_runs"]}
 ROOT_FILES = ["s4_obd_results.json", "s4_obd_summary.txt", "s4_obd_learning.png", "s4_bernoulli_ts_results.json",
@@ -224,7 +225,10 @@ def seed(fresh_dir, quick=False):
 def environment(fresh_dir, quick):
     env = dict(os.environ)
     env.setdefault("OMP_NUM_THREADS", "1"); env.setdefault("MKL_NUM_THREADS", "1"); env.setdefault("OPENBLAS_NUM_THREADS", "1")
-    env["PYTHONPATH"] = os.pathsep.join([str(REPO), str(EXP), env.get("PYTHONPATH", "")])
+    # the vendored Open Bandit Pipeline 0.5.5 comes first, so a different obp installed with pip
+    # (for example 0.4.x, whose estimator arguments differ) cannot shadow it
+    env["PYTHONPATH"] = os.pathsep.join([str(REPO), str(EXP), str(REPO / "third_party" / "ope-ts-recsys-2025"),
+                                         env.get("PYTHONPATH", "")])
     env["MPLBACKEND"] = "Agg"
     if fresh_dir:
         for key, sub in SEED_DIRS.items():
@@ -246,12 +250,22 @@ def run_stage(st, env, quick, logdir, force):
             return f"skipped: needs {what}", 0.0
     steps = st["quick_steps"] if (quick and st["quick_steps"]) else st["steps"]
     t0 = time.time()
+    stepdir = logdir / "steps"; stepdir.mkdir(exist_ok=True)
     with open(logdir / f"{st['id']}.log", "a", encoding="utf-8") as log:
-        for s in steps:
+        for i, s in enumerate(steps):
+            # every finished step is marked too, so a stage that failed half-way resumes at the failed step
+            tag = re.sub(r"[^A-Za-z0-9_.-]+", "_", " ".join(Path(c).name for c in s["cmd"][3:]))[:120]
+            mark = stepdir / f"{st['id']}.{i:02d}.{tag}.done"
+            if force and mark.exists():
+                mark.unlink()
+            if mark.exists():
+                log.write(f"\n$ {' '.join(s['cmd'])}\n(finished earlier, skipped)\n"); log.flush()
+                continue
             log.write(f"\n$ {' '.join(s['cmd'])}\n"); log.flush()
             r = subprocess.run(s["cmd"], cwd=s["cwd"], env=env, stdout=log, stderr=subprocess.STDOUT)
             if r.returncode:
                 return f"FAILED (exit {r.returncode}) at {Path(s['cmd'][3]).name}; see {log.name}", time.time() - t0
+            mark.write_text(time.strftime("%Y-%m-%d %H:%M:%S"))
     done.write_text(time.strftime("%Y-%m-%d %H:%M:%S"))
     return "ok", time.time() - t0
 
