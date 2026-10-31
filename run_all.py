@@ -177,7 +177,10 @@ def stages(jobs, quick, fresh_dir):
         [py(EXP / "build_leaderboard.py")], minutes=5)
     res = (fresh_dir / "results") if fresh_dir else EXP / "results"
     add("tests", "assemble", "The test suite of mab_benchmark (173 tests); record read by the framework scorecard",
-        [{"cmd": [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--junitxml={res / 'pytest_v120.xml'}", "tests"],
+        # --basetemp: pytest's temporary folders inside the repository (reproduce_logs/, git-ignored), not in
+        # the system temp folder, which can be unreadable (WinError 5 on C:/Users/<user>/AppData/Local/Temp/pytest-of-<user>)
+        [{"cmd": [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--basetemp={LOGS / 'pytest_tmp'}",
+                  f"--junitxml={res / 'pytest_v120.xml'}", "tests"],
           "cwd": REPO}], minutes=12)
     add("figures", "assemble", "Figures of Chapters Four and Five and the framework scorecard",
         [py(EXP / "make_figures.py"), py(EXP / "thesis_figures.py"), py(EXP / "framework_status.py")], minutes=5)
@@ -264,7 +267,8 @@ def run_stage(st, env, quick, logdir, force):
             log.write(f"\n$ {' '.join(s['cmd'])}\n"); log.flush()
             r = subprocess.run(s["cmd"], cwd=s["cwd"], env=env, stdout=log, stderr=subprocess.STDOUT)
             if r.returncode:
-                return f"FAILED (exit {r.returncode}) at {Path(s['cmd'][3]).name}; see {log.name}", time.time() - t0
+                what = "pytest" if s["cmd"][1:3] == ["-m", "pytest"] else Path(s["cmd"][3]).name
+                return f"FAILED (exit {r.returncode}) at {what}; see {log.name}", time.time() - t0
             mark.write_text(time.strftime("%Y-%m-%d %H:%M:%S"))
     done.write_text(time.strftime("%Y-%m-%d %H:%M:%S"))
     return "ok", time.time() - t0
