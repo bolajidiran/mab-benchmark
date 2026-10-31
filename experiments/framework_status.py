@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import xml.etree.ElementTree as ET
 
 import numpy as np
@@ -235,6 +236,10 @@ def main():
     for r in rows:
         L.append(f"| {r['group']} | {r['component']} | {r['up_to_date']} | {r['validation']} | {r['evidence_short']} | {r['action_needed']} |")
     (R / "FRAMEWORK_STATUS.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")       # the table has Greek letters; a Windows console or log is cp1252
+    except (AttributeError, ValueError):
+        pass
     print("\n".join(L))
 
 

@@ -233,6 +233,9 @@ def environment(fresh_dir, quick):
     env["PYTHONPATH"] = os.pathsep.join([str(REPO), str(EXP), str(REPO / "third_party" / "ope-ts-recsys-2025"),
                                          env.get("PYTHONPATH", "")])
     env["MPLBACKEND"] = "Agg"
+    # stage output goes to log files; on Windows Python would encode it as cp1252, which has no
+    # Greek letters (lambda, rho) and stops a script at its first print of one
+    env["PYTHONIOENCODING"] = "utf-8"
     if fresh_dir:
         for key, sub in SEED_DIRS.items():
             env[key] = str(fresh_dir / sub)
