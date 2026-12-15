@@ -7,14 +7,14 @@
 <text transform="translate(31,185.0) rotate(-90)" text-anchor="middle" font-weight="bold">Identification</text>
 <rect x="60" y="60" width="330" height="130" rx="4" fill="#ffffff" stroke="#1f3b57" stroke-width="1.4"/>
 <text x="72" y="80" font-weight="bold">Records identified from databases (n = 1,182)</text>
-<text x="80" y="97" font-weight="normal">Semantic Scholar S1â€“S7 (n = 766)</text>
+<text x="80" y="97" font-weight="normal">Semantic Scholar S1–S7 (n = 766)</text>
 <text x="80" y="114" font-weight="normal">IEEE Xplore (n = 262)</text>
 <text x="80" y="131" font-weight="normal">ACM Digital Library (n = 81)</text>
 <text x="80" y="148" font-weight="normal">arXiv (n = 64)</text>
 <text x="80" y="165" font-weight="normal">PubMed (n = 9)</text>
 <rect x="410" y="60" width="330" height="130" rx="4" fill="#ffffff" stroke="#1f3b57" stroke-width="1.4"/>
 <text x="422" y="80" font-weight="bold">Records identified from other methods (n = 640)</text>
-<text x="430" y="97" font-weight="normal">Google Scholar, review strings G1â€“G10:</text>
+<text x="430" y="97" font-weight="normal">Google Scholar, review strings G1–G10:</text>
 <text x="430" y="114" font-weight="normal">G1 = 130, G2 = 80, G3 = 90, G4 = 80,</text>
 <text x="430" y="131" font-weight="normal">G5 = 80, G6 = 70, G7 = 60, G8 = 30,</text>
 <text x="430" y="148" font-weight="normal">G9 = 14, G10 = 6</text>

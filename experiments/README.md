@@ -16,6 +16,7 @@ a saved raw array. Run them from this folder, in this order (times on 2 cores):
 | 3 | `run_latency.py` | `results/latency_profile.csv`, `results/latency_meta.json` (measured per-round latency, L and CCM) | about 2 min |
 | 4 | `run_layers_2_6.py --jobs 2` | `results/layers26_*` (MPO on S3 and S1, CCM stress tests, explainer on S1 and OBD) | about 6 min |
 | 5 | `s4_bcs_bridge.py --jobs 2` (needs `obd_preprocessing/cache/`) | `results/s4_bcs_bridge.json`, `s4_bcs_bridge_runs.csv`, `s4_bcs_tier1_*.csv`, `s4_bcs_validation.csv` | about 95 min |
+| 5a | `tier1_ablation.py` (after step 5) | `results/s4_tier1_ablation.json`: Tier 1 rebuilt with item identity destroyed (10 shuffles, 10 Beta-matched draws), Table 4.14a | about 5 min |
 | 6 | `pytest ../tests -q --junitxml=results/pytest_v120.xml` | test record read by step 10 | about 4 min |
 | 7 | `build_tables.py` | `results/tables/*.csv`, `results/tables/CHAPTER4_5_TABLES.md` | seconds |
 | 8 | `build_leaderboard.py` | `../Leaderboard/`, `../fgts_submission.json`, `results/certificates.json` | seconds |
@@ -38,6 +39,7 @@ with the worker processes and the run slows down by an order of magnitude.
 | `table_4_4_all_algorithms_all_settings.csv`, `table_4_4_ranks.csv` | Table 4.4, every algorithm and cell |
 | `table_4_5_wilcoxon_holm_primary.csv` | Table 4.5 |
 | `table_4_6_effect_sizes_primary.csv` | Table 4.6 (Cohen's d, A12 with ties) |
+| `table_guf_critical_ratios.csv` | Table 4.12a (critical weight ratios r* = ΔNCR/ΔL at the 0.5 ms stress budget, from `table_pareto_single_machine.csv`) |
 | `table_pairwise_summary_all_settings.csv`, `pairwise_<cell>.json` | pairwise tests in every cell |
 | `table_4_9_latency_measured.csv` | Table 4.9 (measured latency) |
 | `table_4_11_two_test_algorithms_S1.csv` | Table 4.11 |

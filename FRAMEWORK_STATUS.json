@@ -1,8 +1,8 @@
 {
  "summary": {
   "total": 37,
-  "up_to_date": 33,
-  "not_up_to_date": 2,
+  "up_to_date": 34,
+  "not_up_to_date": 1,
   "passed": 29,
   "failed": 0,
   "partial": 2,
@@ -337,10 +337,10 @@
   {
    "group": "Repository",
    "component": "Hygiene: .gitignore file, no stale build or backup folders",
-   "up_to_date": "NOT UP TO DATE",
+   "up_to_date": "UP TO DATE",
    "validation": "N/A",
    "evidence": ".gitignore",
-   "evidence_short": "stale: mab_benchmark.egg-info",
+   "evidence_short": "clean",
    "action_needed": ""
   }
  ]

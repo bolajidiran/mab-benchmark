@@ -21,7 +21,7 @@
       },
       "cells": 21,
       "code_url": "https://github.com/bolajidiran/mab-benchmark",
-      "date": "2026-10-27",
+      "date": "2026-10-31",
       "file": "submissions/BernoulliTS_uniform.json"
     },
     {
@@ -43,7 +43,7 @@
       },
       "cells": 21,
       "code_url": "https://github.com/bolajidiran/mab-benchmark",
-      "date": "2026-10-27",
+      "date": "2026-10-31",
       "file": "submissions/FG-TS.json"
     }
   ]

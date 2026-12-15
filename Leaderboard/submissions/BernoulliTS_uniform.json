@@ -4,7 +4,7 @@
   "mab_benchmark_version": "1.4.0",
   "stream_layout": "1.2.0",
   "leaderboard_url": "https://github.com/bolajidiran/mab-benchmark/tree/main/Leaderboard",
-  "submission_date": "2026-10-27T15:54:13+00:00",
+  "submission_date": "2026-10-31T06:29:05+00:00",
   "algorithm": "BernoulliTS_uniform",
   "paper_url": "",
   "code_url": "https://github.com/bolajidiran/mab-benchmark",
@@ -2144,6 +2144,7 @@
       "failing_conditions_R": [
         "Starved in replay (matched events < 0.5 x Random): B2_UCB1"
       ],
+      "replay_integrity_met": true,
       "certifiable": true,
       "BCS_R_lower_bound": 0.8158,
       "gate_algorithms": [
