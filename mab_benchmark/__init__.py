@@ -1,5 +1,5 @@
 """
-mab_benchmark — MAB Unified Benchmark Suite v1.3
+mab_benchmark — MAB Unified Benchmark Suite v1.4
 =================================================
 
 Five benchmark settings (S1 to S5), five mandatory baselines (B0 to B3 and B5 Greedy), the

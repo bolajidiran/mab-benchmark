@@ -75,11 +75,11 @@
   },
   {
    "group": "Package",
-   "component": "environments: YahooReplayer (R6B)",
+   "component": "environments: OBDReplayer (Open Bandit Dataset log)",
    "up_to_date": "UP TO DATE",
    "validation": "N/A",
    "evidence": "s4_contextual.py",
-   "evidence_short": "deprecated; S4 uses the Open Bandit Dataset",
+   "evidence_short": "replays data/obd_clean/clean_random.npz (Li et al., 2011); Tier 2 of S4",
    "action_needed": ""
   },
   {

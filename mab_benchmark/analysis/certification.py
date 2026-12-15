@@ -13,7 +13,7 @@ Levels and their conditions
 ---------------------------
 C1  Algorithmic Efficiency (Tier 1)
     a. results for every one of the five settings S1 to S5;
-    b. the four mandatory baselines B0 to B3 and B5 in every cell;
+    b. the five mandatory baselines B0 to B3 and B5 in every cell;
     c. n >= 30 paired runs in every cell;
     d. in at least one cell, the submitted algorithm has significantly lower
        cumulative regret than a mandatory baseline (two-sided Wilcoxon,

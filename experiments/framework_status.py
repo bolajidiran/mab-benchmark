@@ -82,8 +82,8 @@ def main():
     add("Package", "environments: S4 synthetic contextual", up, "PASSED" if s4ok else "FAILED",
         "results/raw/S4_SYNTHETIC_K50_T10000__*.npy",
         f"LinUCB {syn['B4_LinUCB']:.0f} vs Random {syn['B0_Random']:.0f}")
-    add("Package", "environments: YahooReplayer (R6B)", "UP TO DATE", "N/A", "s4_contextual.py",
-        "deprecated; S4 uses the Open Bandit Dataset")
+    add("Package", "environments: OBDReplayer (Open Bandit Dataset log)", "UP TO DATE", "N/A", "s4_contextual.py",
+        "replays data/obd_clean/clean_random.npz (Li et al., 2011); Tier 2 of S4")
     v, n = tests(r"Random|EpsGreedy|Epsilon|UCB1|Thompson|baseline")
     add("Package", "baselines B0 to B3", up, v, "tests", f"{n} tests; λ=0 FG-TS equals B3 run by run")
     v, n = tests(r"LinUCB|linucb")

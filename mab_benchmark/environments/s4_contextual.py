@@ -1,36 +1,44 @@
 """
-S4: Contextual Bandit — Yahoo! R6B Replayer and Synthetic Fallback
-===================================================================
+S4: Contextual Bandit — Open Bandit Dataset Replayer and Synthetic Setting
+==========================================================================
 
 Source: BenchmarkSpec_Vermorel2005.docx, Gap E-5; GAP5 Pillar 4;
-        TwoTierProtocol_GAP5.docx, Pillar 2; Li et al. (2011).
+        TwoTierProtocol_GAP5.docx, Pillar 2; Li et al. (2011);
+        Saito et al. (2020), the Open Bandit Dataset (OBD).
 
 What it is
 ----------
-Each round the algorithm sees a feature vector (user context) and must
-choose which news article (arm) to recommend.  The reward is a binary
-click signal.  Unlike S1-S3, arms are not interchangeable: the same
-arm may be good for one context and bad for another.
+Each round the algorithm must choose which fashion item (arm) of the
+ZOZOTOWN catalogue to recommend.  The reward is a binary click signal.
+In the synthetic variant each round also carries a feature vector (user
+context), and the same arm may be good for one context and bad for another.
 
 Two variants
 ------------
-YahooReplayer          — uses the real Yahoo! R6B dataset (requires
-                          a data-access agreement from Yahoo! Webscope).
-SyntheticContextualBandit — uses a synthetic linear contextual bandit
-                          (fully reproducible, no data required).
-                          This is the approved fallback when Yahoo! R6B
-                          is not available (documented in MAB_BenchmarkSuite).
+OBDReplayer               — replays the real Open Bandit Dataset log
+                            (data/obd_clean/, released with the repository
+                            under CC BY 4.0): Tier 2 of S4.
+SyntheticContextualBandit — a synthetic linear-logistic contextual bandit
+                            (fully reproducible, no data required): Tier 1.
+
+The bias-free Tier 1 calibrated on the OBD item click-through rates is
+OBDCalibratedBandit (s4_obd_sim.py); the KuaiRec environment is
+KuaiRecBandit (s4_kuairec.py).
 
 Replayer method (Li et al., 2011)
 ----------------------------------
 The replayer accepts only rounds where the logged arm matches the
-algorithm's chosen arm, producing an unbiased CTR estimate.  This is
-the mandatory evaluation method for S4 (TwoTierProtocol, Pillar 2).
+algorithm's chosen arm, which gives an unbiased CTR estimate when the log
+was collected by a known policy.  The uniform-random OBD log needs no
+correction; the Bernoulli Thompson sampling log is replayed with rejection
+sampling, accept_prob_t = min(1, c / pscore_t) with c = 1/K, the rule of
+obd_preprocessing/step5_run_s4_replay.py.  Every replay-based Tier 2
+result must also report the replay-bias diagnostics of mab_benchmark.replay
+(burst_profile, shuffle_within_windows, matched_ratios, replay_integrity).
 
 Parameters
 ----------
-K  ~ 270 (Yahoo! R6B articles)
-T in {10_000, 50_000}
+K = 80 (OBD items)
 r_t in {0, 1}  (click / no click)
 """
 
@@ -38,191 +46,141 @@ from __future__ import annotations
 from pathlib import Path
 import numpy as np
 
-try:
-    import pandas as pd
-    _HAS_PANDAS = True
-except ImportError:
-    _HAS_PANDAS = False
+_ROOT = Path(__file__).resolve().parents[2]
+_OBD_DIRS = (_ROOT / "data" / "obd_clean", _ROOT / "obd_preprocessing" / "cache")
 
 
 # ==========================================================================
-# Yahoo! R6B Replayer
+# Open Bandit Dataset Replayer (Tier 2 of S4)
 # ==========================================================================
 
-class YahooReplayer:
+class OBDReplayer:
     """
-    Offline replayer evaluation on the Yahoo! Front Page dataset (R6B).
+    Offline replayer evaluation on the Open Bandit Dataset (Saito et al., 2020).
 
-    The dataset must be downloaded separately from Yahoo! Webscope:
-        https://webscope.sandbox.yahoo.com/
-    Expected format: tab-separated with columns
-        [timestamp, article_id, click, user_features..., article_features...]
+    Reads the cleaned log written by obd_preprocessing (clean_random.npz or
+    clean_bts.npz: one row per impression, with the item shown, the click,
+    the slate position and the logging policy's propensity score).  The
+    cleaned logs ship with the repository in data/obd_clean/; the raw
+    dataset and its documentation are at https://github.com/st-tech/zr-obp.
 
     Parameters
     ----------
-    data_path : str | Path
-        Path to the R6B data file.
-    T : int
-        Number of accepted interactions to simulate.
-        Must be in {10_000, 50_000}.
-    max_pool : int
-        How many logged rows to read for filtering (default: T * 15,
-        accounting for typical replayer acceptance rate of ~5-10%).
+    log : {"random", "bts"}
+        Which behaviour policy's log to replay.  "random" (uniform
+        logging, 1,374,165 rows) is the S4 Tier 2 log; "bts" (Bernoulli
+        Thompson sampling) is replayed with rejection sampling.
+    data_dir : str | Path | None
+        Folder holding clean_<log>.npz; by default data/obd_clean/, then
+        obd_preprocessing/cache/.
+    position : int | None
+        Replay only impressions at this slate position (1, 2 or 3);
+        None pools the three positions, as the thesis does.
+    start, stop : int | None
+        Row range of the log to replay (rows are in time order).
 
     Usage
     -----
-    >>> replayer = YahooReplayer("path/to/R6B.txt", T=10_000)
-    >>> results  = replayer.run(my_algorithm)
-    >>> print(results["ctr"])
+    >>> replayer = OBDReplayer(log="random")
+    >>> alg = ThompsonSampling(n_arms=replayer.n_arms)
+    >>> result = replayer.run(alg)
+    >>> print(result["ctr"], result["n_accepted"])
     """
 
-    VALID_T = {10_000, 50_000}
+    VALID_LOGS = ("random", "bts")
 
     def __init__(
         self,
-        data_path: str | Path,
-        T: int = 10_000,
-        max_pool: int | None = None,
+        log: str = "random",
+        data_dir: str | Path | None = None,
+        position: int | None = None,
+        start: int | None = None,
+        stop: int | None = None,
     ) -> None:
-        import warnings
-        warnings.warn("YahooReplayer is deprecated: S4 uses the Open Bandit Dataset "
-                      "(see obd_preprocessing/).", DeprecationWarning, stacklevel=2)
-        if not _HAS_PANDAS:
-            raise ImportError(
-                "pandas is required for YahooReplayer. "
-                "Install with: pip install pandas"
-            )
-        if T not in self.VALID_T:
-            raise ValueError(f"S4 requires T in {self.VALID_T}, got {T}.")
-
-        self.T        = T
-        self.data_path = Path(data_path)
-        self._pool    = max_pool or (T * 15)
-
-        if not self.data_path.exists():
+        if log not in self.VALID_LOGS:
+            raise ValueError(f"log must be one of {self.VALID_LOGS}, got {log!r}.")
+        dirs = (Path(data_dir),) if data_dir is not None else _OBD_DIRS
+        path = next((d / f"clean_{log}.npz" for d in dirs if (d / f"clean_{log}.npz").exists()), None)
+        if path is None:
             raise FileNotFoundError(
-                f"Dataset not found at {self.data_path}.\n"
-                "Download from: https://webscope.sandbox.yahoo.com/\n"
-                "As a fallback, use SyntheticContextualBandit."
+                f"clean_{log}.npz not found in {[str(d) for d in dirs]}.\n"
+                "Clone the repository with its data/ folder, or rebuild the "
+                "cleaned logs with obd_preprocessing/prepare.py.  "
+                "SyntheticContextualBandit needs no data."
             )
+        r = np.load(path)
+        keep = slice(start, stop)
+        item = r["item"][keep].astype(int)
+        click = r["click"][keep].astype(float)
+        pscore = r["pscore"][keep].astype(float)
+        if position is not None:
+            m = r["pos"][keep] == position
+            item, click, pscore = item[m], click[m], pscore[m]
+        self.log = log
+        self.data_path = path
+        self.arms = item
+        self.rewards = click
+        self.pscore = pscore
+        self.n_arms = int(r["item"].max()) + 1
+        self.n_rows = int(item.size)
+        self.logged_ctr = float(click.mean()) if click.size else float("nan")
 
-        self._df = self._load()
-        self.n_arms = self._df["arm"].nunique()
-        self._arm_index = {
-            arm_id: idx
-            for idx, arm_id in enumerate(sorted(self._df["arm"].unique()))
-        }
-        self.context_dim = len(self._parse_context(self._df.iloc[0]))
+    def accept_prob(self) -> np.ndarray | None:
+        """Rejection-sampling acceptance probabilities: None for the uniform
+        log, min(1, c / pscore_t) with c = 1/K for the bts log (the
+        ACCEPT_FLOOR of obd_preprocessing)."""
+        if self.log == "random":
+            return None
+        return np.minimum(1.0, (1.0 / self.n_arms) / self.pscore)
 
-    # ------------------------------------------------------------------
-    # Internal helpers
-    # ------------------------------------------------------------------
-
-    def _load(self) -> "pd.DataFrame":
-        rows = []
-        with open(self.data_path) as f:
-            for i, line in enumerate(f):
-                if i >= self._pool:
-                    break
-                parts = line.strip().split()
-                if len(parts) < 3:
-                    continue
-                rows.append({
-                    "t":      int(parts[0]),
-                    "arm":    int(parts[1]),
-                    "reward": int(parts[2]),
-                    "raw":    parts[3:],
-                })
-        return pd.DataFrame(rows)
-
-    @staticmethod
-    def _parse_context(row: "pd.Series") -> np.ndarray:
-        """Parse raw feature strings into a float array."""
-        raw = row.get("raw", [])
-        features = []
-        for token in raw:
-            try:
-                # format: "feature_id:value"
-                val = float(token.split(":")[-1])
-                features.append(val)
-            except (ValueError, IndexError):
-                continue
-        return np.array(features, dtype=float) if features else np.zeros(6)
-
-    # ------------------------------------------------------------------
-    # Public interface
-    # ------------------------------------------------------------------
-
-    def run(self, algorithm: "BanditAlgorithm") -> dict:
+    def run(self, algorithm: "BanditAlgorithm", seed: int = 0) -> dict:
         """
-        Run one replayer pass.
+        Run one replayer pass over the log.
 
         The algorithm must already be initialised with n_arms=self.n_arms.
-        For each logged row, the algorithm chooses an arm.  If it matches
-        the logged arm, the interaction is accepted and the algorithm
-        updates on the observed reward.
+        For each logged row the algorithm chooses an arm; if it matches the
+        logged item, the event is accepted and the algorithm updates on the
+        logged click.  The algorithm's clock is its number of accepted
+        events + 1.
 
         Returns
         -------
         dict with keys:
-            cumulative_reward : float
+            cumulative_reward : float   (clicks on accepted events)
             n_accepted        : int
             ctr               : float   (cumulative_reward / n_accepted)
-            cumulative_regret : list[float]   regret curve, length n_accepted
+            logged_ctr        : float   (CTR of the replayed log rows)
         """
-        n_accepted      = 0
-        cum_reward      = 0.0
-        regret_curve    = []
-        best_ctr_so_far = 0.0      # running oracle CTR estimate
-
-        for _, row in self._df.iterrows():
-            if n_accepted >= self.T:
-                break
-
-            context = self._parse_context(row)
-            logged_arm_raw = int(row["arm"])
-            logged_arm     = self._arm_index.get(logged_arm_raw, 0)
-
-            chosen = algorithm.choose_arm(n_accepted + 1, context)
-
-            # Replayer rule: only accept matching rounds
-            if chosen == logged_arm:
-                reward = float(row["reward"])
-                algorithm.update(chosen, reward, n_accepted + 1, context)
-                cum_reward += reward
-                n_accepted += 1
-
-                # Running oracle estimate
-                best_ctr_so_far = max(best_ctr_so_far, reward)
-                instantaneous_regret = best_ctr_so_far - reward
-                regret_curve.append(instantaneous_regret)
-
-        ctr = cum_reward / n_accepted if n_accepted > 0 else 0.0
+        from mab_benchmark.replay import replay as _replay   # needs scipy
+        out = _replay(algorithm, self.arms, self.rewards,
+                      accept_prob=self.accept_prob(),
+                      rng=np.random.default_rng(seed))
         return {
-            "cumulative_reward": cum_reward,
-            "n_accepted":        n_accepted,
-            "ctr":               ctr,
-            "cumulative_regret": np.cumsum(regret_curve).tolist(),
+            "cumulative_reward": float(out["clicks"]),
+            "n_accepted":        int(out["accepted"]),
+            "ctr":               float(out["ctr"]),
+            "logged_ctr":        self.logged_ctr,
         }
 
     def __repr__(self) -> str:
         return (
-            f"YahooReplayer(T={self.T}, n_arms={self.n_arms}, "
-            f"context_dim={self.context_dim})"
+            f"OBDReplayer(log={self.log!r}, n_arms={self.n_arms}, "
+            f"n_rows={self.n_rows})"
         )
 
 
 # ==========================================================================
-# Synthetic Contextual Bandit (approved fallback for S4)
+# Synthetic Contextual Bandit (Tier 1 of S4)
 # ==========================================================================
 
 class SyntheticContextualBandit:
     """
-    Synthetic linear contextual bandit — approved fallback for S4.
+    Synthetic linear contextual bandit: the fully reproducible Tier 1 of S4.
 
-    Use this when the Yahoo! R6B dataset is not available.
-    Results from this environment are labelled
-    'S4_SYNTHETIC' (not 'S4_YAHOO') in leaderboard submissions.
+    Its real-data counterparts are the Open Bandit Dataset replay
+    (OBDReplayer, Tier 2) and OBDCalibratedBandit (Tier 1 on OBD item CTRs).
+    Results from this environment are labelled 'S4_SYNTHETIC' in
+    leaderboard submissions.
 
     Model
     -----

@@ -299,7 +299,7 @@ class BenchmarkRunner:
         verbose: bool = False,
     ) -> dict[str, dict[str, np.ndarray]]:
         """
-        Run all four mandatory baselines on the full suite.
+        Run all five mandatory baselines (B0 to B3 and B5) on the full suite.
 
         Returns
         -------

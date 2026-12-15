@@ -4,7 +4,7 @@ mab_benchmark.study
 
 Declarative studies: a YAML (or JSON) file names the algorithms, the
 settings and the metrics, and run_study() executes it under the benchmark's
-rules (pre-registered seeds, 30 runs minimum, the four mandatory baselines,
+rules (pre-registered seeds, 30 runs minimum, the five mandatory baselines,
 Wilcoxon with Holm correction and effect sizes) and writes the results.
 
 Example (examples/study_s1.yaml):
