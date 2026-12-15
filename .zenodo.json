@@ -1,0 +1,21 @@
+{
+  "title": "mab-benchmark: Unified benchmark suite for multi-armed bandit recommender systems",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Ojediran, Alaba Bolaji",
+      "affiliation": "Lagos State University",
+      "orcid": "0009-0009-0931-0084"
+    }
+  ],
+  "description": "Unified benchmark and performance model for multi-armed bandit recommender systems: five settings, mandatory baselines, a pre-registered statistical protocol, the GUF, CCM and BCS, replay-bias diagnostics and OPE. Software artefact of the PhD thesis Developing a Unified Performance Model of Multi-Armed Bandit Recommender Systems (Ojediran, Lagos State University, 2026).",
+  "license": "MIT",
+  "keywords": [
+    "multi-armed bandit",
+    "recommender systems",
+    "benchmark",
+    "off-policy evaluation",
+    "reproducibility"
+  ],
+  "access_right": "open"
+}
