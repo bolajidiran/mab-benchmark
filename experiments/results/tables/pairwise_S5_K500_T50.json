@@ -2,7 +2,7 @@
  "FG-TS vs B1_EpsGreedy": {
   "stat": 60.0,
   "p_raw": 0.00016989745199680328,
-  "p_threshold": 0.005,
+  "p_threshold": 0.0033333333333333335,
   "significant": true,
   "better": "B1_EpsGreedy",
   "cohens_d": 1.0404,
@@ -13,7 +13,7 @@
  "B1_EpsGreedy vs B0_Random": {
   "stat": 62.0,
   "p_raw": 0.00020912662148475647,
-  "p_threshold": 0.005555555555555556,
+  "p_threshold": 0.0035714285714285718,
   "significant": true,
   "better": "B1_EpsGreedy",
   "cohens_d": -1.0078,
@@ -24,7 +24,7 @@
  "B3_TS vs B1_EpsGreedy": {
   "stat": 66.0,
   "p_raw": 0.00031275488436222076,
-  "p_threshold": 0.00625,
+  "p_threshold": 0.0038461538461538464,
   "significant": true,
   "better": "B1_EpsGreedy",
   "cohens_d": 0.9672,
@@ -35,7 +35,7 @@
  "B2_UCB1 vs B1_EpsGreedy": {
   "stat": 71.0,
   "p_raw": 0.0005054883658885956,
-  "p_threshold": 0.0071428571428571435,
+  "p_threshold": 0.004166666666666667,
   "significant": true,
   "better": "B1_EpsGreedy",
   "cohens_d": 0.9936,
@@ -43,10 +43,21 @@
   "magnitude": "large",
   "claim": "significant and large \u2014 B1_EpsGreedy is better"
  },
+ "B1_EpsGreedy vs B5_Greedy": {
+  "stat": 71.0,
+  "p_raw": 0.0005054883658885956,
+  "p_threshold": 0.004545454545454546,
+  "significant": true,
+  "better": "B1_EpsGreedy",
+  "cohens_d": -0.9936,
+  "a12": 0.8011,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 B1_EpsGreedy is better"
+ },
  "FG-TS vs B3_TS": {
   "stat": 120.0,
   "p_raw": 0.15866144982356878,
-  "p_threshold": 0.008333333333333333,
+  "p_threshold": 0.005,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": 0.2644,
@@ -57,7 +68,7 @@
  "B3_TS vs B0_Random": {
   "stat": 203.0,
   "p_raw": 0.5561132747679949,
-  "p_threshold": 0.01,
+  "p_threshold": 0.005555555555555556,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": -0.1671,
@@ -68,7 +79,18 @@
  "FG-TS vs B2_UCB1": {
   "stat": 213.0,
   "p_raw": 0.7000329215079546,
-  "p_threshold": 0.0125,
+  "p_threshold": 0.00625,
+  "significant": false,
+  "better": "equal (not significant)",
+  "cohens_d": 0.1004,
+  "a12": 0.4567,
+  "magnitude": "negligible",
+  "claim": "not significant (magnitude: negligible)"
+ },
+ "FG-TS vs B5_Greedy": {
+  "stat": 213.0,
+  "p_raw": 0.7000329215079546,
+  "p_threshold": 0.0071428571428571435,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": 0.1004,
@@ -79,7 +101,18 @@
  "B3_TS vs B2_UCB1": {
   "stat": 220.0,
   "p_raw": 0.8078304156661034,
-  "p_threshold": 0.016666666666666666,
+  "p_threshold": 0.008333333333333333,
+  "significant": false,
+  "better": "equal (not significant)",
+  "cohens_d": -0.1203,
+  "a12": 0.5078,
+  "magnitude": "negligible",
+  "claim": "not significant (magnitude: negligible)"
+ },
+ "B3_TS vs B5_Greedy": {
+  "stat": 220.0,
+  "p_raw": 0.8078304156661034,
+  "p_threshold": 0.01,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": -0.1203,
@@ -90,7 +123,7 @@
  "FG-TS vs B0_Random": {
   "stat": 224.0,
   "p_raw": 0.871207794174552,
-  "p_threshold": 0.025,
+  "p_threshold": 0.0125,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": 0.0489,
@@ -101,11 +134,33 @@
  "B2_UCB1 vs B0_Random": {
   "stat": 230.0,
   "p_raw": 0.9676735773682594,
-  "p_threshold": 0.05,
+  "p_threshold": 0.016666666666666666,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": -0.0432,
   "a12": 0.5344,
+  "magnitude": "negligible",
+  "claim": "not significant (magnitude: negligible)"
+ },
+ "B0_Random vs B5_Greedy": {
+  "stat": 230.0,
+  "p_raw": 0.9676735773682594,
+  "p_threshold": 0.025,
+  "significant": false,
+  "better": "equal (not significant)",
+  "cohens_d": 0.0432,
+  "a12": 0.4656,
+  "magnitude": "negligible",
+  "claim": "not significant (magnitude: negligible)"
+ },
+ "B2_UCB1 vs B5_Greedy": {
+  "stat": 0.0,
+  "p_raw": 1.0,
+  "p_threshold": 0.05,
+  "significant": false,
+  "better": "equal (not significant)",
+  "cohens_d": 0.0,
+  "a12": 0.5,
   "magnitude": "negligible",
   "claim": "not significant (magnitude: negligible)"
  }

@@ -1,0 +1,336 @@
+{
+ "pires2025_ml100k": {
+  "n": 30,
+  "means": {
+   "Lin": 0.04052214909225478,
+   "LinUCB": 0.040499056576249665,
+   "LinGreedy": 0.04002029030516783,
+   "LinTS": 0.04051423002466317
+  },
+  "sd": {
+   "Lin": 0.0018311457618383367,
+   "LinUCB": 0.0018138460555375355,
+   "LinGreedy": 0.0019408952456512348,
+   "LinTS": 0.0017831252378672363
+  },
+  "published": {
+   "Lin": 0.039,
+   "LinUCB": 0.04013,
+   "LinGreedy": 0.03958,
+   "LinTS": 0.04021
+  },
+  "claims": [
+   {
+    "claim": "LinUCB > Lin",
+    "verdict": "not significant",
+    "p": 0.4254511364591589
+   },
+   {
+    "claim": "LinGreedy > Lin",
+    "verdict": "reversed",
+    "p": 1.862645149230957e-09
+   },
+   {
+    "claim": "LinTS > Lin",
+    "verdict": "not significant",
+    "p": 0.2621222734451294
+   }
+  ],
+  "share_seeds_claim_holds": {
+   "LinUCB": 0.4,
+   "LinGreedy": 0.0,
+   "LinTS": 0.5666666666666667
+  }
+ },
+ "izri2026": {
+  "MNIST": {
+   "n": 30,
+   "means": {
+    "CBSCFD": 400.2,
+    "SOFUL_2m": 155.2,
+    "CBRAP": 165.88666666666666,
+    "ConfidenceBall1_FJLT": 163.1866666666667,
+    "LinUCB": 105.63333333333334,
+    "Random": 450.5,
+    "Greedy": 500.0
+   },
+   "claims": [
+    {
+     "claim": "CBSCFD < CBRAP (regret)",
+     "verdict": "reversed",
+     "p": 1.7333066441991056e-06
+    },
+    {
+     "claim": "CBSCFD < ConfidenceBall1_FJLT (regret)",
+     "verdict": "reversed",
+     "p": 1.732216233144114e-06
+    },
+    {
+     "claim": "SOFUL_2m < CBRAP (regret)",
+     "verdict": "not significant",
+     "p": 0.054289292968104905
+    },
+    {
+     "claim": "SOFUL_2m < ConfidenceBall1_FJLT (regret)",
+     "verdict": "not significant",
+     "p": 0.05445611966746768
+    }
+   ],
+   "baselines": [
+    {
+     "claim": "CBSCFD < Random",
+     "verdict": "confirmed",
+     "p": 5.468448420914534e-06
+    },
+    {
+     "claim": "CBSCFD < Greedy",
+     "verdict": "confirmed",
+     "p": 1.732216233144114e-06
+    },
+    {
+     "claim": "SOFUL_2m < Random",
+     "verdict": "confirmed",
+     "p": 1.7278603148724103e-06
+    },
+    {
+     "claim": "SOFUL_2m < Greedy",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "CBRAP < Random",
+     "verdict": "confirmed",
+     "p": 1.7333066441991056e-06
+    },
+    {
+     "claim": "CBRAP < Greedy",
+     "verdict": "confirmed",
+     "p": 1.732216233144114e-06
+    },
+    {
+     "claim": "ConfidenceBall1_FJLT < Random",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "ConfidenceBall1_FJLT < Greedy",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "LinUCB < Random",
+     "verdict": "confirmed",
+     "p": 1.7333066441991056e-06
+    },
+    {
+     "claim": "LinUCB < Greedy",
+     "verdict": "confirmed",
+     "p": 1.7311263949197288e-06
+    }
+   ]
+  },
+  "Movielens": {
+   "n": 30,
+   "means": {
+    "CBSCFD": 20.709410121382568,
+    "SOFUL_2m": 18.706076788049238,
+    "CBRAP": 23.562743454715893,
+    "ConfidenceBall1_FJLT": 42.33007678804927,
+    "LinUCB": 18.916076788049295,
+    "Random": 171.10442748099206,
+    "Greedy": 88.65941012138273
+   },
+   "claims": [
+    {
+     "claim": "CBSCFD < CBRAP (regret)",
+     "verdict": "confirmed",
+     "p": 0.0021877754479646683
+    },
+    {
+     "claim": "CBSCFD < ConfidenceBall1_FJLT (regret)",
+     "verdict": "confirmed",
+     "p": 1.8244609236717224e-05
+    },
+    {
+     "claim": "SOFUL_2m < CBRAP (regret)",
+     "verdict": "confirmed",
+     "p": 0.0006084088236093521
+    },
+    {
+     "claim": "SOFUL_2m < ConfidenceBall1_FJLT (regret)",
+     "verdict": "confirmed",
+     "p": 3.2391399145126343e-06
+    }
+   ],
+   "baselines": [
+    {
+     "claim": "CBSCFD < Random",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "CBSCFD < Greedy",
+     "verdict": "confirmed",
+     "p": 1.8244609236717224e-05
+    },
+    {
+     "claim": "SOFUL_2m < Random",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "SOFUL_2m < Greedy",
+     "verdict": "confirmed",
+     "p": 5.5925920605659485e-05
+    },
+    {
+     "claim": "CBRAP < Random",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "CBRAP < Greedy",
+     "verdict": "confirmed",
+     "p": 4.4075772166252136e-05
+    },
+    {
+     "claim": "ConfidenceBall1_FJLT < Random",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "ConfidenceBall1_FJLT < Greedy",
+     "verdict": "confirmed",
+     "p": 0.001038169488310814
+    },
+    {
+     "claim": "LinUCB < Random",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "LinUCB < Greedy",
+     "verdict": "confirmed",
+     "p": 0.00023163668811321259
+    }
+   ]
+  },
+  "Steam": {
+   "n": 30,
+   "means": {
+    "CBSCFD": 22.938099411509377,
+    "SOFUL_2m": 36.38482068172068,
+    "CBRAP": 31.759307699328325,
+    "ConfidenceBall1_FJLT": 27.76706740970391,
+    "LinUCB": 235.6964165057427,
+    "Random": 238.1660186318665,
+    "Greedy": 245.89958988064873
+   },
+   "claims": [
+    {
+     "claim": "CBSCFD < CBRAP (regret)",
+     "verdict": "confirmed",
+     "p": 0.0015832837671041489
+    },
+    {
+     "claim": "CBSCFD < ConfidenceBall1_FJLT (regret)",
+     "verdict": "confirmed",
+     "p": 0.001718590036034584
+    },
+    {
+     "claim": "SOFUL_2m < CBRAP (regret)",
+     "verdict": "not significant",
+     "p": 0.6263462882488966
+    },
+    {
+     "claim": "SOFUL_2m < ConfidenceBall1_FJLT (regret)",
+     "verdict": "not significant",
+     "p": 0.7921590935438871
+    }
+   ],
+   "baselines": [
+    {
+     "claim": "CBSCFD < Random",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "CBSCFD < Greedy",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "SOFUL_2m < Random",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "SOFUL_2m < Greedy",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "CBRAP < Random",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "CBRAP < Greedy",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "ConfidenceBall1_FJLT < Random",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "ConfidenceBall1_FJLT < Greedy",
+     "verdict": "confirmed",
+     "p": 1.862645149230957e-09
+    },
+    {
+     "claim": "LinUCB < Random",
+     "verdict": "not significant",
+     "p": 0.9032264724373817
+    },
+    {
+     "claim": "LinUCB < Greedy",
+     "verdict": "not significant",
+     "p": 0.2988441474735737
+    }
+   ]
+  }
+ },
+ "jeunen2025": {
+  "n": 30,
+  "N": 2000,
+  "G": 20000,
+  "estimators": {
+   "ipw": {
+    "mean_error": -0.008350508492709137,
+    "sd_error": 0.052215733808696416,
+    "p_wilcoxon": 0.3492113798856735,
+    "coverage_2567": 0.9666666666666667,
+    "rel_bias": -0.015995710959048608,
+    "bias_significant_holm": false
+   },
+   "snipw": {
+    "mean_error": -0.004985331694244403,
+    "sd_error": 0.029344833594569974,
+    "p_wilcoxon": 0.25343610532581806,
+    "coverage_2567": 1.0,
+    "rel_bias": -0.009615700065466089,
+    "bias_significant_holm": false
+   },
+   "ipwob": {
+    "mean_error": -0.003932881153919422,
+    "sd_error": 0.02555126261067102,
+    "p_wilcoxon": 0.3284698575735092,
+    "coverage_2567": 1.0,
+    "rel_bias": -0.007137616894803063,
+    "bias_significant_holm": false
+   }
+  }
+ }
+}

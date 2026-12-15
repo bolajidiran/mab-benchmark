@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import platform
 import sys
 from pathlib import Path
@@ -33,12 +34,12 @@ import numpy as np
 # ---------------------------------------------------------------------------
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
-RAW_DIR = REPO / "open_bandit_dataset"
+RAW_DIR = Path(os.environ.get("MAB_OBD_RAW", REPO / "open_bandit_dataset"))   # raw OBD (local only, 11 GB)
 CACHE_DIR = HERE / "cache"        # intermediate arrays (not for the thesis)
-OUT_DIR = HERE / "outputs"        # reports and results (for the thesis)
+OUT_DIR = Path(os.environ.get("MAB_OBD_OUTPUTS", HERE / "outputs"))   # reports and results (for the thesis)
 VARIANT = "main"
 CACHE_DIR.mkdir(exist_ok=True)
-OUT_DIR.mkdir(exist_ok=True)
+OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Variants keep sensitivity runs apart from the main results:
 #   main             -> cache/ and outputs/
@@ -53,7 +54,8 @@ def set_variant(name: str) -> None:
         raise SystemExit(f"unknown variant {name!r}; choose from {VARIANTS}")
     VARIANT = name
     CACHE_DIR = HERE / "cache" if name == "main" else HERE / "cache" / name
-    OUT_DIR = HERE / "outputs" if name == "main" else HERE / "outputs" / name
+    base = Path(os.environ.get("MAB_OBD_OUTPUTS", HERE / "outputs"))
+    OUT_DIR = base if name == "main" else base / name
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -103,8 +105,12 @@ def raw_log_path(policy: str) -> Path:
     raise FileNotFoundError(f"No OBD log found in {base}")
 
 
+CLEAN_DIR = REPO / "data" / "obd_clean"   # committed cleaned caches (prepare.py uses them when the raw logs are absent)
+
+
 def item_context_path(policy: str = "random") -> Path:
-    return RAW_DIR / policy / CAMPAIGN / "item_context.csv"
+    raw = RAW_DIR / policy / CAMPAIGN / "item_context.csv"
+    return raw if raw.exists() else CLEAN_DIR / f"item_context_{policy}.csv"
 
 
 def md5_of(path: Path, block: int = 1 << 24) -> str:

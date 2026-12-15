@@ -9,7 +9,7 @@ file that anyone can re-check. To submit an algorithm:
    ```python
    from mab_benchmark import BenchmarkRunner, Certifier, LeaderboardSubmitter
    runner = BenchmarkRunner(n_runs=30)
-   suite = runner.baseline_sweep()                 # B0 to B3, every cell
+   suite = runner.baseline_sweep()                 # B0 to B3 and B5, every cell
    suite["MyAlg"] = runner.full_suite(MyAlg, {})
    ```
 

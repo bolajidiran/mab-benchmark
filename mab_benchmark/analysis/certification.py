@@ -6,19 +6,20 @@ Certifier: issues the C1, C3 and C4 certification levels of the MAB Unified
 Benchmark Suite (thesis Section 3.9.7; TwoTierProtocol_GAP5.docx, Section G).
 
 A certificate is a claim about the submitted algorithm against the mandatory
-baselines B0 to B3 on all five settings, so the Certifier evaluates exactly
+baselines B0 to B3 and B5 on all five settings, so the Certifier evaluates exactly
 that, one (cell, baseline) claim at a time.
 
 Levels and their conditions
 ---------------------------
 C1  Algorithmic Efficiency (Tier 1)
     a. results for every one of the five settings S1 to S5;
-    b. the four mandatory baselines B0 to B3 in every cell;
+    b. the five mandatory baselines B0 to B3 and B5 in every cell;
     c. n >= 30 paired runs in every cell;
     d. in at least one cell, the submitted algorithm has significantly lower
        cumulative regret than a mandatory baseline (two-sided Wilcoxon,
        Holm-Bonferroni within the cell, alpha = 0.05) with |Cohen's d| >= 0.2;
-    e. BCS >= 0.9 (thesis Sections 3.9.5 and 3.9.7). TwoTierProtocol Section G
+    e. lower bound of the BCS bootstrap interval >= 0.9 (since 1.4.0; a point
+       pass whose interval crosses 0.9 is marginal). TwoTierProtocol Section G
        does not ask for e.; pass require_bcs_for_c1=False to apply that reading.
 
 C3  General Superiority (Tier 1 and Tier 2)
@@ -45,7 +46,7 @@ from scipy import stats as scipy_stats
 
 from mab_benchmark.analysis.statistics import StatisticalAnalyser
 
-MANDATORY_BASELINES = ("B0_Random", "B1_EpsGreedy", "B2_UCB1", "B3_TS")
+MANDATORY_BASELINES = ("B0_Random", "B1_EpsGreedy", "B2_UCB1", "B3_TS", "B5_Greedy")
 SETTINGS = ("S1", "S2", "S3", "S4", "S5")
 LEVELS = ("UNCERTIFIED", "C1", "C3", "C4")
 
@@ -162,7 +163,7 @@ class Certifier:
         checks = OrderedDict()
         checks["all five settings S1 to S5"] = all(any(c.startswith(s + "_") for c in cells) for s in SETTINGS)
         missing = sorted({b for b in MANDATORY_BASELINES for c in cells if b not in suite or c not in suite[b]})
-        checks["mandatory baselines B0 to B3 in every cell"] = not missing
+        checks["mandatory baselines B0 to B3 and B5 in every cell"] = not missing
         n_min = min(len(np.asarray(v)) for a in suite for v in suite[a].values())
         checks["n >= 30 runs in every cell"] = n_min >= 30
 
@@ -184,11 +185,22 @@ class Certifier:
         # A replay-based Tier 2 is gated by BCS_R (replay integrity included), since 1.3.0.
         bcs_val = None if bcs is None else float(bcs.get("BCS_R", bcs.get("BCS", float("nan"))))
         starved = bool(bcs) and test in (bcs.get("starved_algorithms") or [])
+        # Since 1.4.0 the gate uses the lower bound of the BCS bootstrap interval:
+        # a point pass whose interval crosses the threshold is marginal, not certified.
+        bcs_lb = None if bcs is None else bcs.get("BCS_R_lower_bound", bcs.get("BCS_lower_bound"))
         if self.require_bcs_for_c1:
-            checks[f"BCS >= {self.bcs_threshold}"] = bcs_val is not None and bcs_val >= self.bcs_threshold
-            if not checks[f"BCS >= {self.bcs_threshold}"]:
-                reasons.append("BCS not computed" if bcs_val is None
-                               else f"BCS = {bcs_val:.4f} < {self.bcs_threshold}")
+            point_ok = bcs_val is not None and bcs_val >= self.bcs_threshold
+            lb_ok = point_ok and bcs_lb is not None and float(bcs_lb) >= self.bcs_threshold
+            checks[f"BCS lower bound >= {self.bcs_threshold}"] = bool(lb_ok)
+            if not lb_ok:
+                if bcs_val is None:
+                    reasons.append("BCS not computed")
+                elif not point_ok:
+                    reasons.append(f"BCS = {bcs_val:.4f} < {self.bcs_threshold}")
+                elif bcs_lb is None:
+                    reasons.append(f"BCS = {bcs_val:.4f}: bootstrap lower bound not computed")
+                else:
+                    reasons.append(f"BCS marginal: point {bcs_val:.4f} passes but lower bound {float(bcs_lb):.4f} < {self.bcs_threshold}")
             if bcs and "rho_shuffle" in bcs:
                 ok_r = float(bcs["rho_shuffle"]) >= 0.7
                 checks["replay integrity rho_shuffle >= 0.7"] = ok_r

@@ -42,6 +42,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -166,7 +167,8 @@ def main():
     res = json.loads((C.OUT_DIR / "s4_replay_results.json").read_text())
     curves = pd.read_csv(C.OUT_DIR / "s4_learning_curves.csv")
     ev = res["external_validity"]
-    out_dir = REPO if variant == "main" else C.OUT_DIR
+    out_dir = Path(os.environ.get("MAB_ROOT_OUT", REPO)) if variant == "main" else C.OUT_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
     t0 = None if args.skip_track0 else track0()
 
     payload = {"experiment": "External validity: Bernoulli TS (ZOZOTOWN priors) vs ground truth",

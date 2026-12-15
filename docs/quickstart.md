@@ -14,7 +14,7 @@ Python 3.10 to 3.13. The core needs NumPy, SciPy and pandas only.
 mab-benchmark run examples/study_s1.yaml
 ```
 
-This runs FG-TS and the four mandatory baselines on S1 (K = 10, T = 10,000) for 30
+This runs FG-TS and the five mandatory baselines on S1 (K = 10, T = 10,000) for 30
 seeded runs and writes `results/s1-primary/runs.csv` and `summary.json`. The mean
 regrets are 49.03 (B3 Thompson sampling), 195.21 (FG-TS), 348.94 (B2 UCB1),
 446.59 (B1 epsilon-Greedy) and 4,037.47 (B0 Random); if you get different numbers,

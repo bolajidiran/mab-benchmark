@@ -2,7 +2,7 @@
  "FG-TS vs B4_LinUCB": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.0033333333333333335,
+  "p_threshold": 0.0017857142857142859,
   "significant": true,
   "better": "B4_LinUCB",
   "cohens_d": 110.8713,
@@ -10,10 +10,21 @@
   "magnitude": "large",
   "claim": "significant and large \u2014 B4_LinUCB is better"
  },
+ "FG-TS vs B5L_GreedyLinear": {
+  "stat": 0.0,
+  "p_raw": 1.862645149230957e-09,
+  "p_threshold": 0.001851851851851852,
+  "significant": true,
+  "better": "B5L_GreedyLinear",
+  "cohens_d": 21.7889,
+  "a12": 0.0,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 B5L_GreedyLinear is better"
+ },
  "B3_TS vs B4_LinUCB": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.0035714285714285718,
+  "p_threshold": 0.0019230769230769232,
   "significant": true,
   "better": "B4_LinUCB",
   "cohens_d": 102.3571,
@@ -21,10 +32,21 @@
   "magnitude": "large",
   "claim": "significant and large \u2014 B4_LinUCB is better"
  },
+ "B3_TS vs B5L_GreedyLinear": {
+  "stat": 0.0,
+  "p_raw": 1.862645149230957e-09,
+  "p_threshold": 0.002,
+  "significant": true,
+  "better": "B5L_GreedyLinear",
+  "cohens_d": 21.6868,
+  "a12": 0.0,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 B5L_GreedyLinear is better"
+ },
  "B2_UCB1 vs B4_LinUCB": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.0038461538461538464,
+  "p_threshold": 0.0020833333333333333,
   "significant": true,
   "better": "B4_LinUCB",
   "cohens_d": 111.8524,
@@ -32,10 +54,21 @@
   "magnitude": "large",
   "claim": "significant and large \u2014 B4_LinUCB is better"
  },
+ "B2_UCB1 vs B5L_GreedyLinear": {
+  "stat": 0.0,
+  "p_raw": 1.862645149230957e-09,
+  "p_threshold": 0.002173913043478261,
+  "significant": true,
+  "better": "B5L_GreedyLinear",
+  "cohens_d": 21.8062,
+  "a12": 0.0,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 B5L_GreedyLinear is better"
+ },
  "B1_EpsGreedy vs B4_LinUCB": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.004166666666666667,
+  "p_threshold": 0.002272727272727273,
   "significant": true,
   "better": "B4_LinUCB",
   "cohens_d": 110.6966,
@@ -43,10 +76,21 @@
   "magnitude": "large",
   "claim": "significant and large \u2014 B4_LinUCB is better"
  },
+ "B1_EpsGreedy vs B5L_GreedyLinear": {
+  "stat": 0.0,
+  "p_raw": 1.862645149230957e-09,
+  "p_threshold": 0.002380952380952381,
+  "significant": true,
+  "better": "B5L_GreedyLinear",
+  "cohens_d": 21.7901,
+  "a12": 0.0,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 B5L_GreedyLinear is better"
+ },
  "B0_Random vs B4_LinUCB": {
   "stat": 0.0,
   "p_raw": 1.862645149230957e-09,
-  "p_threshold": 0.004545454545454546,
+  "p_threshold": 0.0025,
   "significant": true,
   "better": "B4_LinUCB",
   "cohens_d": 115.0737,
@@ -54,10 +98,54 @@
   "magnitude": "large",
   "claim": "significant and large \u2014 B4_LinUCB is better"
  },
+ "B0_Random vs B5L_GreedyLinear": {
+  "stat": 0.0,
+  "p_raw": 1.862645149230957e-09,
+  "p_threshold": 0.002631578947368421,
+  "significant": true,
+  "better": "B5L_GreedyLinear",
+  "cohens_d": 21.8217,
+  "a12": 0.0,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 B5L_GreedyLinear is better"
+ },
+ "B5_Greedy vs B4_LinUCB": {
+  "stat": 0.0,
+  "p_raw": 1.862645149230957e-09,
+  "p_threshold": 0.002777777777777778,
+  "significant": true,
+  "better": "B4_LinUCB",
+  "cohens_d": 111.287,
+  "a12": 0.0,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 B4_LinUCB is better"
+ },
+ "B5_Greedy vs B5L_GreedyLinear": {
+  "stat": 0.0,
+  "p_raw": 1.862645149230957e-09,
+  "p_threshold": 0.0029411764705882353,
+  "significant": true,
+  "better": "B5L_GreedyLinear",
+  "cohens_d": 21.794,
+  "a12": 0.0,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 B5L_GreedyLinear is better"
+ },
+ "B4_LinUCB vs B5L_GreedyLinear": {
+  "stat": 0.0,
+  "p_raw": 1.862645149230957e-09,
+  "p_threshold": 0.003125,
+  "significant": true,
+  "better": "B4_LinUCB",
+  "cohens_d": -4.9637,
+  "a12": 1.0,
+  "magnitude": "large",
+  "claim": "significant and large \u2014 B4_LinUCB is better"
+ },
  "B3_TS vs B0_Random": {
   "stat": 190.0,
   "p_raw": 0.39305018074810505,
-  "p_threshold": 0.005,
+  "p_threshold": 0.0033333333333333335,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": 0.0697,
@@ -68,7 +156,7 @@
  "B2_UCB1 vs B0_Random": {
   "stat": 197.0,
   "p_raw": 0.4771064817905426,
-  "p_threshold": 0.005555555555555556,
+  "p_threshold": 0.0035714285714285718,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": 0.0729,
@@ -79,7 +167,7 @@
  "FG-TS vs B0_Random": {
   "stat": 203.0,
   "p_raw": 0.5561132747679949,
-  "p_threshold": 0.00625,
+  "p_threshold": 0.0038461538461538464,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": 0.0484,
@@ -90,7 +178,7 @@
  "B1_EpsGreedy vs B0_Random": {
   "stat": 207.0,
   "p_raw": 0.6120056137442589,
-  "p_threshold": 0.0071428571428571435,
+  "p_threshold": 0.004166666666666667,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": 0.0608,
@@ -98,10 +186,21 @@
   "magnitude": "negligible",
   "claim": "not significant (magnitude: negligible)"
  },
+ "B0_Random vs B5_Greedy": {
+  "stat": 208.0,
+  "p_raw": 0.6263462882488966,
+  "p_threshold": 0.004545454545454546,
+  "significant": false,
+  "better": "equal (not significant)",
+  "cohens_d": -0.0502,
+  "a12": 0.5144,
+  "magnitude": "negligible",
+  "claim": "not significant (magnitude: negligible)"
+ },
  "FG-TS vs B3_TS": {
   "stat": 215.0,
   "p_raw": 0.7303419969975948,
-  "p_threshold": 0.008333333333333333,
+  "p_threshold": 0.005,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": -0.0237,
@@ -109,10 +208,43 @@
   "magnitude": "negligible",
   "claim": "not significant (magnitude: negligible)"
  },
+ "FG-TS vs B5_Greedy": {
+  "stat": 219.0,
+  "p_raw": 0.7921590935438871,
+  "p_threshold": 0.005555555555555556,
+  "significant": false,
+  "better": "equal (not significant)",
+  "cohens_d": -0.0016,
+  "a12": 0.4967,
+  "magnitude": "negligible",
+  "claim": "not significant (magnitude: negligible)"
+ },
+ "B1_EpsGreedy vs B5_Greedy": {
+  "stat": 220.0,
+  "p_raw": 0.8078304156661034,
+  "p_threshold": 0.00625,
+  "significant": false,
+  "better": "equal (not significant)",
+  "cohens_d": 0.0105,
+  "a12": 0.4967,
+  "magnitude": "negligible",
+  "claim": "not significant (magnitude: negligible)"
+ },
+ "B3_TS vs B5_Greedy": {
+  "stat": 223.0,
+  "p_raw": 0.8552717231214046,
+  "p_threshold": 0.0071428571428571435,
+  "significant": false,
+  "better": "equal (not significant)",
+  "cohens_d": 0.0223,
+  "a12": 0.4789,
+  "magnitude": "negligible",
+  "claim": "not significant (magnitude: negligible)"
+ },
  "B2_UCB1 vs B1_EpsGreedy": {
   "stat": 225.0,
   "p_raw": 0.8871948085725307,
-  "p_threshold": 0.01,
+  "p_threshold": 0.008333333333333333,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": 0.0113,
@@ -123,7 +255,7 @@
  "FG-TS vs B2_UCB1": {
   "stat": 226.0,
   "p_raw": 0.9032264724373817,
-  "p_threshold": 0.0125,
+  "p_threshold": 0.01,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": -0.0236,
@@ -134,11 +266,22 @@
  "FG-TS vs B1_EpsGreedy": {
   "stat": 226.0,
   "p_raw": 0.9032264724373817,
-  "p_threshold": 0.016666666666666666,
+  "p_threshold": 0.0125,
   "significant": false,
   "better": "equal (not significant)",
   "cohens_d": -0.0121,
   "a12": 0.4989,
+  "magnitude": "negligible",
+  "claim": "not significant (magnitude: negligible)"
+ },
+ "B2_UCB1 vs B5_Greedy": {
+  "stat": 227.0,
+  "p_raw": 0.9192965272814035,
+  "p_threshold": 0.016666666666666666,
+  "significant": false,
+  "better": "equal (not significant)",
+  "cohens_d": 0.022,
+  "a12": 0.4878,
   "magnitude": "negligible",
   "claim": "not significant (magnitude: negligible)"
  },

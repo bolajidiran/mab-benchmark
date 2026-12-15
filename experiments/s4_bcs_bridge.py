@@ -42,10 +42,11 @@ sys.path.insert(0, str(E.REPO / "obd_preprocessing"))
 import common as C                                               # noqa: E402
 from mab_benchmark.runner import SEED_TABLE, run_streams         # noqa: E402
 from mab_benchmark.analysis.bcs import BCSCalculator             # noqa: E402
-from mab_benchmark.baselines import RandomPolicy, EpsilonGreedy, UCB1, ThompsonSampling  # noqa: E402
+from mab_benchmark.baselines import RandomPolicy, EpsilonGreedy, UCB1, ThompsonSampling, Greedy  # noqa: E402
 
 K = C.K
 ALGS6 = ["B0_Random", "B1_EpsGreedy", "B2_UCB1", "B3_TS", "FG-TS", "BernoulliTS_Zozotown"]
+ALGS7 = ALGS6 + ["B5_Greedy"]            # release 1.4.0: the greedy baseline is mandatory (s4_add_b5.py)
 _S1 = ["B3_TS", "FG-TS", "B2_UCB1", "B1_EpsGreedy", "B0_Random"]
 S1_RANK5 = sorted(_S1, key=lambda a: np.load(E.RAW / f"S1_K10_T10000__{a}.npy").mean())   # S1 regret ranking
 _G = {}
@@ -94,6 +95,12 @@ class _State:
             if z.size:
                 return np.full(B, int(z[0]))
             return np.full(B, int(np.argmax(self.est + np.sqrt(2.0 * np.log(t) / self.n))))
+        if nm == "B5_Greedy":                      # each untried arm once, then the best empirical mean
+            z = np.flatnonzero(self.n == 0)
+            if z.size:
+                return np.full(B, int(z[0]))
+            best = np.flatnonzero(self.est == self.est.max())
+            return rng.choice(best, B)
         th = rng.beta(self.a, self.b, size=(B, K))
         if nm == "FG-TS":
             th = th + 0.5 * np.sqrt(np.log(t + 1) / (self.n + 1))
@@ -111,7 +118,7 @@ def block_replay(name, seed, lo, hi, u, block=256):
     visited row still gets its own independent choice, exactly as in step5."""
     ok = np.flatnonzero(u < _G["acc_p"][lo:hi]) + lo
     item, click = _G["item"][ok], _G["click"][ok]
-    st = _State(name, np.random.default_rng([seed, 11, ALGS6.index(name)]), _G["prior"])
+    st = _State(name, np.random.default_rng([seed, 11, ALGS7.index(name)]), _G["prior"])
     n_acc, clk, pos, N = 0, 0.0, 0, ok.size
     while pos < N:
         end = min(pos + block, N)
@@ -152,7 +159,7 @@ def _tier1_alg(name, seed):
     return {"B0_Random": lambda: RandomPolicy(K, seed=seed), "B1_EpsGreedy": lambda: EpsilonGreedy(K, epsilon=0.1),
             "B2_UCB1": lambda: UCB1(K), "B3_TS": lambda: ThompsonSampling(K, reward_type="bernoulli"),
             "FG-TS": lambda: C.FeelGoodTS(K, lambda_=0.5),
-            "BernoulliTS_Zozotown": lambda: C.BernoulliTSZozotown(K)}[name]()
+            "BernoulliTS_Zozotown": lambda: C.BernoulliTSZozotown(K), "B5_Greedy": lambda: Greedy(K)}[name]()
 
 
 def job_tier1(args):
@@ -220,7 +227,7 @@ def main():
     if not args.skip_validation:
         with ProcessPoolExecutor(args.jobs, initializer=_init, initargs=("pooled",)) as ex:
             val = pd.DataFrame(list(ex.map(job_slice, [(a, i) for a in ALGS6 for i in range(30)])))
-        ref = pd.read_csv(E.REPO / "obd_preprocessing" / "outputs" / "s4_replay_runs.csv")
+        ref = pd.read_csv(C.OUT_DIR / "s4_replay_runs.csv")
         ref = ref[ref.stream == "pooled"][["run", "algorithm", "accepted", "clicks", "ctr"]]
         m = val.merge(ref, on=["run", "algorithm"], suffixes=("_block", "_step5"))
         m.to_csv(E.OUT / "s4_bcs_validation.csv", index=False)

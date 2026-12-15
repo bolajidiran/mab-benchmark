@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import xml.etree.ElementTree as ET
 
 import numpy as np
@@ -33,6 +34,9 @@ rows = []
 def add(group, component, up, val, evidence, short, action=""):
     rows.append({"group": group, "component": component, "up_to_date": up, "validation": val,
                  "evidence": evidence, "evidence_short": short, "action_needed": action})
+
+
+CURRENT = "1.4.0"     # the release these results belong to
 
 
 def junit():
@@ -58,7 +62,7 @@ def main():
         cs = by(pat)
         return ("PASSED" if cs and all(c[2] for c in cs) else "FAILED" if cs else "NOT TESTED"), len(cs)
     ver = __import__("mab_benchmark").__version__
-    up = "UP TO DATE" if ver == "1.2.0" else "NOT UP TO DATE"
+    up = "UP TO DATE" if ver == CURRENT else "NOT UP TO DATE"
 
     # ---------------- package ----------------
     v, n = tests(r"TestBanditAlgorithm|core")
@@ -78,8 +82,8 @@ def main():
     add("Package", "environments: S4 synthetic contextual", up, "PASSED" if s4ok else "FAILED",
         "results/raw/S4_SYNTHETIC_K50_T10000__*.npy",
         f"LinUCB {syn['B4_LinUCB']:.0f} vs Random {syn['B0_Random']:.0f}")
-    add("Package", "environments: YahooReplayer (R6B)", "UP TO DATE", "N/A", "s4_contextual.py",
-        "deprecated; S4 uses the Open Bandit Dataset")
+    add("Package", "environments: OBDReplayer (Open Bandit Dataset log)", "UP TO DATE", "N/A", "s4_contextual.py",
+        "replays data/obd_clean/clean_random.npz (Li et al., 2011); Tier 2 of S4")
     v, n = tests(r"Random|EpsGreedy|Epsilon|UCB1|Thompson|baseline")
     add("Package", "baselines B0 to B3", up, v, "tests", f"{n} tests; λ=0 FG-TS equals B3 run by run")
     v, n = tests(r"LinUCB|linucb")
@@ -210,7 +214,7 @@ def main():
         "PASSED" if nb_up and ran and errs == 0 else "FAILED", "notebook outputs",
         "runs on the package; seeded, with a bit-for-bit reproduction cell; executed without errors"
         if nb_up and ran and errs == 0 else f"errors: {errs}")
-    stale = [d for d in ("build", "mab_benchmark.egg-info", "data", "scripts", "audit", "legacy_s4_v2",
+    stale = [d for d in ("build", "mab_benchmark.egg-info", "audit", "legacy_s4_v2",
                          "BACKUP_12102026") if (R / d).exists()]
     gi = (R / ".gitignore").is_file()
     add("Repository", "Hygiene: .gitignore file, no stale build or backup folders",
@@ -232,6 +236,10 @@ def main():
     for r in rows:
         L.append(f"| {r['group']} | {r['component']} | {r['up_to_date']} | {r['validation']} | {r['evidence_short']} | {r['action_needed']} |")
     (R / "FRAMEWORK_STATUS.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")       # the table has Greek letters; a Windows console or log is cp1252
+    except (AttributeError, ValueError):
+        pass
     print("\n".join(L))
 
 

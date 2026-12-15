@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1370 1162" width="1370" height="1162" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f3b57"/></marker></defs>
+<rect width="1370" height="1162" fill="#ffffff"/>
+<text x="685.0" y="26" text-anchor="middle" font-size="16" font-weight="bold">PRISMA flow diagram: evaluation of multi-armed bandit (MAB) recommender systems</text>
+<text x="685.0" y="46" text-anchor="middle" font-size="12" fill="#444">Databases and Google Scholar records deduplicated together, then screened by two reviewers</text>
+<rect x="10" y="60" width="32" height="250" rx="4" fill="#dce8f3" stroke="#1f3b57" stroke-width="1"/>
+<text transform="translate(31,185.0) rotate(-90)" text-anchor="middle" font-weight="bold">Identification</text>
+<rect x="60" y="60" width="330" height="130" rx="4" fill="#ffffff" stroke="#1f3b57" stroke-width="1.4"/>
+<text x="72" y="80" font-weight="bold">Records identified from databases (n = 1,182)</text>
+<text x="80" y="97" font-weight="normal">Semantic Scholar S1–S7 (n = 766)</text>
+<text x="80" y="114" font-weight="normal">IEEE Xplore (n = 262)</text>
+<text x="80" y="131" font-weight="normal">ACM Digital Library (n = 81)</text>
+<text x="80" y="148" font-weight="normal">arXiv (n = 64)</text>
+<text x="80" y="165" font-weight="normal">PubMed (n = 9)</text>
+<rect x="410" y="60" width="330" height="130" rx="4" fill="#ffffff" stroke="#1f3b57" stroke-width="1.4"/>
+<text x="422" y="80" font-weight="bold">Records identified from other methods (n = 640)</text>
+<text x="430" y="97" font-weight="normal">Google Scholar, review strings G1–G10:</text>
+<text x="430" y="114" font-weight="normal">G1 = 130, G2 = 80, G3 = 90, G4 = 80,</text>
+<text x="430" y="131" font-weight="normal">G5 = 80, G6 = 70, G7 = 60, G8 = 30,</text>
+<text x="430" y="148" font-weight="normal">G9 = 14, G10 = 6</text>
+<line x1="225" y1="190" x2="225" y2="245" stroke="#1f3b57" stroke-width="1.5"/>
+<line x1="575" y1="190" x2="575" y2="245" stroke="#1f3b57" stroke-width="1.5"/>
+<line x1="225" y1="245" x2="575" y2="245" stroke="#1f3b57" stroke-width="1.5"/>
+<line x1="400" y1="245" x2="400" y2="258" stroke="#1f3b57" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="235" y="260" width="330" height="48" rx="4" fill="#f4f8fb" stroke="#1f3b57" stroke-width="1.4"/>
+<text x="247" y="280" font-weight="bold">Total records identified (n = 1,822)</text>
+<rect x="640" y="252" width="400" height="64" rx="4" fill="#ffffff" stroke="#1f3b57" stroke-width="1.4"/>
+<text x="652" y="272" font-weight="bold">Records removed before screening</text>
+<text x="660" y="289" font-weight="normal">Duplicate records removed, EC9 (n = 597)</text>
+<text x="660" y="306" font-weight="normal">DOI, arXiv ID, exact and near-identical title</text>
+<line x1="565" y1="284" x2="638" y2="284" stroke="#1f3b57" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="400" y1="308" x2="400" y2="348" stroke="#1f3b57" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="10" y="330" width="32" height="640" rx="4" fill="#dce8f3" stroke="#1f3b57" stroke-width="1"/>
+<text transform="translate(31,650.0) rotate(-90)" text-anchor="middle" font-weight="bold">Screening</text>
+<rect x="235" y="350" width="330" height="48" rx="4" fill="#ffffff" stroke="#1f3b57" stroke-width="1.4"/>
+<text x="247" y="370" font-weight="bold">Records screened, title and abstract</text>
+<text x="247" y="387" font-weight="normal">(n = 1,225)</text>
+<rect x="640" y="330" width="400" height="130" rx="4" fill="#ffffff" stroke="#1f3b57" stroke-width="1.4"/>
+<text x="652" y="350" font-weight="bold">Records excluded (n = 468)</text>
+<text x="660" y="367" font-weight="normal">EC1 bandit applied outside recommendation (n = 244)</text>
+<text x="660" y="384" font-weight="normal">EC2 no bandit policy (n = 199)</text>
+<text x="660" y="401" font-weight="normal">EC5 secondary or non-scholarly material (n = 21)</text>
+<text x="660" y="418" font-weight="normal">IC5 published before 2010 (n = 3)</text>
+<text x="660" y="435" font-weight="normal">EC4 no extractable performance quantity (n = 1)</text>
+<line x1="565" y1="374" x2="638" y2="374" stroke="#1f3b57" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="400" y1="398" x2="400" y2="498" stroke="#1f3b57" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="235" y="500" width="330" height="48" rx="4" fill="#ffffff" stroke="#1f3b57" stroke-width="1.4"/>
+<text x="247" y="520" font-weight="bold">Reports sought for retrieval</text>
+<text x="247" y="537" font-weight="normal">(n = 757)</text>
+<rect x="640" y="480" width="400" height="130" rx="4" fill="#ffffff" stroke="#1f3b57" stroke-width="1.4"/>
+<text x="652" y="500" font-weight="bold">Reports not retrieved, EC8 (n = 242)</text>
+<text x="660" y="517" font-weight="normal">Paywalled, no open-access copy (n = 106)</text>
+<text x="660" y="534" font-weight="normal">No open-access copy found (n = 81)</text>
+<text x="660" y="551" font-weight="normal">Open-access link listed but failed (n = 52)</text>
+<text x="660" y="568" font-weight="normal">Only a wrong or unverified copy (n = 2)*</text>
+<text x="660" y="585" font-weight="normal">Withdrawn (n = 1)</text>
+<line x1="565" y1="524" x2="638" y2="524" stroke="#1f3b57" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="400" y1="548" x2="400" y2="648" stroke="#1f3b57" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="235" y="650" width="330" height="48" rx="4" fill="#ffffff" stroke="#1f3b57" stroke-width="1.4"/>
+<text x="247" y="670" font-weight="bold">Reports assessed for eligibility, full text</text>
+<text x="247" y="687" font-weight="normal">(n = 515)</text>
+<rect x="640" y="630" width="400" height="332" rx="4" fill="#ffffff" stroke="#1f3b57" stroke-width="1.4"/>
+<text x="652" y="650" font-weight="bold">Reports excluded (n = 282)</text>
+<text x="652" y="667" font-weight="bold">First screener, protocol criteria (n = 133)</text>
+<text x="662" y="684" font-weight="normal">EC1 no recommendation setting or data (n = 56)</text>
+<text x="662" y="701" font-weight="normal">EC13 simulation only; data or method unavailable (n = 31)</text>
+<text x="662" y="718" font-weight="normal">EC6 thesis, abstract or slides only (n = 16)</text>
+<text x="662" y="735" font-weight="normal">EC2 no bandit policy (n = 10)</text>
+<text x="662" y="752" font-weight="normal">EC12 no comparator or baseline (n = 9)</text>
+<text x="662" y="769" font-weight="normal">EC7 not in English (n = 7)</text>
+<text x="662" y="786" font-weight="normal">EC3 pure regret theory, no experiment (n = 3)</text>
+<text x="662" y="803" font-weight="normal">EC4 no performance quantity (n = 1)</text>
+<text x="652" y="820" font-weight="bold">Second screener (n = 149)</text>
+<text x="662" y="837" font-weight="normal">No accessible dataset or released simulation (n = 69)</text>
+<text x="662" y="854" font-weight="normal">Not related to MAB recommender systems (n = 56)</text>
+<text x="662" y="871" font-weight="normal">MAB not applied within a recommender (n = 10)</text>
+<text x="662" y="888" font-weight="normal">Metrics or outcomes not documented (n = 7)</text>
+<text x="662" y="905" font-weight="normal">Recommender without an MAB component (n = 2)</text>
+<text x="662" y="922" font-weight="normal">Secondary study, review or survey, EC5 (n = 4)</text>
+<text x="662" y="939" font-weight="normal">No experimental implementation (n = 1)</text>
+<line x1="565" y1="674" x2="638" y2="674" stroke="#1f3b57" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="400" y1="698" x2="400" y2="1000" stroke="#1f3b57" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="410" y="850" font-size="12" fill="#444">First screener includes (n = 383)</text>
+<rect x="10" y="985" width="32" height="75" rx="4" fill="#dce8f3" stroke="#1f3b57" stroke-width="1"/>
+<text transform="translate(31,1022.5) rotate(-90)" text-anchor="middle" font-weight="bold">Included</text>
+<rect x="235" y="1002" width="330" height="64" rx="4" fill="#e6f2e6" stroke="#2d6a2d" stroke-width="1.4"/>
+<text x="247" y="1022" font-weight="bold">Studies included in the review (n = 234)</text>
+<text x="255" y="1039" font-weight="normal">Via databases and Google Scholar (n = 233)</text>
+<text x="255" y="1056" font-weight="normal">Via other methods (n = 1)</text>
+<text x="1210" y="78" text-anchor="middle" font-weight="bold" fill="#1f3b57">Other methods</text>
+<rect x="1065" y="90" width="290" height="82" rx="4" fill="#fbf7ee" stroke="#8a6d1f" stroke-width="1.4"/>
+<text x="1077" y="110" font-weight="bold">Report identified incidentally</text>
+<text x="1085" y="127" font-weight="normal">during full-text retrieval (n = 1)</text>
+<text x="1085" y="144" font-weight="normal">Guo (2025), ITM Web of Conferences,</text>
+<text x="1085" y="161" font-weight="normal">78, 03019</text>
+<line x1="1210" y1="172" x2="1210" y2="498" stroke="#1f3b57" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1065" y="500" width="290" height="48" rx="4" fill="#fbf7ee" stroke="#8a6d1f" stroke-width="1.4"/>
+<text x="1077" y="520" font-weight="bold">Reports sought for retrieval (n = 1)</text>
+<text x="1200" y="585" text-anchor="end" font-size="12" fill="#444">Reports not retrieved (n = 0)</text>
+<line x1="1210" y1="548" x2="1210" y2="648" stroke="#1f3b57" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1065" y="650" width="290" height="48" rx="4" fill="#fbf7ee" stroke="#8a6d1f" stroke-width="1.4"/>
+<text x="1077" y="670" font-weight="bold">Reports assessed for eligibility (n = 1)</text>
+<text x="1200" y="760" text-anchor="end" font-size="12" fill="#444">Reports excluded (n = 0)</text>
+<line x1="1210" y1="698" x2="1210" y2="1034" stroke="#1f3b57" stroke-width="1.5"/>
+<line x1="1210" y1="1034" x2="567" y2="1034" stroke="#1f3b57" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="60" y="1090" font-size="11.5" fill="#333">A report is included only when both screeners include it. Cohen's kappa: Stage 1 = 0.56 (n = 1,102 records); Stage 2 = 0.45 (n = 516 reports).</text>
+<text x="60" y="1107" font-size="11.5" fill="#333">Protocol amended 21 Oct 2026 (EC12 comparator required; EC13 simulation-only kept only with available data and method). Pass 3 and EC5 review exclusions: 26 Oct 2026.</text>
+<text x="60" y="1124" font-size="11.5" fill="#333">* Record SS-744 (Saito et al., 2021) retrieved the wrong PDF; its intended report is already included as study 972. The PDF actually obtained, Guo (2025), met all criteria and is reported under other methods (study 1008).</text>
+<text x="60" y="1141" font-size="11.5" fill="#333">Search dates: databases first searched on 23 March 2024; search expanded and re-run on 22 October 2026. The expanded search of 22 October 2026 is the one reported.</text>
+</svg>

@@ -219,6 +219,7 @@ def _builtins() -> None:
     register_algorithm("B2_UCB1", f"{B}.b2_ucb1:UCB1", description="mandatory baseline")
     register_algorithm("B3_TS", f"{B}.b3_thompson_sampling:ThompsonSampling", description="mandatory baseline")
     register_algorithm("B4_LinUCB", f"{B}.b4_linucb:LinUCB", description="contextual baseline (S4)")
+    register_algorithm("B5_Greedy", f"{B}.b5_greedy:Greedy", description="mandatory baseline (greedy reference, 1.4.0)")
     register_algorithm("FG-TS", "mab_benchmark.algorithms.fg_ts:FeelGoodThompsonSampling", {"lam": 0.5},
                        "Feel-Good Thompson sampling (thesis test algorithm)")
     A = "mab_benchmark.algorithms"

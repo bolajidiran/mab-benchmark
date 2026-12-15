@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -70,7 +71,8 @@ def main():
     res = json.loads((C.OUT_DIR / "s4_replay_results.json").read_text())
     curves = pd.read_csv(C.OUT_DIR / "s4_learning_curves.csv")
     A = res["analyses"]["pooled"]
-    out_dir = REPO if variant == "main" else C.OUT_DIR
+    out_dir = Path(os.environ.get("MAB_ROOT_OUT", REPO)) if variant == "main" else C.OUT_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     table = {a: {**A["summary"][a], "rank": A["ranking"].index(a) + 1} for a in A["ranking"]}
     payload = {

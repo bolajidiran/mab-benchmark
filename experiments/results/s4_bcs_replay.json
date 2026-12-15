@@ -27,6 +27,7 @@
   "failing_conditions_R": [
    "Starved in replay (matched events < 0.5 x Random): B2_UCB1"
   ],
+  "replay_integrity_met": true,
   "certifiable": true
  },
  "kuairec_p_indep": 0.9996835443037975,
@@ -62,6 +63,7 @@
    "Replay integrity: rho_shuffle=0.657 < 0.7; the replay ranking depends on the order of the log.",
    "Starved in replay (matched events < 0.5 x Random): B2_UCB1"
   ],
+  "replay_integrity_met": false,
   "certifiable": false
  },
  "kuairec_three_condition": {

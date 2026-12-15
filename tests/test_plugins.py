@@ -40,7 +40,7 @@ def test_builtins_are_registered_and_unknown_names_fail():
 
 def test_validation_enforces_the_protocol():
     ok = validate_config({"algorithms": ["FG-TS"], "settings": [CELL]})
-    assert [a["name"] for a in ok["algorithms"]] == ["FG-TS", "B0_Random", "B1_EpsGreedy", "B2_UCB1", "B3_TS"]
+    assert [a["name"] for a in ok["algorithms"]] == ["FG-TS", "B0_Random", "B1_EpsGreedy", "B2_UCB1", "B3_TS", "B5_Greedy"]
     assert ok["settings"][0]["label"] == "S1_bernoulli_K10_T500"
     assert validate_config(ok) == ok                                # idempotent
     for bad in ({"algorithms": ["FG-TS"], "settings": [CELL], "n_runs": 10},
@@ -48,6 +48,8 @@ def test_validation_enforces_the_protocol():
                 {"algorithms": ["FG-TS"], "settings": [CELL], "colour": "red"},
                 {"algorithms": ["FG-TS"], "settings": [CELL, CELL]},
                 {"algorithms": [], "settings": [CELL]},
+                {"algorithms": ["FG-TS"], "settings": [CELL], "regimes": ["5G"]},
+                {"algorithms": ["FG-TS"], "settings": [CELL], "regimes": []},
                 {"algorithms": ["FG-TS"], "settings": [{"environment": "S1_bernoulli", "params": {"T": 123}}]}):
         with pytest.raises(StudyConfigError):
             validate_config(bad)
@@ -73,6 +75,9 @@ def test_runtime_plugins_and_entry_points(monkeypatch, tmp_path):
                    "include_mandatory_baselines": False, "output": str(out)})
     assert s["settings"]["S1_bernoulli_K10_T500"]["metrics"]["test-max"]["test-always-first"] > 0
     assert (out / "runs.csv").read_text().count("\n") == 31 and (out / "summary.json").exists()
+    man = json.loads((out / "manifest.json").read_text())             # mandatory since 1.4.0
+    assert set(man["regimes"]) == {"2G", "4G", "WiFi"} and man["hardware"]["logical_cores"] >= 1
+    assert man["regimes"]["2G"] == {"delta_ms": 200.0, "B_kb": 50.0} and s["manifest"] == man
 
     fake = {"mab_benchmark.algorithms": [EntryPoint("ep-ucb", "mab_benchmark.baselines.b2_ucb1:UCB1",
                                                     "mab_benchmark.algorithms")]}

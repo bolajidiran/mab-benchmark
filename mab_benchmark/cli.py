@@ -65,7 +65,7 @@ def _cmd_run(a):
         print(f"{lab}: ranking (best first) {', '.join(d['ranking'])}")
     print(f"written: {cfg['output']}/runs.csv, {cfg['output']}/summary.json")
     if not s["mandatory_baselines_complete"]:
-        print("warning: mandatory baselines B0 to B3 incomplete; results are not certifiable")
+        print("warning: mandatory baselines B0 to B3 and B5 incomplete; results are not certifiable")
     return 0
 
 

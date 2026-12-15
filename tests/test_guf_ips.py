@@ -60,17 +60,35 @@ def test_normalised_guf_lets_latency_change_the_ranking():
 
 
 def test_bcs_gate():
-    assert guf.bcs_gate(0.911)["certifiable"] is True
+    assert guf.bcs_gate(0.911, lower_bound=0.905)["certifiable"] is True
+    assert guf.bcs_gate(0.933, lower_bound=0.877)["status"] == "marginal"
+    assert guf.bcs_gate(0.911)["certifiable"] is False            # no interval, no certificate
     assert guf.bcs_gate(0.877)["certifiable"] is False
     assert guf.bcs_gate(None)["certifiable"] is False
-    out = guf.run_gap5_pipeline({"A": (0.2, 0, 0), "B": (0.4, 0, 0)}, bcs=0.95)
+    out = guf.run_gap5_pipeline({"A": (0.2, 0, 0), "B": (0.4, 0, 0)}, bcs=0.95, bcs_lower=0.92)
     assert out["gate"]["certifiable"] and out["sweep"]["by_w1"][0.6]["ranking"] == ["A", "B"]
 
 
-def test_extended_bcs():
-    b = BCSCalculator.compute(1.0, 1.0, 10, 10_000)
-    e = guf.bcs_extended(b, 0.0)
-    assert e["c4_ccm"] == 1.0 and e["BCS_ext"] == pytest.approx((b["c1_reward_proxy"] + b["c2_arm_independence"] + b["c3_sufficient_horizon"] + 1) / 4, abs=1e-4)
+def test_extended_bcs_removed_and_latency_counted_once():
+    assert not hasattr(guf, "bcs_extended")            # c4 and BCS_ext removed in 1.4.0
+    # latency enters Gamma only through L: a latency violation with zero bandwidth
+    # violation adds exactly w2 * L
+    assert guf.guf_value(0.5, 0.4, 0.0) == pytest.approx(0.6 * 0.5 + 0.2 * 0.4)
+    assert guf.bandwidth_violation([10, 100], 50) == pytest.approx(0.5)
+
+
+def test_four_term_guf_and_feasibility():
+    g = guf.guf_value(0.2, 0.0, 0.0, guf.EXTENDED_WEIGHTS, ned_value=0.5)
+    assert g == pytest.approx(0.48 * 0.2 + 0.2 * 0.5)
+    with pytest.raises(ValueError):
+        guf.guf_value(0.2, 0.0, 0.0, guf.DEFAULT_WEIGHTS, ned_value=0.5)
+    assert guf.feasible(0.01, 0.5) and not guf.feasible(0.01, 0.7) and not guf.feasible(0.06)
+
+
+def test_regional_dispersion():
+    d = guf.regional_dispersion({"2G": 0.3, "4G": 0.1, "WiFi": 0.1})
+    assert d["worst_regime"] == "2G" and d["range"] == pytest.approx(0.2)
+    assert guf.regional_dispersion({"2G": 0.0, "4G": 0.0})["range"] == 0.0
 
 
 def test_ips_unbiased_on_uniform_log():

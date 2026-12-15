@@ -41,7 +41,7 @@ def main():
     cells = a.only or list(E.CELLS)
     jobs = [(c, g) for c in cells for g in E.algs_for(c)]
     # long jobs first so the pool stays busy
-    jobs.sort(key=lambda j: -(E.CELLS[j[0]][1]["T"] * E.CELLS[j[0]][1]["K"] * (20 if j[1] == "B4_LinUCB" else 1)))
+    jobs.sort(key=lambda j: -(E.CELLS[j[0]][1]["T"] * E.CELLS[j[0]][1]["K"] * (20 if j[1] in ("B4_LinUCB", "B5L_GreedyLinear") else 1)))
     timing = {}
     with ProcessPoolExecutor(a.jobs) as ex:
         for cell, alg, sec in ex.map(job, jobs):

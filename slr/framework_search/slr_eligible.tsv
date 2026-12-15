@@ -1,0 +1,77 @@
+2008		Online Models for Content Optimization
+2009	10.1109/icdm.2009.52	Explore/Exploit Schemes for Web Content Optimization
+2011		Stumping along a Summary for Exploration & Exploitation Challenge 2011
+2012		Balancing between Estimated Reward and Uncertainty during News Article Recommendation for ICML 2012 Exploration Challenge
+2013	10.1145/2505515.2514700	Automatic ad format selection via contextual bandits
+2014	10.7916/d8639mwf	Sequential Optimization in Changing Environments: Theory and Application to Online Content Recommendation Services
+2014	10.1145/2623372	Exploration in Interactive Personalized Music Recommendation
+2014	10.1007/s10791-014-9249-4	Improving daily deals recommendation using explore-then-exploit strategies
+2014	10.48550/arxiv.1401.8257	Online Clustering of Bandits
+2014		Exploring Bandit Algorithms for Automatic Content Selection
+2015	10.5555/2969239.2969384	Efficient Thompson sampling for online matrix-factorization recommendation
+2015	10.1007/978-3-319-14178-7_6	News Recommendation in Real-Time
+2015		Collaborative Filtering as a Multi-Armed Bandit
+2015	10.1007/978-3-319-19066-2_35	Fast Online Learning to Recommend a Diverse Set from Big Data
+2015	10.1109/bracis.2015.66	Adding Value to Daily-Deals Recommendation: Multi-armed Bandits to Match Customers and Deals
+2016	10.1109/ictai.2016.0049	The Bayesian Linear Information Filtering Problem
+2016		The art of clustering bandits
+2016	10.70675/db87f578z2b67z4e27z9246z7eb88fc29bf2	On recommendation systems in a sequential context
+2016		A Graph-based Bandit Algorithm for Maximum User Coverage in Online Recommendation Systems
+2017		An Empirical Evaluation of Context Aware Clustering of Bandits using Thompson Sampling
+2017	10.1145/3132847.3133025	Returning is Believing
+2017	10.1145/3038912.3052656	Optimizing the Recency-Relevancy Trade-off in Online News Recommendations
+2017	10.1109/icassp.2017.7953377	Contextual multi-armed bandit algorithms for personalized learning action selection
+2017	10.1007/978-3-319-62416-7_3	Importance of Recommendation Policy Space in Addressing Click Sparsity in Personalized Advertisement Display
+2017	10.1145/3035918.3064020	Feedback-Aware Social Event-Participant Arrangement
+2017	10.1007/s10489-017-0977-1	Graph bandit for diverse user coverage in online recommendation
+2018		Bandit Learning with Implicit Feedback
+2018	10.1137/1.9781611975321.69	Learning to Interact with Users: A Collaborative-Bandit Approach
+2018	10.1609/aaai.v32i1.11699	Transferable Contextual Bandit for Cross-Domain Recommendation
+2018	10.1145/3172944.3172967	Ensemble Recommendations via Thompson Sampling
+2018	10.70675/094bbb87zbdc5z409cza08dzf441206c6801	Novel learning and exploration-exploitation methods for effective recommender systems
+2018	10.29007/kg4r	Multi-Armed Bandit Algorithms for a Mobile Service Robot's Spare Time in a Structured Environment
+2019	10.2312/evs.20191175	Online Learning of Visualization Preferences through Dueling Bandits for Enhancing Visualization Recommendations
+2019	10.1007/978-3-030-15712-8_25	Optimizing Ranking Models in an Online Setting
+2019	10.48550/arxiv.1908.08936	Fatigue-Aware Ad Creative Selection
+2019	10.1007/978-3-030-16145-3_31	A Contextual Bandit Approach to Personalized Online Recommendation via Sparse Interactions
+2019	10.1145/3237187	A Bandit-Based Ensemble Framework for Exploration/Exploitation of Diverse Recommendation Components
+2019	10.48550/arxiv.1907.01647	Bandit Learning for Diversified Interactive Recommendation
+2020	10.1145/3428658.3430971	The impact of first recommendations based on exploration or exploitation approaches in recommender systems' learning
+2020	10.48550/arxiv.2010.09495	Blending Search and Discovery: Tag-Based Query Refinement with Contextual Reinforcement Learning
+2020	10.1145/3394486.3403175	Joint Policy-Value Learning for Recommendation
+2020	10.1609/aaai.v34i04.5931	Diversified Interactive Recommendation with Implicit Feedback
+2020	10.1145/3397271.3401230	Using Exploration to Alleviate Closed Loop Effects in Recommender Systems
+2020	10.48550/arxiv.2004.13576	A Linear Bandit for Seasonal Environments
+2020	10.70675/17ada7f1ze3a1z40e7za269zb38a358018e7	Bandit algorithms for recommender system optimization
+2021	10.1609/aaai.v35i5.16540	Disposable Linear Bandits for Online Recommendations
+2021	10.1145/3460231.3474257	A Payload Optimization Method for Federated Recommender Systems
+2021	10.1145/3404835.3463033	Cluster-Based Bandits: Fast Cold-Start for Recommender System New Users
+2021	10.1007/s10994-021-05983-y	Bandit algorithms to personalize educational chatbots
+2021	10.1609/aaai.v35i5.16524	A Hybrid Bandit Framework for Diversified Recommendation
+2021	10.1111/bjc.12282	Building an emotion regulation recommender algorithm for socially anxious individuals using contextual bandits
+2021	10.1109/icde51399.2021.00213	Heterogeneous Information Assisted Bandit Learning: Theory and Application
+2021	10.48550/arxiv.2108.01440	Adaptively Optimize Content Recommendation Using Multi Armed Bandit Algorithms in E-commerce
+2021	10.48550/arxiv.2108.00151	An Empirical Analysis on Transparent Algorithmic Exploration in Recommender Systems
+2021	10.1109/tcss.2021.3100291	Potent Real-Time Recommendations Using Multimodel Contextual Reinforcement Learning
+2022	10.1609/aaai.v36i6.20653	Achieving Counterfactual Fairness for Causal Bandit
+2022	10.1016/j.eswa.2021.116478	Diversity in news recommendations using contextual bandits
+2022	10.1145/3568029	Pessimistic Decision-Making for Recommender Systems
+2022	10.2139/ssrn.4107976	A Multi-Armed Bandit Approach for House Ads Recommendations
+2023	10.2139/ssrn.4502483	Bandit Algorithms for Multicriteria Top-K Recommendations
+2023	10.1016/j.engappai.2023.107558	Constrained contextual bandit algorithm for limited-budget recommendation system
+2023	10.1145/3625827	Efficient Exploration and Exploitation for Sequential Music Recommendation
+2024	10.1007/978-981-96-0128-8_12	Contextual Bandit with Herding Effects: Algorithms and Recommendation Applications
+2024	10.1609/aaai.v38i18.30045	Federated Contextual Cascading Bandits with Asynchronous Communication and Heterogeneous Users
+2024	10.2139/ssrn.4844426	Dynamic Assortment with Consideration Set: Graph Learning Policy under the Threshold MNL Model
+2024	10.1109/cog60054.2024.10645582	Exploratory Bandit Experiments with "Starter Packs" in a Free-to-Play Mobile Game
+2025		Evaluation of contextual bandits for recommendation: temporality and limitations
+2025	10.1007/978-3-032-05461-6_33	A Contextual Bandit Algorithm for Recommending Item Sets with High Sum Diversity
+2025	10.48550/arxiv.2511.09047	Preference is More Than Comparisons: Rethinking Dueling Bandits with Augmented Human Feedback
+2025	10.63959/chalmers.dt/5753	Leveraging Structural Priors and Historical Data for Practical Treatment Personalization with Multi-Armed Bandits
+2025	10.5220/0014367000004918	Application of Multi-Armed Bandit Algorithms in Movie Rating Recommendation Simulation Systems
+2025	10.1007/978-3-032-03028-3_9	Neighborhood-Based Collaborative Filtering Bandits
+2025	10.1109/cogmi67134.2025.00041	Where to Explore: A Reach and Cost-Aware Approach for Unbiased Data Collection in Recommender Systems
+2026	10.5281/zenodo.22104568	Real-Time Context-Aware Reward Allocation in Mobile Loyalty Networks
+2026	10.2139/ssrn.6865740	Personalized Dynamic Product Ranking on Digital Platforms: A Low-Rank Cascading Bandit Approach
+2026		An Interpretable CF-RL-TOPSIS Fusion Model for Skills-Aware Talent Recommendation
+2026	10.1007/978-3-032-29788-4_55	SCAFFOLD: Action-Space Abstraction in Offline Bandits for Pedagogical Reranking of Scholarly Literature

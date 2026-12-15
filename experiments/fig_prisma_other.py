@@ -1,4 +1,4 @@
-"""Figure 2.2: PRISMA 2020 flow, identification of studies via other methods (16 October 2026)."""
+"""Figure 2.2: PRISMA flow (Moher et al., 2009), identification of studies via other methods (16 October 2026)."""
 import sys
 from pathlib import Path
 import matplotlib
@@ -24,8 +24,8 @@ def arrow(x0, y0, x1, y1):
     ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=EDGE, lw=0.9))
 
 
-box(2, 93, 96, 5, "Identification of studies via other methods (PRISMA 2020), search date 16 October 2026",
-    fill="#ffffff", size=7.2, bold=True)
+box(2, 93, 96, 5, "Identification via other methods (PRISMA; Moher et al., 2009), 16 October 2026",
+    fill="#ffffff", size=6.8, bold=True)
 for (y, lab) in ((72, "Identification"), (47, "Screening"), (14, "Included")):
     ax.text(1, y, lab, rotation=90, ha="center", va="center", fontsize=8, color=EDGE, fontweight="bold")
 box(5, 62, 58, 28,

@@ -17,11 +17,11 @@ Function 2, state monitoring (two binary flags per round)
     for every pulled arm, the residual r_t - mu_hat(a_t) computed BEFORE the
     update. A change-point is flagged when the mean of the last W residuals
     falls below -h_t, a sustained drop of realised reward below the posterior
-    mean. The threshold is UCB-shaped and parameterised by lambda:
-        h_t = sqrt(2 ln t / W) / (1 + lambda),
-    with lambda = 0 for every algorithm that has no lambda (B0 to B3), so the
-    rule is parameter-free for the mandatory baselines, and lambda = the
-    feel-good weight for FG-TS (a larger bonus gives a faster response).
+    mean. The threshold is a fixed window rule, the same for every algorithm:
+        h_t = sqrt(2 ln t / W),  W = 100.
+    Up to release 1.3.0 the threshold was divided by (1 + lambda), with lambda
+    the feel-good weight of FG-TS; release 1.4.0 decouples the switching rule
+    from the parameter of any acting algorithm, so the MPO is parameter-free.
     After a flag the residual window and the monitor's own posterior restart,
     so the next flag needs W fresh observations.
     CCM flag. The running CCM over the last W rounds, from the per-round
@@ -40,8 +40,8 @@ Function 3, switching engine
     only the weights.
 
 Choices made here that the thesis text leaves open (stated so that they can be
-changed or defended): the window W = 100, the exact lambda function of h_t,
-the restart of the window after a flag, and weight_step = 0.05.
+changed or defended): the window W = 100, the restart of the window after a
+flag, and weight_step = 0.05.
 """
 
 from __future__ import annotations
@@ -106,7 +106,8 @@ class MetaPolicyOrchestrator(BanditAlgorithm):
     ----------
     base : a constructed BanditAlgorithm (the acting algorithm).
     window : W, rounds per residual and CCM window.
-    lam : lambda of the threshold; None reads `base.lam` / `base.lambda_` (FG-TS) or uses 0.
+    lam : deprecated since 1.4.0 and ignored; the threshold no longer depends on the
+          acting algorithm's parameters.
     regime : connectivity regime of the performance monitor ("2G", "4G", "WiFi").
     tau_ccm : CCM threshold of the CCM flag.
     latency_fn : optional callable(t) -> extra latency in ms added to the measured time
@@ -119,9 +120,7 @@ class MetaPolicyOrchestrator(BanditAlgorithm):
                  regime: str = "WiFi", tau_ccm: float = TAU_CCM, weight_step: float = 0.05,
                  w_min: float = 0.2, latency_fn=None, arm_cost=None, measure_latency: bool = True) -> None:
         self.base, self.window = base, int(window)
-        if lam is None:
-            lam = getattr(base, "lam", getattr(base, "lambda_", 0.0)) or 0.0
-        self.lam = float(lam)
+        self.lam = 0.0          # decoupled from FG-TS lambda since 1.4.0
         self.ts_family = is_ts_family(base)
         self.tau_ccm, self.weight_step, self.w_min = tau_ccm, weight_step, w_min
         self.latency_fn, self.measure_latency = latency_fn, measure_latency
@@ -141,7 +140,7 @@ class MetaPolicyOrchestrator(BanditAlgorithm):
         self._t_choice = 0.0
 
     def threshold(self, t: int) -> float:
-        return math.sqrt(2.0 * math.log(max(t, 2)) / self.window) / (1.0 + self.lam)
+        return math.sqrt(2.0 * math.log(max(t, 2)) / self.window)
 
     def _budget_ok(self) -> np.ndarray:
         if self.arm_cost is None:
@@ -194,7 +193,7 @@ class MetaPolicyOrchestrator(BanditAlgorithm):
             self.log["weight_changes"].append((int(t), tuple(round(w, 4) for w in self.weights)))
 
     def __repr__(self) -> str:
-        return f"MetaPolicyOrchestrator({self.base!r}, W={self.window}, lambda={self.lam})"
+        return f"MetaPolicyOrchestrator({self.base!r}, W={self.window})"
 
 
 def with_mpo(BaseClass, base_kwargs: dict | None = None, **mpo_kwargs):

@@ -51,11 +51,20 @@ def profile(cell, alg):
 
 
 def main():
-    rows = []
+    import sys
+    rows, done = [], set()
+    if "--missing" in sys.argv:                 # 1.4.0: add only (cell, algorithm) pairs not yet profiled
+        old = pd.read_csv(E.OUT / "latency_profile.csv")
+        if "machine" not in old:
+            old.insert(2, "machine", "Windows-11 laptop (Intel64 Family 6 Model 140), latency_meta.json")
+        rows = old.to_dict("records")
+        done = set(zip(old.cell, old.algorithm))
     for cell in CELLS:
         for alg in E.algs_for(cell):
+            if (cell, alg) in done:
+                continue
             l = profile(cell, alg)
-            rec = {"cell": cell, "algorithm": alg, "rounds_timed": l.size, "median_ms": np.median(l),
+            rec = {"cell": cell, "algorithm": alg, "machine": __import__("platform").platform(), "rounds_timed": l.size, "median_ms": np.median(l),
                    "mean_ms": l.mean(), "p95_ms": np.percentile(l, 95), "max_ms": l.max()}
             for name, d in REGIMES.items():
                 L = float(np.maximum(0, l / d - 1).mean())
@@ -63,6 +72,8 @@ def main():
                 rec[f"CCM_{name}"] = 0.5 * L + 0.5 * 0.0     # alpha = 0.5; bandwidth term zero
             rows.append(rec); print(cell, alg, f"{rec['median_ms']:.4f} ms", flush=True)
     pd.DataFrame(rows).to_csv(E.OUT / "latency_profile.csv", index=False)
+    if "--missing" in sys.argv:              # keep the metadata of the original machine
+        return
     E.write_json(E.provenance() | {"regimes_ms": REGIMES, "bandwidth_budget_kb": BANDWIDTH_KB,
                                    "runs": N_RUNS, "max_rounds": MAX_T,
                                    "processor": __import__("platform").processor()},

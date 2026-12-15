@@ -1,14 +1,14 @@
 {
  "summary": {
   "total": 37,
-  "up_to_date": 33,
-  "not_up_to_date": 2,
+  "up_to_date": 34,
+  "not_up_to_date": 1,
   "passed": 29,
   "failed": 0,
   "partial": 2,
   "not_tested_or_na": 6
  },
- "package_version": "1.2.0",
+ "package_version": "1.4.0",
  "components": [
   {
    "group": "Package",
@@ -16,7 +16,7 @@
    "up_to_date": "UP TO DATE",
    "validation": "PASSED",
    "evidence": "tests/test_mab_benchmark.py",
-   "evidence_short": "4 tests",
+   "evidence_short": "5 tests",
    "action_needed": ""
   },
   {
@@ -34,7 +34,7 @@
    "up_to_date": "UP TO DATE",
    "validation": "PASSED",
    "evidence": "tests/test_mab_benchmark.py",
-   "evidence_short": "10 tests",
+   "evidence_short": "11 tests",
    "action_needed": ""
   },
   {
@@ -52,7 +52,7 @@
    "up_to_date": "UP TO DATE",
    "validation": "PASSED",
    "evidence": "tests/test_mab_benchmark.py",
-   "evidence_short": "4 tests",
+   "evidence_short": "5 tests",
    "action_needed": ""
   },
   {
@@ -75,11 +75,11 @@
   },
   {
    "group": "Package",
-   "component": "environments: YahooReplayer (R6B)",
+   "component": "environments: OBDReplayer (Open Bandit Dataset log)",
    "up_to_date": "UP TO DATE",
    "validation": "N/A",
    "evidence": "s4_contextual.py",
-   "evidence_short": "deprecated; S4 uses the Open Bandit Dataset",
+   "evidence_short": "replays data/obd_clean/clean_random.npz (Li et al., 2011); Tier 2 of S4",
    "action_needed": ""
   },
   {
@@ -124,7 +124,7 @@
    "up_to_date": "UP TO DATE",
    "validation": "PASSED",
    "evidence": "tests",
-   "evidence_short": "10 tests",
+   "evidence_short": "13 tests",
    "action_needed": ""
   },
   {
@@ -133,7 +133,7 @@
    "up_to_date": "UP TO DATE",
    "validation": "PASSED",
    "evidence": "tests/test_guf_ips.py",
-   "evidence_short": "14 tests",
+   "evidence_short": "18 tests",
    "action_needed": ""
   },
   {
@@ -151,7 +151,7 @@
    "up_to_date": "UP TO DATE",
    "validation": "PASSED",
    "evidence": "tests/test_certification.py, Leaderboard/",
-   "evidence_short": "14 tests; FG-TS: C1 (TwoTier reading C1), BernoulliTS_uniform: C1 (TwoTier reading C1)",
+   "evidence_short": "17 tests; FG-TS: UNCERTIFIED (TwoTier reading C1), BernoulliTS_uniform: UNCERTIFIED (TwoTier reading C1)",
    "action_needed": ""
   },
   {
@@ -160,7 +160,7 @@
    "up_to_date": "UP TO DATE",
    "validation": "PASSED",
    "evidence": "results/pytest_v120.xml",
-   "evidence_short": "120/120 passing",
+   "evidence_short": "173/173 passing",
    "action_needed": ""
   },
   {
@@ -277,7 +277,7 @@
    "up_to_date": "UP TO DATE",
    "validation": "PASSED",
    "evidence": "results/layers26_mpo_summary.csv",
-   "evidence_short": "S3 regret: TS -57%, FG-TS -40% with the MPO; 0 false flags on S1; 14 tests",
+   "evidence_short": "S3 regret: TS -57%, FG-TS -31% with the MPO; 0 false flags on S1; 14 tests",
    "action_needed": ""
   },
   {
@@ -337,10 +337,10 @@
   {
    "group": "Repository",
    "component": "Hygiene: .gitignore file, no stale build or backup folders",
-   "up_to_date": "NOT UP TO DATE",
+   "up_to_date": "UP TO DATE",
    "validation": "N/A",
    "evidence": ".gitignore",
-   "evidence_short": "stale: mab_benchmark.egg-info",
+   "evidence_short": "clean",
    "action_needed": ""
   }
  ]

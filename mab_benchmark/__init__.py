@@ -1,8 +1,8 @@
 """
-mab_benchmark — MAB Unified Benchmark Suite v1.3
+mab_benchmark — MAB Unified Benchmark Suite v1.4
 =================================================
 
-Five benchmark settings (S1 to S5), four mandatory baselines (B0 to B3), the
+Five benchmark settings (S1 to S5), five mandatory baselines (B0 to B3 and B5 Greedy), the
 statistical protocol, the GUF, CCM and BCS, the Certifier (C1, C3, C4) and the
 repository leaderboard, the Meta-Policy Orchestrator (Layer 2) and the
 counterfactual explainer and system performance monitor (Layer 6).
@@ -39,7 +39,7 @@ from mab_benchmark.analysis.certification import Certifier
 from mab_benchmark.orchestration import MetaPolicyOrchestrator, SystemPerformanceMonitor, with_mpo
 from mab_benchmark.explain import CounterfactualExplainer
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 __all__ = [
     "BanditAlgorithm",
     "BenchmarkRunner",

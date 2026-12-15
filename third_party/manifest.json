@@ -1,0 +1,18 @@
+{
+ "ope-ts-recsys-2025": {"url": "https://github.com/olivierjeunen/ope-ts-recsys-2025", "commit": "77f6bcdd4c46c338eb0bd3b51ce956ddc5a1c583",
+   "licence": "MIT", "in_git": true, "used_by": "H4 (obp: BernoulliTS ZOZOTOWN prior, IPWLearner), Jeunen (2025) re-run, OBD 10,000-row sample",
+   "keep": ["obp", "obd", "LICENSE", "README.md", "requirements.txt"]},
+ "exploit-over-explore": {"url": "https://github.com/UFSCar-LaSID/exploit-over-explore", "commit": "b64074a338bda458d6049a320100856ea8ea6686",
+   "licence": "none stated (all rights reserved by default): local copy only, not committed", "in_git": false,
+   "used_by": "Pires et al. (2025) re-run (ML-100k, NDCG@20)", "patch": "patches/exploit-over-explore_seed_cpu.patch",
+   "drop": ["2-experiments", "images"]},
+ "Stochastic-linear-bandits": {"url": "https://github.com/LiliZr/Stochastic-linear-bandits", "commit": "219b75d6a042b908dc275855c2c8de7b1982d95b",
+   "licence": "none stated (all rights reserved by default): local copy only, not committed", "in_git": false,
+   "used_by": "Izri, Groz and Maniu (2026) re-run (MNIST, MovieLens, Steam, Yahoo, Amazon)"},
+ "Con-Duel": {"url": "https://github.com/shuashua0608/Con-Duel", "commit": "4fc8c94ea477d58d84525799587955acc03439b6",
+   "licence": "none stated: local copy only", "in_git": false,
+   "used_by": "S. Yang et al. (2024): documented as not re-runnable (missing utils.py, R_ConUCB.py, index_list_50_50k.npy, synthetic10/)"},
+ "kNNBandit": {"url": "https://github.com/ir-uam/kNNBandit", "commit": "ba26130fe09fdfb59164609a2bc17dfb1fc29871",
+   "licence": "MPL-2.0", "in_git": false,
+   "used_by": "Sanz-Cruzado et al. (2019): documented as not re-run (Java build from Maven Central and Zenodo data)"}
+}

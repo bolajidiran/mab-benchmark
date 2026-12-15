@@ -1,5 +1,5 @@
 """
-build_leaderboard.py: certifies the thesis' two test algorithms with the v1.2.0
+build_leaderboard.py: certifies the thesis' two test algorithms with the 1.4.0
 Certifier and rebuilds the repository leaderboard in ../Leaderboard/.
 
 Inputs: results/raw/ (Tier 1, 21 cells), results/s4_bcs_bridge.json and
@@ -20,7 +20,7 @@ from mab_benchmark.analysis.certification import Certifier
 from mab_benchmark.analysis.leaderboard import Leaderboard, LeaderboardSubmitter
 
 PRIMARY_BCS = "random_only: full-log Tier 2, domain-matched Tier 1"
-BASE = ["B0_Random", "B1_EpsGreedy", "B2_UCB1", "B3_TS"]
+BASE = ["B0_Random", "B1_EpsGreedy", "B2_UCB1", "B3_TS", "B5_Greedy"]
 TESTS = {"FG-TS": "FG-TS (lambda = 0.5), optimism-bonus Thompson Sampling",
          "BernoulliTS_uniform": "Bernoulli TS, uniform priors (TEST-1 of Table 4.11)"}
 
@@ -31,9 +31,21 @@ def main():
     f = E.OUT / "s4_bcs_bridge.json"
     if f.exists():
         bcs = json.loads(f.read_text())["bcs_variants"][PRIMARY_BCS]
+        # BCS_R (replay integrity, 1.3.0) and its bootstrap lower bound (1.4.0)
+        fr = E.OUT / "s4_bcs_replay.json"
+        if fr.exists():
+            bcs = bcs | json.loads(fr.read_text())["obd_random_only"]
+        fl = E.OUT / "s4_bcs_lower_bound.json"
+        if fl.exists():
+            bcs = bcs | {"BCS_R_lower_bound": json.loads(fl.read_text())["BCS_R_lower_bound_5pct"]}
+        f7 = E.OUT / "s4_bcs_seven.json"            # 1.4.0: the gate over the seven mandatory-set algorithms
+        if f7.exists():
+            g7 = json.loads(f7.read_text())["seven_algorithms"]
+            bcs = bcs | {"BCS_R": g7["BCS_R_point"], "rho_shuffle": g7["rho_shuffle"],
+                         "BCS_R_lower_bound": g7["BCS_R_lower_bound_5pct"], "gate_algorithms": g7["algorithms"]}
         runs = pd.read_csv(E.OUT / "s4_bcs_bridge_runs.csv")
         r = runs[runs.stream == "random_only"]
-        tier2 = {a: r[r.algorithm == a].sort_values("run").ctr.to_numpy() for a in BASE + ["FG-TS"]}
+        tier2 = {a: r[r.algorithm == a].sort_values("run").ctr.to_numpy() for a in BASE + ["FG-TS"] if (r.algorithm == a).any()}
     lb = Leaderboard(E.REPO / "Leaderboard")
     certs = {}
     for name, desc in TESTS.items():
