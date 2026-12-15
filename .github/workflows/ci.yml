@@ -32,7 +32,9 @@ jobs:
     # and mab-benchmark without dependencies, then runs the OPE tests, including the
     # check that the native estimators equal obp's to rel. 1e-10.
     name: OPE estimators equal obp 0.5.7 (Python 3.10)
-    runs-on: ubuntu-latest
+    # ubuntu-24.04, not ubuntu-latest: the newer runner image refuses the executable
+    # stack that the torch build pulled in by obp 0.5.7 requires (ImportError on import).
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
